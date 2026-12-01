@@ -97,6 +97,8 @@
                             red: '#C62828',
                             redLight: '#E53935',
                             gold: '#D4AF37',
+                            amber: '#E68A00',
+                            teal: '#0F8B8D',
                             read: '#34B7F1',
                         }
                     }
@@ -109,34 +111,25 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
     <style>
-        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar { width: 5px; height: 5px; }
         ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 9999px; }
         .dark ::-webkit-scrollbar-thumb { background: rgba(71, 85, 105, 0.55); }
 
-        .aurora-bg {
-            background-color: #071A33;
+        .hero-banner-bg {
+            background-color: #0D2B52;
             background-image:
-                radial-gradient(at 12% 18%, rgba(198, 40, 40, 0.38) 0px, transparent 52%),
-                radial-gradient(at 88% 15%, rgba(212, 175, 55, 0.28) 0px, transparent 50%),
-                radial-gradient(at 52% 88%, rgba(23, 66, 122, 0.72) 0px, transparent 58%);
+                radial-gradient(circle at 92% 18%, rgba(212, 175, 55, 0.25) 0%, transparent 45%),
+                radial-gradient(circle at 82% 90%, rgba(56, 189, 248, 0.22) 0%, transparent 48%),
+                linear-gradient(135deg, #0D2B52 0%, #153D73 55%, #092040 100%);
         }
 
         .glass-card {
-            background: rgba(255, 255, 255, 0.88);
+            background: rgba(255, 255, 255, 0.92);
             backdrop-filter: blur(18px);
             -webkit-backdrop-filter: blur(18px);
         }
         .dark .glass-card {
-            background: rgba(15, 23, 42, 0.84);
-        }
-
-        .floating-nav {
-            background: rgba(255, 255, 255, 0.88);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-        }
-        .dark .floating-nav {
             background: rgba(15, 23, 42, 0.88);
         }
 
@@ -148,35 +141,31 @@
         }
 
         .pb-safe {
-            padding-bottom: max(0.65rem, env(safe-area-inset-bottom));
+            padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+        }
+
+        .pt-safe {
+            padding-top: max(0.75rem, env(safe-area-inset-top));
         }
 
         @keyframes slideUpFade {
-            from { opacity: 0; transform: translate(-50%, 16px) scale(0.96); }
+            from { opacity: 0; transform: translate(-50%, 14px) scale(0.96); }
             to { opacity: 1; transform: translate(-50%, 0) scale(1); }
         }
         .toast-anim {
-            animation: slideUpFade 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-
-        @keyframes floatSlow {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-6px); }
-        }
-        .animate-float {
-            animation: floatSlow 4.5s ease-in-out infinite;
+            animation: slideUpFade 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-smanjo-navy selection:text-white overflow-x-hidden">
 
     <!-- ==================== TOAST NOTIFICATION ==================== -->
-    <div id="toast-container" class="fixed bottom-24 md:bottom-6 left-1/2 -translate-x-1/2 z-[100] flex flex-col gap-2 w-[92%] max-w-sm pointer-events-none"></div>
+    <div id="toast-container" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] flex flex-col gap-2 w-[92%] max-w-sm pointer-events-none"></div>
 
     <!-- ==================== LOADING SPLASH ==================== -->
-    <div id="loading-screen" class="fixed inset-0 z-[80] flex flex-col items-center justify-center aurora-bg text-white">
-        <div class="w-18 h-18 p-4 rounded-3xl bg-gradient-to-br from-smanjo-red to-red-700 flex items-center justify-center shadow-2xl border-2 border-smanjo-gold/80 animate-float mb-4">
-            <i class="fa-solid fa-graduation-cap text-3xl"></i>
+    <div id="loading-screen" class="fixed inset-0 z-[80] flex flex-col items-center justify-center hero-banner-bg text-white">
+        <div class="w-16 h-16 rounded-2xl bg-smanjo-navyLight/80 flex items-center justify-center shadow-2xl border-2 border-smanjo-gold/90 mb-4">
+            <span class="font-display font-extrabold text-xl tracking-tight text-white">S1W</span>
         </div>
         <h2 class="font-display font-extrabold text-xl tracking-tight">SMANJO Super App</h2>
         <p class="text-xs text-slate-300 mt-1.5 flex items-center gap-2">
@@ -186,25 +175,24 @@
     </div>
 
     <!-- ==================== LOGIN SCREEN ==================== -->
-    <div id="login-screen" class="hidden min-h-screen flex flex-col items-center justify-center p-4 aurora-bg relative overflow-hidden">
-        <!-- Ambient Glow Orbs -->
-        <div class="absolute -top-28 -left-24 w-80 h-80 bg-smanjo-red/30 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="absolute -bottom-28 -right-24 w-96 h-96 bg-smanjo-gold/25 rounded-full blur-3xl pointer-events-none"></div>
+    <div id="login-screen" class="hidden min-h-screen flex flex-col items-center justify-center p-4 hero-banner-bg relative overflow-hidden">
+        <div class="absolute -top-28 -left-24 w-80 h-80 bg-smanjo-red/25 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-28 -right-24 w-96 h-96 bg-smanjo-gold/20 rounded-full blur-3xl pointer-events-none"></div>
 
         <button id="btn-theme-login" type="button" class="absolute top-4 right-4 z-20 w-10 h-10 rounded-2xl bg-white/15 hover:bg-white/25 text-white flex items-center justify-center backdrop-blur-md border border-white/20 transition active:scale-95" aria-label="Ganti Tema">
             <i class="fa-solid fa-circle-half-stroke"></i>
         </button>
 
         <div class="w-full max-w-md glass-card rounded-[2rem] shadow-2xl p-7 sm:p-9 border border-white/30 dark:border-slate-700/60 relative z-10 text-center">
-            <div class="w-20 h-20 mx-auto rounded-3xl bg-gradient-to-br from-smanjo-navy via-smanjo-navyLight to-smanjo-red flex items-center justify-center shadow-xl mb-5 border-2 border-smanjo-gold/80 animate-float">
+            <div class="w-20 h-20 mx-auto rounded-3xl bg-gradient-to-br from-smanjo-navy via-smanjo-navyLight to-smanjo-red flex items-center justify-center shadow-xl mb-5 border-2 border-smanjo-gold/80">
                 <i class="fa-solid fa-graduation-cap text-3xl text-white"></i>
             </div>
 
             <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-[11px] font-bold tracking-wider uppercase bg-smanjo-navy/10 text-smanjo-navy dark:bg-smanjo-gold/20 dark:text-smanjo-gold mb-2.5">
-                <i class="fa-solid fa-sparkles text-[10px]"></i> Portal Digital Resmi
+                <span class="w-2 h-2 rounded-full bg-smanjo-gold"></span> Layanan Resmi Sekolah
             </span>
             <h1 class="font-display text-2xl sm:text-3xl font-extrabold text-smanjo-navy dark:text-white tracking-tight">SMANJO Super App</h1>
-            <p class="text-sm text-slate-600 dark:text-slate-300 mt-1.5 mb-7">SMAN 1 Wongsorejo • #PanggahTatag</p>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-1.5 mb-7">Portal Digital SMAN 1 Wongsorejo</p>
 
             <button id="btn-google-login" type="button" class="w-full py-3.5 px-4 rounded-2xl bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700/90 text-slate-800 dark:text-white font-bold shadow-lg border border-slate-200 dark:border-slate-700 flex items-center justify-center gap-3 transition hover:-translate-y-0.5 active:scale-[0.98]">
                 <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google" class="w-5 h-5" onerror="this.style.display='none'" />
@@ -221,424 +209,510 @@
         </div>
     </div>
 
-    <!-- ==================== MAIN APP SHELL ==================== -->
-    <div id="app-shell" class="hidden min-h-screen flex flex-col md:flex-row">
+    <!-- ==================== MAIN APP SHELL (CLEAN STACK NAVIGATION) ==================== -->
+    <div id="app-shell" class="hidden min-h-screen flex flex-col">
 
-        <!-- DESKTOP SIDEBAR -->
-        <aside class="hidden md:flex md:flex-col md:w-64 lg:w-72 bg-gradient-to-b from-smanjo-navy via-smanjo-navy to-smanjo-navyDark dark:from-slate-900 dark:to-slate-950 text-white border-r border-slate-200/10 shrink-0 sticky top-0 h-screen">
-            <div class="p-6 flex items-center gap-3 border-b border-white/10">
-                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-smanjo-red to-red-700 flex items-center justify-center shadow-lg border border-smanjo-gold/80 shrink-0">
-                    <i class="fa-solid fa-graduation-cap text-xl text-white"></i>
+        <!-- ==================== VIEW 1: BERANDA (ANDROID NATIVE 1:1) ==================== -->
+        <section id="view-dashboard" class="app-view w-full max-w-xl lg:max-w-3xl mx-auto px-4 pt-safe pb-10 space-y-5">
+            <!-- Top Navy Hero Banner -->
+            <div class="rounded-[1.75rem] hero-banner-bg p-5 text-white shadow-xl relative overflow-hidden border border-white/15">
+                <div class="flex items-start justify-between gap-3 relative z-10">
+                    <div class="flex items-center gap-3.5 min-w-0">
+                        <div class="w-14 h-14 rounded-2xl bg-white/10 backdrop-blur border-2 border-smanjo-gold/90 flex flex-col items-center justify-center shrink-0 shadow-lg">
+                            <i class="fa-solid fa-graduation-cap text-smanjo-gold text-xl"></i>
+                            <span class="text-[9px] font-extrabold tracking-widest text-white mt-0.5">S1W</span>
+                        </div>
+                        <div class="min-w-0">
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 backdrop-blur-sm text-[10px] font-bold tracking-wider uppercase text-slate-100 border border-white/15">
+                                <span class="w-1.5 h-1.5 rounded-full bg-smanjo-gold"></span>
+                                LAYANAN RESMI SEKOLAH
+                            </span>
+                            <h1 class="font-display font-extrabold text-xl sm:text-2xl tracking-tight truncate mt-1">SMANJO Super App</h1>
+                        </div>
+                    </div>
+                    <button id="btn-open-settings" type="button" class="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-sm border border-white/20 flex items-center justify-center text-white shrink-0 transition active:scale-95" aria-label="Pengaturan">
+                        <i class="fa-solid fa-gear text-base"></i>
+                    </button>
                 </div>
-                <div class="min-w-0">
-                    <h2 class="font-display font-extrabold text-lg leading-tight truncate">SMANJO App</h2>
-                    <p class="text-[11px] text-slate-300 truncate">SMAN 1 Wongsorejo</p>
+                <p class="text-xs sm:text-sm text-slate-200/90 mt-3.5 relative z-10 font-medium">Portal Digital SMAN 1 Wongsorejo</p>
+            </div>
+
+            <!-- Section Header -->
+            <div class="flex items-center justify-between pt-1">
+                <h2 class="font-display font-bold text-sm sm:text-base text-slate-700 dark:text-slate-200">Layanan Digital Utama</h2>
+                <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-300">8 Layanan</span>
+            </div>
+
+            <!-- 2 Full-Width Primary Service Cards -->
+            <div class="space-y-3">
+                <!-- 1. Diskusi Kelas -->
+                <button id="btn-open-chat-home" type="button" class="w-full text-left p-4 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-teal-400/50 transition active:scale-[0.99] flex items-center gap-3.5">
+                    <div class="w-12 h-12 rounded-2xl bg-smanjo-teal text-white flex items-center justify-center text-xl shadow-sm shrink-0">
+                        <i class="fa-solid fa-comments"></i>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <div class="flex items-center flex-wrap gap-2">
+                            <h3 class="font-display font-extrabold text-sm sm:text-base text-slate-800 dark:text-white">Diskusi Kelas</h3>
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold tracking-wide bg-teal-50 dark:bg-teal-900/40 text-teal-700 dark:text-teal-300 border border-teal-200/70 dark:border-teal-700/60">REAL-TIME</span>
+                            <span class="unread-badge hidden min-w-[20px] h-5 px-1.5 rounded-full bg-smanjo-red text-white text-[10px] font-extrabold inline-flex items-center justify-center shadow-sm">0</span>
+                        </div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2">Chat real-time Ruang Umum & Grup Kelas siswa dan guru</p>
+                    </div>
+                    <div class="w-9 h-9 rounded-full bg-teal-50 dark:bg-teal-900/30 text-teal-600 dark:text-teal-300 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-arrow-right text-sm"></i>
+                    </div>
+                </button>
+
+                <!-- 2. Kartu Digital -->
+                <button id="btn-open-card-home" type="button" class="w-full text-left p-4 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-rose-400/50 transition active:scale-[0.99] flex items-center gap-3.5">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-smanjo-navy via-smanjo-navyLight to-smanjo-red text-white flex items-center justify-center text-xl shadow-sm shrink-0">
+                        <i class="fa-solid fa-id-card"></i>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <div class="flex items-center flex-wrap gap-2">
+                            <h3 class="font-display font-extrabold text-sm sm:text-base text-slate-800 dark:text-white">Kartu Digital</h3>
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold tracking-wide bg-rose-50 dark:bg-rose-900/40 text-rose-600 dark:text-rose-300 border border-rose-200/70 dark:border-rose-700/60">OFFLINE • QR</span>
+                        </div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2">Kartu Pelajar & Guru SMAN 1 Wongsorejo • Offline + QR</p>
+                    </div>
+                    <div class="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 text-smanjo-navy dark:text-slate-300 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-arrow-right text-sm"></i>
+                    </div>
+                </button>
+            </div>
+
+            <!-- 6 Portal Services Grid (2 col mobile, 3 col desktop) -->
+            <div class="grid grid-cols-2 lg:grid-cols-3 gap-3.5">
+                <!-- 1. Ujian CBT -->
+                <a href="https://ujiansmanjo.web.id" target="_blank" rel="noopener" class="group relative overflow-hidden p-4 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition flex flex-col justify-between gap-4">
+                    <div class="absolute -top-8 -right-8 w-24 h-24 rounded-full bg-blue-500/10 dark:bg-blue-500/15 pointer-events-none"></div>
+                    <div class="flex items-start justify-between relative z-10">
+                        <div class="w-11 h-11 rounded-2xl bg-[#2563EB] text-white flex items-center justify-center text-lg shadow-sm">
+                            <i class="fa-solid fa-clipboard-check"></i>
+                        </div>
+                        <span class="w-7 h-7 rounded-full bg-blue-50 dark:bg-blue-900/30 text-[#2563EB] dark:text-blue-300 flex items-center justify-center text-xs">
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </span>
+                    </div>
+                    <div class="relative z-10">
+                        <h4 class="font-display font-extrabold text-sm text-slate-800 dark:text-white">Ujian CBT</h4>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">Ujian Berbasis Komputer</p>
+                        <div class="w-7 h-1 rounded-full bg-[#2563EB] mt-3"></div>
+                    </div>
+                </a>
+
+                <!-- 2. LMS Lite -->
+                <a href="https://very88.github.io/lmslite" target="_blank" rel="noopener" class="group relative overflow-hidden p-4 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition flex flex-col justify-between gap-4">
+                    <div class="absolute -top-8 -right-8 w-24 h-24 rounded-full bg-violet-500/10 dark:bg-violet-500/15 pointer-events-none"></div>
+                    <div class="flex items-start justify-between relative z-10">
+                        <div class="w-11 h-11 rounded-2xl bg-[#7C3AED] text-white flex items-center justify-center text-lg shadow-sm">
+                            <i class="fa-solid fa-book-open"></i>
+                        </div>
+                        <span class="w-7 h-7 rounded-full bg-violet-50 dark:bg-violet-900/30 text-[#7C3AED] dark:text-violet-300 flex items-center justify-center text-xs">
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </span>
+                    </div>
+                    <div class="relative z-10">
+                        <h4 class="font-display font-extrabold text-sm text-slate-800 dark:text-white">LMS Lite</h4>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">Materi & Kelas Digital</p>
+                        <div class="w-7 h-1 rounded-full bg-[#7C3AED] mt-3"></div>
+                    </div>
+                </a>
+
+                <!-- 3. Absen Daring -->
+                <a href="https://sman1wongsorejo.github.io/Absen.Daring" target="_blank" rel="noopener" class="group relative overflow-hidden p-4 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition flex flex-col justify-between gap-4">
+                    <div class="absolute -top-8 -right-8 w-24 h-24 rounded-full bg-orange-500/10 dark:bg-orange-500/15 pointer-events-none"></div>
+                    <div class="flex items-start justify-between relative z-10">
+                        <div class="w-11 h-11 rounded-2xl bg-[#EA580C] text-white flex items-center justify-center text-lg shadow-sm">
+                            <i class="fa-solid fa-calendar-check"></i>
+                        </div>
+                        <span class="w-7 h-7 rounded-full bg-orange-50 dark:bg-orange-900/30 text-[#EA580C] dark:text-orange-300 flex items-center justify-center text-xs">
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </span>
+                    </div>
+                    <div class="relative z-10">
+                        <h4 class="font-display font-extrabold text-sm text-slate-800 dark:text-white">Absen Daring</h4>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">Presensi Kehadiran Siswa</p>
+                        <div class="w-7 h-1 rounded-full bg-[#EA580C] mt-3"></div>
+                    </div>
+                </a>
+
+                <!-- 4. Si Berselang -->
+                <a href="https://sman1wongsorejo.github.io/siberselang" target="_blank" rel="noopener" class="group relative overflow-hidden p-4 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition flex flex-col justify-between gap-4">
+                    <div class="absolute -top-8 -right-8 w-24 h-24 rounded-full bg-emerald-500/10 dark:bg-emerald-500/15 pointer-events-none"></div>
+                    <div class="flex items-start justify-between relative z-10">
+                        <div class="w-11 h-11 rounded-2xl bg-[#16A34A] text-white flex items-center justify-center text-lg shadow-sm">
+                            <i class="fa-solid fa-leaf"></i>
+                        </div>
+                        <span class="w-7 h-7 rounded-full bg-emerald-50 dark:bg-emerald-900/30 text-[#16A34A] dark:text-emerald-300 flex items-center justify-center text-xs">
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </span>
+                    </div>
+                    <div class="relative z-10">
+                        <h4 class="font-display font-extrabold text-sm text-slate-800 dark:text-white">Si Berselang</h4>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">Bersih Lingkungan Sebelum Pulang</p>
+                        <div class="w-7 h-1 rounded-full bg-[#16A34A] mt-3"></div>
+                    </div>
+                </a>
+
+                <!-- 5. Lapor Perundungan -->
+                <a href="https://sman1wongsorejo.github.io/laporperundungan" target="_blank" rel="noopener" class="group relative overflow-hidden p-4 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition flex flex-col justify-between gap-4">
+                    <div class="absolute -top-8 -right-8 w-24 h-24 rounded-full bg-rose-500/10 dark:bg-rose-500/15 pointer-events-none"></div>
+                    <div class="flex items-start justify-between relative z-10">
+                        <div class="w-11 h-11 rounded-2xl bg-[#E11D48] text-white flex items-center justify-center text-lg shadow-sm">
+                            <i class="fa-solid fa-shield-heart"></i>
+                        </div>
+                        <span class="w-7 h-7 rounded-full bg-rose-50 dark:bg-rose-900/30 text-[#E11D48] dark:text-rose-300 flex items-center justify-center text-xs">
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </span>
+                    </div>
+                    <div class="relative z-10">
+                        <h4 class="font-display font-extrabold text-sm text-slate-800 dark:text-white">Lapor Perundungan</h4>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">Layanan Pengaduan Aman Siswa</p>
+                        <div class="w-7 h-1 rounded-full bg-[#E11D48] mt-3"></div>
+                    </div>
+                </a>
+
+                <!-- 6. Admin CBT -->
+                <a href="https://sman1wongsorejo.github.io/admincbt" target="_blank" rel="noopener" class="group relative overflow-hidden p-4 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition flex flex-col justify-between gap-4">
+                    <div class="absolute -top-8 -right-8 w-24 h-24 rounded-full bg-slate-500/10 dark:bg-slate-500/15 pointer-events-none"></div>
+                    <div class="flex items-start justify-between relative z-10">
+                        <div class="w-11 h-11 rounded-2xl bg-[#475569] text-white flex items-center justify-center text-lg shadow-sm">
+                            <i class="fa-solid fa-user-shield"></i>
+                        </div>
+                        <span class="w-7 h-7 rounded-full bg-slate-100 dark:bg-slate-800 text-[#475569] dark:text-slate-300 flex items-center justify-center text-xs">
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </span>
+                    </div>
+                    <div class="relative z-10">
+                        <h4 class="font-display font-extrabold text-sm text-slate-800 dark:text-white">Admin CBT</h4>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">Panel Pengelola Ujian</p>
+                        <div class="w-7 h-1 rounded-full bg-[#475569] mt-3"></div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Footer -->
+            <div class="pt-4 pb-2 text-center">
+                <div class="w-10 h-0.5 bg-slate-300 dark:bg-slate-800 mx-auto mb-2.5 rounded-full"></div>
+                <p class="text-[10px] font-bold tracking-[0.22em] uppercase text-slate-400 dark:text-slate-600">POWERED BY VERY88</p>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 2: DISKUSI KELAS (ANDROID NATIVE 1:1) ==================== -->
+        <section id="view-chat" class="app-view hidden flex-1 flex flex-col md:flex-row h-screen overflow-hidden bg-slate-50 dark:bg-slate-950">
+            <!-- Left Panel: Top Bar + Tabs + Lists -->
+            <div id="chat-list-panel" class="w-full md:w-[390px] lg:w-[420px] border-r border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 flex flex-col h-full relative shrink-0">
+                <!-- Top Bar Diskusi Kelas -->
+                <header class="bg-white dark:bg-slate-900 px-3 pt-safe pb-2.5 flex items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 shrink-0">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <button id="btn-chat-home" type="button" class="w-9 h-9 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-200 shrink-0 transition active:scale-95" aria-label="Kembali ke Beranda">
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </button>
+                        <div class="min-w-0">
+                            <h2 class="font-display font-extrabold text-base text-slate-800 dark:text-white leading-tight truncate">Diskusi Kelas</h2>
+                            <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">SMAN 1 Wongsorejo</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1 shrink-0">
+                        <button id="btn-chat-bell" type="button" class="relative w-9 h-9 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center text-smanjo-navy dark:text-slate-200 transition" aria-label="Notifikasi">
+                            <i class="fa-solid fa-bell text-base"></i>
+                            <span id="bell-unread-dot" class="hidden absolute top-2 right-2 w-2.5 h-2.5 rounded-full bg-smanjo-red border-2 border-white dark:border-slate-900"></span>
+                        </button>
+                        <button id="btn-chat-edit-profile" type="button" class="px-2.5 py-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-bold text-smanjo-navy dark:text-slate-200 flex items-center gap-1.5 transition">
+                            <i class="fa-solid fa-pen text-[11px]"></i>
+                            <span class="hidden sm:inline">Ubah Profil</span>
+                        </button>
+                        <button id="btn-chat-logout" type="button" class="w-9 h-9 rounded-xl hover:bg-red-50 dark:hover:bg-red-950/40 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-smanjo-red transition" aria-label="Keluar">
+                            <i class="fa-solid fa-right-from-bracket text-sm"></i>
+                        </button>
+                    </div>
+                </header>
+
+                <!-- 2 Tab Bar (Grup Kelas & Pesan Pribadi) -->
+                <div class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 grid grid-cols-2 shrink-0">
+                    <button id="tab-group" type="button" class="relative py-2.5 flex flex-col items-center justify-center gap-1 text-smanjo-navy dark:text-white font-bold text-xs transition">
+                        <i class="fa-solid fa-users text-sm"></i>
+                        <span>Grup Kelas</span>
+                        <span id="tab-group-bar" class="absolute bottom-0 left-6 right-6 h-0.5 rounded-full bg-smanjo-navy dark:bg-smanjo-gold"></span>
+                    </button>
+                    <button id="tab-private" type="button" class="relative py-2.5 flex flex-col items-center justify-center gap-1 text-slate-500 dark:text-slate-400 font-semibold text-xs transition">
+                        <i class="fa-solid fa-message text-sm"></i>
+                        <span class="flex items-center gap-1.5">
+                            <span>Pesan Pribadi</span>
+                            <span class="unread-badge hidden min-w-[18px] h-[18px] px-1 rounded-full bg-smanjo-red text-white text-[10px] font-extrabold inline-flex items-center justify-center">0</span>
+                        </span>
+                        <span id="tab-private-bar" class="hidden absolute bottom-0 left-6 right-6 h-0.5 rounded-full bg-smanjo-navy dark:bg-smanjo-gold"></span>
+                    </button>
+                </div>
+
+                <!-- TAB CONTENT 1: GRUP KELAS -->
+                <div id="chat-group-container" class="flex-1 overflow-y-auto p-4 space-y-4">
+                    <!-- User Profile Card -->
+                    <div id="chat-user-card" class="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-smanjo-gold/60 shadow-sm flex items-center gap-3">
+                        <div id="chat-user-avatar" class="w-11 h-11 rounded-full bg-smanjo-amber text-white font-bold flex items-center justify-center shrink-0 text-base overflow-hidden">U</div>
+                        <div class="min-w-0 flex-1">
+                            <div class="flex items-center gap-1.5">
+                                <h4 id="chat-user-name" class="font-display font-bold text-sm text-slate-800 dark:text-white truncate">Memuat...</h4>
+                                <span id="chat-user-role-pill" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-50 dark:bg-amber-900/40 text-amber-700 dark:text-smanjo-gold border border-smanjo-gold/60 shrink-0">SISWA</span>
+                            </div>
+                            <p id="chat-user-sub" class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 truncate">-</p>
+                        </div>
+                        <button id="btn-card-profile-pen" type="button" class="w-8 h-8 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-smanjo-navy dark:text-slate-300 flex items-center justify-center shrink-0 transition" aria-label="Edit Profil">
+                            <i class="fa-solid fa-pen text-xs"></i>
+                        </button>
+                    </div>
+
+                    <!-- Ruang Terbuka Sekolah -->
+                    <div class="space-y-2">
+                        <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 px-0.5">Ruang Terbuka Sekolah</p>
+                        <button id="btn-ruang-umum" type="button" class="w-full text-left p-4 rounded-2xl bg-gradient-to-r from-[#133B73] to-smanjo-navy text-white shadow-md hover:opacity-95 transition active:scale-[0.99] flex items-center gap-3.5">
+                            <div class="w-11 h-11 rounded-2xl bg-white/15 border border-smanjo-gold/60 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-earth-asia text-xl text-white"></i>
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <h4 class="font-display font-extrabold text-sm">Ruang Umum SMANJO</h4>
+                                <p class="text-[11px] text-slate-200/90 mt-0.5 leading-snug">Forum diskusi terbuka untuk seluruh siswa & guru SMAN 1 Wongsorejo</p>
+                            </div>
+                            <i class="fa-solid fa-chevron-right text-xs text-slate-300 shrink-0"></i>
+                        </button>
+                    </div>
+
+                    <!-- Grup Kelas Header + Filter Pills (Guru) -->
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between px-0.5">
+                            <p id="group-section-title" class="text-xs font-semibold text-slate-600 dark:text-slate-300">Semua Grup Kelas (X – XII)</p>
+                            <span id="group-count-pill" class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-smanjo-gold">12 Grup</span>
+                        </div>
+
+                        <!-- 4 Filter Pills (Khusus Guru) -->
+                        <div id="guru-class-filters" class="hidden flex items-center gap-2 overflow-x-auto pb-1">
+                            <button type="button" data-filter="ALL" class="class-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300 shrink-0 transition">Semua</button>
+                            <button type="button" data-filter="X" class="class-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 shrink-0 transition">Kelas X</button>
+                            <button type="button" data-filter="XI" class="class-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 shrink-0 transition">Kelas XI</button>
+                            <button type="button" data-filter="XII" class="class-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 shrink-0 transition">Kelas XII</button>
+                        </div>
+
+                        <!-- Dynamic Class Group List -->
+                        <div id="chat-group-list" class="space-y-2.5 pb-4"></div>
+                    </div>
+                </div>
+
+                <!-- TAB CONTENT 2: PESAN PRIBADI -->
+                <div id="chat-private-container" class="hidden flex-1 flex flex-col overflow-hidden relative">
+                    <div id="chat-private-list" class="flex-1 overflow-y-auto p-3.5 space-y-2.5 pb-20"></div>
+
+                    <!-- FAB + Mulai Pesan Pribadi Baru -->
+                    <button id="btn-fab-new-private" type="button" class="absolute right-4 bottom-5 z-20 w-13 h-13 p-3.5 rounded-2xl bg-smanjo-navy hover:bg-smanjo-navyLight text-white shadow-xl flex items-center justify-center transition hover:scale-105 active:scale-95 border border-white/15" aria-label="Mulai Pesan Pribadi Baru">
+                        <i class="fa-solid fa-plus text-xl"></i>
+                    </button>
                 </div>
             </div>
 
-            <nav class="flex-1 p-4 space-y-1.5 overflow-y-auto">
-                <button type="button" data-nav="dashboard" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold transition">
-                    <i class="fa-solid fa-house w-5 text-center"></i>
-                    <span>Beranda</span>
-                </button>
-                <button type="button" data-nav="chat" class="nav-btn w-full flex items-center justify-between px-4 py-3 rounded-2xl text-sm font-semibold transition">
-                    <span class="flex items-center gap-3">
-                        <i class="fa-solid fa-comments w-5 text-center"></i>
-                        <span>Chat Sekolah</span>
-                    </span>
-                    <span class="unread-badge hidden px-2 py-0.5 text-[11px] font-bold rounded-full bg-smanjo-red text-white shadow">0</span>
-                </button>
-                <button type="button" data-nav="card" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold transition">
-                    <i class="fa-solid fa-id-card w-5 text-center"></i>
-                    <span>Kartu Digital</span>
-                </button>
-                <button type="button" data-nav="profile" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold transition">
-                    <i class="fa-solid fa-user-gear w-5 text-center"></i>
-                    <span>Profil</span>
-                </button>
-            </nav>
+            <!-- Right Panel: Active Chat Room -->
+            <div id="chat-room-panel" class="hidden md:flex flex-1 flex-col bg-[#F4F7FB] dark:bg-slate-950 h-full relative">
+                <div id="chat-empty-state" class="flex-1 flex flex-col items-center justify-center p-6 text-center text-slate-400">
+                    <div class="w-16 h-16 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-center text-2xl mb-3 text-smanjo-navy dark:text-smanjo-gold">
+                        <i class="fa-regular fa-comments"></i>
+                    </div>
+                    <p class="font-display font-bold text-slate-700 dark:text-slate-200">Pilih Ruang Obrolan</p>
+                    <p class="text-xs mt-1 max-w-xs">Pilih grup diskusi kelas atau mulai pesan pribadi dengan guru dan teman sekolah.</p>
+                </div>
 
-            <div class="p-4 border-t border-white/10 space-y-2">
-                <button id="btn-theme-sidebar" type="button" class="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-white/10 transition">
-                    <i class="fa-solid fa-circle-half-stroke w-5 text-center"></i>
-                    <span>Mode Terang / Gelap</span>
-                </button>
-                <button id="btn-logout-sidebar" type="button" class="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-xs font-medium text-red-300 hover:bg-red-500/20 transition">
-                    <i class="fa-solid fa-right-from-bracket w-5 text-center"></i>
-                    <span>Keluar Akun</span>
-                </button>
+                <div id="chat-active-wrapper" class="hidden flex-1 flex flex-col h-full overflow-hidden">
+                    <!-- Chat Room Header -->
+                    <div class="px-3.5 pt-safe pb-3 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 shrink-0">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <button id="btn-chat-back" type="button" class="md:hidden w-9 h-9 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-200 shrink-0 active:scale-95">
+                                <i class="fa-solid fa-arrow-left"></i>
+                            </button>
+                            <div id="active-room-icon" class="w-10 h-10 rounded-full bg-smanjo-navy text-white flex items-center justify-center font-bold shrink-0 shadow-sm overflow-hidden">
+                                <i class="fa-solid fa-users"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <h3 id="active-room-title" class="font-display font-bold text-sm text-slate-800 dark:text-white truncate">Ruang Umum</h3>
+                                <p id="active-room-subtitle" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Grup Diskusi SMANJO</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sticky Pinned Announcement Banner -->
+                    <div id="pinned-banner" class="hidden px-4 py-2.5 bg-amber-50 dark:bg-amber-950/60 border-b border-amber-200 dark:border-amber-800/60 flex items-start justify-between gap-3 shrink-0">
+                        <div class="flex items-start gap-2.5 min-w-0">
+                            <i class="fa-solid fa-thumbtack text-smanjo-red mt-0.5 text-xs shrink-0"></i>
+                            <div class="min-w-0">
+                                <p class="text-[11px] font-bold text-amber-900 dark:text-amber-300">Pengumuman Disematkan • <span id="pinned-by">Guru</span></p>
+                                <p id="pinned-text" class="text-xs text-slate-700 dark:text-slate-200 line-clamp-2 mt-0.5"></p>
+                            </div>
+                        </div>
+                        <button id="btn-unpin" type="button" class="hidden px-2.5 py-1 rounded-lg bg-amber-200/80 dark:bg-amber-900 text-amber-900 dark:text-amber-200 text-[11px] font-bold hover:opacity-80 shrink-0">
+                            Lepas Pin
+                        </button>
+                    </div>
+
+                    <!-- Messages Area (#F4F7FB) -->
+                    <div id="chat-messages-container" class="flex-1 overflow-y-auto p-4 space-y-3 bg-[#F4F7FB] dark:bg-slate-950"></div>
+
+                    <!-- Composer Bar (Android Pill Style) -->
+                    <div class="px-3 pt-2.5 pb-safe bg-[#EEF2F6] dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 shrink-0">
+                        <div id="char-counter-wrap" class="hidden text-right text-[11px] font-semibold text-amber-600 dark:text-amber-400 mb-1 pr-2">
+                            <span id="char-counter">0</span> / 2000 karakter
+                        </div>
+                        <div class="flex items-end gap-2">
+                            <button id="btn-open-attachment" type="button" class="w-10 h-10 rounded-full hover:bg-slate-200/80 dark:hover:bg-slate-800 text-smanjo-navy dark:text-slate-300 flex items-center justify-center shrink-0 transition" title="Lampirkan Foto atau Dokumen">
+                                <i class="fa-solid fa-paperclip text-lg"></i>
+                            </button>
+                            <textarea id="chat-input" rows="1" maxlength="2000" placeholder="Tulis pesan..." class="flex-1 resize-none max-h-32 px-4 py-2.5 rounded-full bg-white dark:bg-slate-800 border border-slate-300/80 dark:border-slate-700 text-sm text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-smanjo-navy dark:focus:ring-smanjo-gold"></textarea>
+                            <button id="btn-send-message" type="button" class="w-10 h-10 rounded-full bg-smanjo-navy hover:bg-smanjo-navyLight text-white flex items-center justify-center shrink-0 shadow transition active:scale-95" aria-label="Kirim Pesan">
+                                <i class="fa-solid fa-paper-plane text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
             </div>
-        </aside>
+        </section>
 
-        <!-- MAIN CONTENT AREA -->
-        <main class="flex-1 flex flex-col min-w-0 pb-24 md:pb-0">
-            <!-- Mobile Top Header -->
-            <header class="md:hidden sticky top-0 z-30 bg-smanjo-navy/95 dark:bg-slate-900/95 backdrop-blur-md text-white px-4 py-3 flex items-center justify-between shadow-md border-b border-white/10">
+        <!-- ==================== VIEW 3: KARTU PELAJAR DIGITAL ==================== -->
+        <section id="view-card" class="app-view hidden w-full max-w-xl mx-auto px-4 pt-safe pb-10 space-y-6">
+            <header class="flex items-center justify-between gap-3">
                 <div class="flex items-center gap-2.5">
-                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-smanjo-red to-red-700 flex items-center justify-center border border-smanjo-gold/80 shadow">
-                        <i class="fa-solid fa-graduation-cap text-base"></i>
-                    </div>
+                    <button id="btn-card-back" type="button" class="w-9 h-9 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-200 shadow-sm active:scale-95">
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
                     <div>
-                        <h1 class="font-display font-bold text-sm leading-tight">SMANJO Super App</h1>
-                        <p id="mobile-header-role" class="text-[11px] text-slate-300">SMAN 1 Wongsorejo</p>
+                        <h2 class="font-display text-lg font-extrabold text-slate-800 dark:text-white leading-tight">Kartu Identitas Digital</h2>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400">Tersimpan offline • QR Code SMANJO</p>
                     </div>
                 </div>
-                <div class="flex items-center gap-2">
-                    <button id="btn-theme-mobile" type="button" class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center hover:bg-white/20 transition active:scale-95" aria-label="Ganti Tema">
-                        <i class="fa-solid fa-circle-half-stroke text-sm"></i>
-                    </button>
-                    <button id="btn-logout-mobile" type="button" class="w-9 h-9 rounded-xl bg-smanjo-red/90 flex items-center justify-center hover:bg-smanjo-red transition active:scale-95" aria-label="Keluar">
-                        <i class="fa-solid fa-right-from-bracket text-sm"></i>
-                    </button>
-                </div>
+                <button id="btn-card-edit-profile" type="button" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-bold shadow-sm hover:opacity-85 transition">
+                    <i class="fa-solid fa-pen mr-1.5"></i>Edit
+                </button>
             </header>
 
-            <!-- ==================== VIEW 1: DASHBOARD ==================== -->
-            <section id="view-dashboard" class="app-view p-4 sm:p-6 lg:p-8 max-w-5xl w-full mx-auto space-y-6">
-                <!-- Interactive Hero Card -->
-                <div class="rounded-[1.75rem] aurora-bg p-5 sm:p-7 text-white shadow-2xl relative overflow-hidden border border-white/15">
-                    <div class="absolute right-0 top-0 w-56 h-56 bg-smanjo-gold/20 rounded-full blur-3xl -mr-14 -mt-14 pointer-events-none"></div>
-                    <div class="absolute left-1/3 bottom-0 w-44 h-44 bg-smanjo-red/25 rounded-full blur-3xl -mb-16 pointer-events-none"></div>
-
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative z-10">
-                        <div class="flex items-center gap-4">
-                            <img id="dash-avatar" src="https://placehold.co/100x100/0D2B52/FFFFFF?text=S" alt="Foto Profil" class="w-15 h-15 sm:w-16 sm:h-16 rounded-2xl object-cover border-2 border-smanjo-gold shadow-lg shrink-0" />
-                            <div class="min-w-0">
-                                <div class="flex items-center gap-2">
-                                    <p id="dash-greeting" class="text-xs text-slate-200 font-medium">Selamat datang,</p>
-                                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/15 text-smanjo-gold border border-smanjo-gold/30">#PanggahTatag</span>
-                                </div>
-                                <h2 id="dash-name" class="font-display text-lg sm:text-2xl font-extrabold truncate mt-0.5">Memuat...</h2>
-                                <div class="flex flex-wrap items-center gap-2 mt-1.5">
-                                    <span id="dash-role-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wide bg-smanjo-red text-white shadow-sm">SISWA</span>
-                                    <span id="dash-class-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white/15 text-white backdrop-blur-sm">Kelas</span>
-                                </div>
+            <div class="max-w-md mx-auto rounded-[2rem] overflow-hidden shadow-2xl border border-slate-200/80 dark:border-slate-700/80 bg-white dark:bg-slate-900">
+                <div class="smart-card-pattern p-5 pb-7 text-white relative">
+                    <div class="absolute bottom-0 left-0 right-0 h-1.5 bg-gradient-to-r from-smanjo-red via-smanjo-gold to-smanjo-red"></div>
+                    <div class="flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-2xl bg-white/15 backdrop-blur flex items-center justify-center border border-smanjo-gold/80 shadow">
+                                <i class="fa-solid fa-graduation-cap text-xl text-smanjo-gold"></i>
+                            </div>
+                            <div>
+                                <p class="text-[10px] uppercase tracking-widest text-smanjo-gold font-bold">Smart ID Card Resmi</p>
+                                <h3 class="font-display font-extrabold text-sm sm:text-base leading-tight">SMAN 1 WONGSOREJO</h3>
                             </div>
                         </div>
-                        <button id="btn-dash-open-card" type="button" class="self-start sm:self-center px-4 py-2.5 rounded-2xl bg-white/15 hover:bg-white/25 backdrop-blur-md text-xs font-bold flex items-center gap-2 transition hover:-translate-y-0.5 active:scale-95 border border-white/25 shadow-lg">
-                            <i class="fa-solid fa-qrcode text-smanjo-gold text-sm"></i>
-                            <span>Buka Kartu Digital</span>
-                        </button>
+                        <span id="card-role-pill" class="px-3 py-1 rounded-full text-[10px] font-extrabold uppercase bg-smanjo-red text-white shadow">SISWA</span>
                     </div>
                 </div>
 
-                <!-- 6 Layanan Portal Sekolah -->
-                <div>
-                    <div class="flex items-center justify-between mb-4">
-                        <h3 class="font-display text-base sm:text-lg font-extrabold text-slate-800 dark:text-white flex items-center gap-2">
-                            <span class="w-8 h-8 rounded-xl bg-smanjo-red/10 text-smanjo-red flex items-center justify-center text-sm">
-                                <i class="fa-solid fa-table-cells-large"></i>
-                            </span>
-                            <span>Layanan Portal Sekolah</span>
-                        </h3>
-                        <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-300">6 Layanan Aktif</span>
+                <div class="p-6 pt-0 flex flex-col items-center text-center relative">
+                    <img id="card-avatar" src="https://placehold.co/120x120/0D2B52/FFFFFF?text=S" alt="Foto" class="w-24 h-24 rounded-3xl object-cover border-4 border-white dark:border-slate-900 ring-2 ring-smanjo-gold shadow-xl -mt-10 mb-3 bg-smanjo-navy" />
+                    <h4 id="card-name" class="font-display text-lg font-extrabold text-slate-800 dark:text-white">Nama Pengguna</h4>
+                    <p id="card-class" class="text-xs font-bold text-smanjo-red dark:text-red-400 mt-0.5">Kelas</p>
+
+                    <div class="w-full mt-4 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700 grid grid-cols-2 gap-3 text-left text-xs">
+                        <div>
+                            <p class="text-[10px] text-slate-400 uppercase font-bold tracking-wider">NISN / NIP</p>
+                            <p id="card-nisn" class="font-bold text-slate-800 dark:text-white mt-0.5">-</p>
+                        </div>
+                        <div>
+                            <p class="text-[10px] text-slate-400 uppercase font-bold tracking-wider">ID Direktori</p>
+                            <p id="card-uid-short" class="font-mono font-semibold text-slate-600 dark:text-slate-300 mt-0.5 truncate">-</p>
+                        </div>
                     </div>
 
-                    <div class="grid grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4">
-                        <!-- 1. Ujian CBT -->
-                        <a href="https://ujiansmanjo.web.id" target="_blank" rel="noopener" class="group p-4 sm:p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-blue-400/50 transition-all duration-200 flex flex-col justify-between gap-3.5">
-                            <div class="flex items-center justify-between">
-                                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-600 to-smanjo-navy text-white flex items-center justify-center text-xl shadow-md group-hover:scale-105 transition">
-                                    <i class="fa-solid fa-laptop-file"></i>
-                                </div>
-                                <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-300 dark:text-slate-600 group-hover:text-blue-500 transition"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-display font-bold text-sm sm:text-base text-slate-800 dark:text-white">Ujian CBT</h4>
-                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2">Portal ujian berbasis komputer SMANJO</p>
-                            </div>
-                        </a>
-
-                        <!-- 2. LMS Lite -->
-                        <a href="https://very88.github.io/lmslite" target="_blank" rel="noopener" class="group p-4 sm:p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-emerald-400/50 transition-all duration-200 flex flex-col justify-between gap-3.5">
-                            <div class="flex items-center justify-between">
-                                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center text-xl shadow-md group-hover:scale-105 transition">
-                                    <i class="fa-solid fa-book-open-reader"></i>
-                                </div>
-                                <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-300 dark:text-slate-600 group-hover:text-emerald-500 transition"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-display font-bold text-sm sm:text-base text-slate-800 dark:text-white">LMS Lite</h4>
-                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2">Materi pembelajaran & tugas daring</p>
-                            </div>
-                        </a>
-
-                        <!-- 3. Absen Daring -->
-                        <a href="https://sman1wongsorejo.github.io/Absen.Daring" target="_blank" rel="noopener" class="group p-4 sm:p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-amber-400/50 transition-all duration-200 flex flex-col justify-between gap-3.5">
-                            <div class="flex items-center justify-between">
-                                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 text-white flex items-center justify-center text-xl shadow-md group-hover:scale-105 transition">
-                                    <i class="fa-solid fa-location-dot"></i>
-                                </div>
-                                <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-300 dark:text-slate-600 group-hover:text-amber-500 transition"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-display font-bold text-sm sm:text-base text-slate-800 dark:text-white">Absen Daring</h4>
-                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2">Presensi kehadiran harian berbasis lokasi</p>
-                            </div>
-                        </a>
-
-                        <!-- 4. Si Berselang -->
-                        <a href="https://sman1wongsorejo.github.io/siberselang" target="_blank" rel="noopener" class="group p-4 sm:p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-indigo-400/50 transition-all duration-200 flex flex-col justify-between gap-3.5">
-                            <div class="flex items-center justify-between">
-                                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-600 text-white flex items-center justify-center text-xl shadow-md group-hover:scale-105 transition">
-                                    <i class="fa-solid fa-school-flag"></i>
-                                </div>
-                                <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-300 dark:text-slate-600 group-hover:text-indigo-500 transition"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-display font-bold text-sm sm:text-base text-slate-800 dark:text-white">Si Berselang</h4>
-                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2">Monitoring kebersihan & layanan siswa</p>
-                            </div>
-                        </a>
-
-                        <!-- 5. Lapor Perundungan -->
-                        <a href="https://sman1wongsorejo.github.io/laporperundungan" target="_blank" rel="noopener" class="group p-4 sm:p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-red-400/50 transition-all duration-200 flex flex-col justify-between gap-3.5">
-                            <div class="flex items-center justify-between">
-                                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-smanjo-red to-rose-600 text-white flex items-center justify-center text-xl shadow-md group-hover:scale-105 transition">
-                                    <i class="fa-solid fa-shield-heart"></i>
-                                </div>
-                                <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-300 dark:text-slate-600 group-hover:text-smanjo-red transition"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-display font-bold text-sm sm:text-base text-slate-800 dark:text-white">Lapor Perundungan</h4>
-                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2">Kanal pelaporan aman anti-bullying</p>
-                            </div>
-                        </a>
-
-                        <!-- 6. Admin CBT -->
-                        <a href="https://sman1wongsorejo.github.io/admincbt" target="_blank" rel="noopener" class="group p-4 sm:p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-smanjo-gold/60 transition-all duration-200 flex flex-col justify-between gap-3.5">
-                            <div class="flex items-center justify-between">
-                                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-slate-700 to-slate-900 text-smanjo-gold flex items-center justify-center text-xl shadow-md border border-smanjo-gold/40 group-hover:scale-105 transition">
-                                    <i class="fa-solid fa-user-shield"></i>
-                                </div>
-                                <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-300 dark:text-slate-600 group-hover:text-smanjo-gold transition"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-display font-bold text-sm sm:text-base text-slate-800 dark:text-white">Admin CBT</h4>
-                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2">Panel kontrol & manajemen ujian guru</p>
-                            </div>
-                        </a>
+                    <div class="mt-5 p-4 rounded-3xl bg-white border-2 border-dashed border-smanjo-navy/25 shadow-inner flex flex-col items-center">
+                        <div id="qrcode-container" class="flex items-center justify-center"></div>
+                        <p class="text-[10px] text-slate-500 font-semibold mt-2.5 flex items-center gap-1.5">
+                            <i class="fa-solid fa-shield-check text-emerald-600"></i> Pindai QR untuk absensi & layanan sekolah
+                        </p>
                     </div>
                 </div>
+            </div>
+        </section>
 
-                <!-- Floating Chat FAB -->
-                <button id="btn-fab-chat" type="button" class="fixed right-5 bottom-24 md:bottom-8 z-30 w-14 h-14 rounded-2xl bg-gradient-to-br from-smanjo-navy to-smanjo-navyLight hover:opacity-95 text-white shadow-2xl flex items-center justify-center transition hover:scale-105 active:scale-95 border border-smanjo-gold/50" aria-label="Buka Chat">
-                    <i class="fa-solid fa-comment-dots text-xl"></i>
-                    <span class="unread-badge hidden absolute -top-2 -right-2 min-w-[22px] h-[22px] px-1.5 rounded-full bg-smanjo-red text-white text-[11px] font-extrabold flex items-center justify-center shadow border-2 border-white dark:border-slate-950">0</span>
+        <!-- ==================== VIEW 4: PROFIL ==================== -->
+        <section id="view-profile" class="app-view hidden w-full max-w-xl mx-auto px-4 pt-safe pb-10 space-y-6">
+            <header class="flex items-center gap-2.5">
+                <button id="btn-profile-back" type="button" class="w-9 h-9 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-200 shadow-sm active:scale-95">
+                    <i class="fa-solid fa-arrow-left"></i>
                 </button>
-            </section>
+                <h2 class="font-display text-lg font-extrabold text-slate-800 dark:text-white">Ubah Profil Pengguna</h2>
+            </header>
 
-            <!-- ==================== VIEW 2: CHAT REAL-TIME ==================== -->
-            <section id="view-chat" class="app-view hidden flex-1 flex flex-col md:flex-row h-[calc(100vh-132px)] md:h-screen overflow-hidden relative z-10">
-                <!-- Left Panel: Rooms & Private Chat List -->
-                <div id="chat-list-panel" class="w-full md:w-80 lg:w-96 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-col h-full">
-                    <div class="p-3 border-b border-slate-200 dark:border-slate-800 shrink-0">
-                        <div class="grid grid-cols-2 gap-1 p-1 rounded-2xl bg-slate-100 dark:bg-slate-800">
-                            <button id="tab-group" type="button" class="py-2 rounded-xl text-xs font-bold bg-white dark:bg-slate-700 text-smanjo-navy dark:text-white shadow-sm transition">
-                                <i class="fa-solid fa-users mr-1.5"></i>Grup Diskusi
-                            </button>
-                            <button id="tab-private" type="button" class="py-2 rounded-xl text-xs font-bold text-slate-500 dark:text-slate-400 transition">
-                                <i class="fa-solid fa-user-group mr-1.5"></i>Pesan Pribadi
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Group List -->
-                    <div id="chat-group-list" class="flex-1 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800/70"></div>
-
-                    <!-- Private List (Anti-Duplikat + Pencarian) -->
-                    <div id="chat-private-container" class="hidden flex-1 flex flex-col overflow-hidden">
-                        <div class="p-3 border-b border-slate-100 dark:border-slate-800 shrink-0">
-                            <div class="relative">
-                                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-xs text-slate-400 pointer-events-none"></i>
-                                <input id="private-search-input" type="text" placeholder="Cari nama atau kelas..." class="w-full pl-9 pr-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-smanjo-navy dark:focus:ring-smanjo-gold" />
-                            </div>
-                        </div>
-                        <div id="chat-private-list" class="flex-1 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800/70"></div>
-                    </div>
-                </div>
-
-                <!-- Right Panel: Active Chat Room -->
-                <div id="chat-room-panel" class="hidden md:flex flex-1 flex-col bg-slate-50 dark:bg-slate-950 h-full relative">
-                    <div id="chat-empty-state" class="flex-1 flex flex-col items-center justify-center p-6 text-center text-slate-400">
-                        <div class="w-16 h-16 rounded-3xl bg-slate-200/70 dark:bg-slate-800 flex items-center justify-center text-2xl mb-3 text-smanjo-navy dark:text-smanjo-gold">
-                            <i class="fa-regular fa-comments"></i>
-                        </div>
-                        <p class="font-display font-bold text-slate-700 dark:text-slate-200">Pilih Ruang Obrolan</p>
-                        <p class="text-xs mt-1 max-w-xs">Pilih grup diskusi kelas atau mulai pesan pribadi dengan guru dan teman sekolah.</p>
-                    </div>
-
-                    <div id="chat-active-wrapper" class="hidden flex-1 flex flex-col h-full overflow-hidden">
-                        <!-- Chat Room Header -->
-                        <div class="px-4 py-3 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 shrink-0">
-                            <div class="flex items-center gap-3 min-w-0">
-                                <button id="btn-chat-back" type="button" class="md:hidden w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-200 shrink-0 active:scale-95">
-                                    <i class="fa-solid fa-arrow-left"></i>
-                                </button>
-                                <div id="active-room-icon" class="w-10 h-10 rounded-2xl bg-gradient-to-br from-smanjo-navy to-smanjo-navyLight text-white flex items-center justify-center font-bold shrink-0 shadow-sm">
-                                    <i class="fa-solid fa-users"></i>
-                                </div>
-                                <div class="min-w-0">
-                                    <h3 id="active-room-title" class="font-display font-bold text-sm text-slate-800 dark:text-white truncate">Ruang Umum</h3>
-                                    <p id="active-room-subtitle" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Grup Diskusi SMANJO</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Sticky Pinned Announcement Banner -->
-                        <div id="pinned-banner" class="hidden px-4 py-2.5 bg-amber-50 dark:bg-amber-950/60 border-b border-amber-200 dark:border-amber-800/60 flex items-start justify-between gap-3 shrink-0">
-                            <div class="flex items-start gap-2.5 min-w-0">
-                                <i class="fa-solid fa-thumbtack text-smanjo-red mt-0.5 text-xs shrink-0"></i>
-                                <div class="min-w-0">
-                                    <p class="text-[11px] font-bold text-amber-900 dark:text-amber-300">Pengumuman Disematkan • <span id="pinned-by">Guru</span></p>
-                                    <p id="pinned-text" class="text-xs text-slate-700 dark:text-slate-200 line-clamp-2 mt-0.5"></p>
-                                </div>
-                            </div>
-                            <button id="btn-unpin" type="button" class="hidden px-2.5 py-1 rounded-lg bg-amber-200/80 dark:bg-amber-900 text-amber-900 dark:text-amber-200 text-[11px] font-bold hover:opacity-80 shrink-0">
-                                Lepas Pin
-                            </button>
-                        </div>
-
-                        <!-- Messages Container -->
-                        <div id="chat-messages-container" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
-
-                        <!-- Composer Bar -->
-                        <div class="p-3 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 shrink-0">
-                            <div id="char-counter-wrap" class="hidden text-right text-[11px] font-semibold text-amber-600 dark:text-amber-400 mb-1 pr-2">
-                                <span id="char-counter">0</span> / 2000 karakter
-                            </div>
-                            <div class="flex items-end gap-2">
-                                <button id="btn-open-attachment" type="button" class="w-10 h-10 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-center shrink-0 transition" title="Lampirkan Foto atau Dokumen">
-                                    <i class="fa-solid fa-paperclip"></i>
-                                </button>
-                                <textarea id="chat-input" rows="1" maxlength="2000" placeholder="Tulis pesan..." class="flex-1 resize-none max-h-32 px-4 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 text-sm text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-smanjo-navy dark:focus:ring-smanjo-gold"></textarea>
-                                <button id="btn-send-message" type="button" class="w-10 h-10 rounded-2xl bg-gradient-to-br from-smanjo-navy to-smanjo-navyLight hover:opacity-95 text-white flex items-center justify-center shrink-0 shadow-md transition active:scale-95" aria-label="Kirim Pesan">
-                                    <i class="fa-solid fa-paper-plane text-sm"></i>
-                                </button>
-                            </div>
+            <div class="p-5 sm:p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+                <div class="flex items-center gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
+                    <img id="profile-avatar" src="https://placehold.co/100x100/0D2B52/FFFFFF?text=S" alt="Avatar" class="w-16 h-16 rounded-2xl object-cover border-2 border-smanjo-gold shadow" />
+                    <div class="min-w-0">
+                        <p id="profile-email" class="text-xs text-slate-500 dark:text-slate-400 truncate">-</p>
+                        <div class="flex items-center gap-2 mt-1.5">
+                            <span id="profile-role-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-smanjo-navy text-white">SISWA</span>
+                            <span id="profile-class-label" class="text-xs font-semibold text-slate-600 dark:text-slate-300">-</span>
                         </div>
                     </div>
                 </div>
-            </section>
 
-            <!-- ==================== VIEW 3: KARTU PELAJAR DIGITAL (PREMIUM SMART CARD) ==================== -->
-            <section id="view-card" class="app-view hidden p-4 sm:p-6 lg:p-8 max-w-3xl w-full mx-auto space-y-6">
-                <div class="flex items-center justify-between">
+                <form id="form-edit-profile" class="space-y-4">
                     <div>
-                        <h2 class="font-display text-xl font-extrabold text-slate-800 dark:text-white">Kartu Identitas Digital</h2>
-                        <p class="text-xs text-slate-500 dark:text-slate-400">Tersimpan offline • QR Code terverifikasi SMANJO</p>
+                        <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">Nama Lengkap</label>
+                        <input id="input-profile-name" type="text" maxlength="80" required class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-smanjo-navy" />
                     </div>
-                    <button id="btn-card-edit-profile" type="button" class="px-3.5 py-2 rounded-xl bg-slate-200/80 dark:bg-slate-800 text-xs font-bold hover:opacity-80 transition">
-                        <i class="fa-solid fa-pen mr-1.5"></i>Edit Data
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">NISN (Siswa) / NIP (Guru)</label>
+                        <input id="input-profile-nisn" type="text" maxlength="32" placeholder="Contoh: 0081234567" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-smanjo-navy" />
+                    </div>
+                    <button type="submit" class="w-full py-3 rounded-2xl bg-smanjo-navy hover:bg-smanjo-navyLight text-white font-bold text-sm shadow-md transition active:scale-[0.98]">
+                        <i class="fa-solid fa-floppy-disk mr-2"></i>Simpan & Sinkronkan Profil
                     </button>
-                </div>
+                </form>
+            </div>
 
-                <div class="max-w-md mx-auto rounded-[2rem] overflow-hidden shadow-2xl border border-slate-200/80 dark:border-slate-700/80 bg-white dark:bg-slate-900">
-                    <!-- Smart Card Top Band -->
-                    <div class="smart-card-pattern p-5 pb-7 text-white relative">
-                        <div class="absolute bottom-0 left-0 right-0 h-1.5 bg-gradient-to-r from-smanjo-red via-smanjo-gold to-smanjo-red"></div>
-                        <div class="flex items-center justify-between gap-3">
-                            <div class="flex items-center gap-3">
-                                <div class="w-11 h-11 rounded-2xl bg-white/15 backdrop-blur flex items-center justify-center border border-smanjo-gold/80 shadow">
-                                    <i class="fa-solid fa-graduation-cap text-xl text-smanjo-gold"></i>
-                                </div>
-                                <div>
-                                    <p class="text-[10px] uppercase tracking-widest text-smanjo-gold font-bold">Smart ID Card Resmi</p>
-                                    <h3 class="font-display font-extrabold text-sm sm:text-base leading-tight">SMAN 1 WONGSOREJO</h3>
-                                </div>
-                            </div>
-                            <span id="card-role-pill" class="px-3 py-1 rounded-full text-[10px] font-extrabold uppercase bg-smanjo-red text-white shadow">SISWA</span>
-                        </div>
-                    </div>
-
-                    <!-- Card Body -->
-                    <div class="p-6 pt-0 flex flex-col items-center text-center relative">
-                        <img id="card-avatar" src="https://placehold.co/120x120/0D2B52/FFFFFF?text=S" alt="Foto" class="w-24 h-24 rounded-3xl object-cover border-4 border-white dark:border-slate-900 ring-2 ring-smanjo-gold shadow-xl -mt-10 mb-3 bg-smanjo-navy" />
-                        <h4 id="card-name" class="font-display text-lg font-extrabold text-slate-800 dark:text-white">Nama Pengguna</h4>
-                        <p id="card-class" class="text-xs font-bold text-smanjo-red dark:text-red-400 mt-0.5">Kelas</p>
-
-                        <div class="w-full mt-4 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700 grid grid-cols-2 gap-3 text-left text-xs">
-                            <div>
-                                <p class="text-[10px] text-slate-400 uppercase font-bold tracking-wider">NISN / NIP</p>
-                                <p id="card-nisn" class="font-bold text-slate-800 dark:text-white mt-0.5">-</p>
-                            </div>
-                            <div>
-                                <p class="text-[10px] text-slate-400 uppercase font-bold tracking-wider">ID Direktori</p>
-                                <p id="card-uid-short" class="font-mono font-semibold text-slate-600 dark:text-slate-300 mt-0.5 truncate">-</p>
-                            </div>
-                        </div>
-
-                        <div class="mt-5 p-4 rounded-3xl bg-white border-2 border-dashed border-smanjo-navy/25 shadow-inner flex flex-col items-center">
-                            <div id="qrcode-container" class="flex items-center justify-center"></div>
-                            <p class="text-[10px] text-slate-500 font-semibold mt-2.5 flex items-center gap-1.5">
-                                <i class="fa-solid fa-shield-check text-emerald-600"></i> Pindai QR untuk absensi & layanan sekolah
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- ==================== VIEW 4: PROFIL ==================== -->
-            <section id="view-profile" class="app-view hidden p-4 sm:p-6 lg:p-8 max-w-2xl w-full mx-auto space-y-6">
-                <h2 class="font-display text-xl font-extrabold text-slate-800 dark:text-white">Profil Pengguna</h2>
-
-                <div class="p-5 sm:p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
-                    <div class="flex items-center gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
-                        <img id="profile-avatar" src="https://placehold.co/100x100/0D2B52/FFFFFF?text=S" alt="Avatar" class="w-16 h-16 rounded-2xl object-cover border-2 border-smanjo-gold shadow" />
-                        <div class="min-w-0">
-                            <p id="profile-email" class="text-xs text-slate-500 dark:text-slate-400 truncate">-</p>
-                            <div class="flex items-center gap-2 mt-1.5">
-                                <span id="profile-role-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-smanjo-navy text-white">SISWA</span>
-                                <span id="profile-class-label" class="text-xs font-semibold text-slate-600 dark:text-slate-300">-</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <form id="form-edit-profile" class="space-y-4">
-                        <div>
-                            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">Nama Lengkap</label>
-                            <input id="input-profile-name" type="text" maxlength="80" required class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-smanjo-navy" />
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">NISN (Siswa) / NIP (Guru)</label>
-                            <input id="input-profile-nisn" type="text" maxlength="32" placeholder="Contoh: 0081234567" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-smanjo-navy" />
-                        </div>
-                        <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-smanjo-navy to-smanjo-navyLight hover:opacity-95 text-white font-bold text-sm shadow-md transition active:scale-[0.98]">
-                            <i class="fa-solid fa-floppy-disk mr-2"></i>Simpan & Sinkronkan Profil
-                        </button>
-                    </form>
-                </div>
-
-                <div class="p-4 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-                    <button id="btn-logout-profile" type="button" class="w-full flex items-center justify-between p-3 rounded-xl hover:bg-red-50 dark:hover:bg-red-950/40 text-smanjo-red transition text-sm font-semibold">
-                        <span class="flex items-center gap-3"><i class="fa-solid fa-right-from-bracket w-5"></i> Keluar Akun</span>
-                        <i class="fa-solid fa-chevron-right text-xs"></i>
-                    </button>
-                </div>
-            </section>
-        </main>
-
-        <!-- MOBILE FLOATING GLASS PILL NAVIGATION -->
-        <div class="md:hidden fixed bottom-0 left-0 right-0 z-40 px-3 pb-safe pointer-events-none">
-            <nav class="floating-nav pointer-events-auto max-w-md mx-auto rounded-3xl border border-slate-200/80 dark:border-slate-700/70 shadow-2xl px-2 py-1.5 grid grid-cols-4 gap-1">
-                <button type="button" data-nav="dashboard" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl text-[11px] font-semibold transition">
-                    <i class="fa-solid fa-house text-base mb-0.5"></i>
-                    <span>Beranda</span>
+            <div class="p-3 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+                <button id="btn-logout-profile" type="button" class="w-full flex items-center justify-between p-3 rounded-xl hover:bg-red-50 dark:hover:bg-red-950/40 text-smanjo-red transition text-sm font-semibold">
+                    <span class="flex items-center gap-3"><i class="fa-solid fa-right-from-bracket w-5"></i> Keluar Akun</span>
+                    <i class="fa-solid fa-chevron-right text-xs"></i>
                 </button>
-                <button type="button" data-nav="chat" class="mobile-nav-btn relative flex flex-col items-center justify-center py-1.5 rounded-2xl text-[11px] font-semibold transition">
-                    <i class="fa-solid fa-comments text-base mb-0.5"></i>
-                    <span>Chat</span>
-                    <span class="unread-badge hidden absolute top-0.5 right-3 min-w-[18px] h-[18px] px-1 rounded-full bg-smanjo-red text-white text-[10px] font-bold flex items-center justify-center shadow">0</span>
-                </button>
-                <button type="button" data-nav="card" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl text-[11px] font-semibold transition">
-                    <i class="fa-solid fa-id-card text-base mb-0.5"></i>
-                    <span>Kartu</span>
-                </button>
-                <button type="button" data-nav="profile" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl text-[11px] font-semibold transition">
-                    <i class="fa-solid fa-user text-base mb-0.5"></i>
-                    <span>Profil</span>
-                </button>
-            </nav>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== MODAL: PENGATURAN (SETTINGS) ==================== -->
+    <div id="modal-settings" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
+        <div class="w-full max-w-sm bg-white dark:bg-slate-900 rounded-3xl p-5 shadow-2xl border border-slate-200 dark:border-slate-700 space-y-3">
+            <div class="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-800">
+                <h3 class="font-display font-bold text-base text-slate-800 dark:text-white">Pengaturan</h3>
+                <button id="btn-close-settings" type="button" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <button id="btn-settings-theme" type="button" class="w-full flex items-center justify-between p-3 rounded-2xl hover:bg-slate-50 dark:hover:bg-slate-800 transition text-sm font-semibold">
+                <span class="flex items-center gap-3"><i class="fa-solid fa-circle-half-stroke text-smanjo-navy dark:text-smanjo-gold w-5"></i> Mode Terang / Gelap</span>
+                <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i>
+            </button>
+            <button id="btn-settings-profile" type="button" class="w-full flex items-center justify-between p-3 rounded-2xl hover:bg-slate-50 dark:hover:bg-slate-800 transition text-sm font-semibold">
+                <span class="flex items-center gap-3"><i class="fa-solid fa-user-pen text-smanjo-teal w-5"></i> Ubah Profil</span>
+                <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i>
+            </button>
+            <button id="btn-settings-logout" type="button" class="w-full flex items-center justify-between p-3 rounded-2xl hover:bg-red-50 dark:hover:bg-red-950/40 text-smanjo-red transition text-sm font-semibold">
+                <span class="flex items-center gap-3"><i class="fa-solid fa-right-from-bracket w-5"></i> Keluar Akun</span>
+                <i class="fa-solid fa-chevron-right text-xs"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: MULAI PESAN PRIBADI BARU ==================== -->
+    <div id="modal-new-private" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
+        <div class="w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl p-5 shadow-2xl border border-slate-200 dark:border-slate-700 flex flex-col max-h-[82vh]">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800 shrink-0">
+                <h3 class="font-display font-bold text-base text-slate-800 dark:text-white">Mulai Pesan Pribadi Baru</h3>
+                <button id="btn-close-new-private" type="button" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="py-3 shrink-0">
+                <div class="relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-xs text-slate-400 pointer-events-none"></i>
+                    <input id="new-private-search-input" type="text" placeholder="Cari nama atau kelas..." class="w-full pl-9 pr-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-smanjo-navy dark:focus:ring-smanjo-gold" />
+                </div>
+            </div>
+            <div id="new-private-user-list" class="flex-1 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800/70"></div>
         </div>
     </div>
 
@@ -676,7 +750,7 @@
                 <input id="setup-nisn" type="text" maxlength="32" placeholder="Nomor induk Anda" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
             </div>
 
-            <button id="btn-submit-role" type="button" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-smanjo-navy to-smanjo-navyLight hover:opacity-95 text-white font-bold text-sm shadow-lg transition active:scale-[0.98]">
+            <button id="btn-submit-role" type="button" class="w-full py-3.5 rounded-2xl bg-smanjo-navy hover:bg-smanjo-navyLight text-white font-bold text-sm shadow-lg transition active:scale-[0.98]">
                 Simpan & Masuk Aplikasi
             </button>
         </div>
@@ -747,6 +821,7 @@
         // State Aplikasi
         let currentUser = null;
         let activeRoom = null;
+        let activeClassFilter = 'ALL';
         let unsubscribeMessages = null;
         let unsubscribeRoomMeta = null;
         let unsubscribePrivateList = null;
@@ -757,7 +832,7 @@
         let pendingAuthUser = null;
 
         // =========================================================================
-        // 2. SANITASI ZERO-TRUST, THEME & UTILITIES
+        // 2. SANITASI ZERO-TRUST, LOCAL READ TRACKER & UTILITIES
         // =========================================================================
         function safeStr(val, maxLen) {
             const s = (val == null ? '' : String(val)).trim();
@@ -782,7 +857,7 @@
             return (cleaned.length >= 6 && cleaned.length <= 64) ? cleaned : generateUUID();
         }
 
-        // Payload exact 9 field sesuai isValidChatUser di Firestore Rules
+        // Exact 9 field sesuai isValidChatUser di Firestore Rules
         function buildChatUserPayload(userObj) {
             return {
                 userId: safeStr(userObj.authUid, 128),
@@ -797,7 +872,7 @@
             };
         }
 
-        // Payload exact sesuai isValidDirectoryUser di Firestore Rules
+        // Exact field sesuai isValidDirectoryUser di Firestore Rules
         function buildDirectoryUserPayload(userObj) {
             return {
                 userId: ensureValidDirectoryId(userObj.directoryUserId),
@@ -811,12 +886,53 @@
             };
         }
 
-        function getTimeGreeting() {
-            const h = new Date().getHours();
-            if (h < 11) return 'Selamat pagi,';
-            if (h < 15) return 'Selamat siang,';
-            if (h < 18) return 'Selamat sore,';
-            return 'Selamat malam,';
+        // === PELACAK WAKTU TERAKHIR DIBACA (FIX BUG BADGE TIDAK HILANG) ===
+        function getReadMap() {
+            if (!currentUser) return {};
+            try {
+                return JSON.parse(localStorage.getItem(`smanjo_read_ts_${currentUser.authUid}`) || '{}') || {};
+            } catch {
+                return {};
+            }
+        }
+
+        function markChatReadLocal(chatId, latestTs = 0) {
+            if (!currentUser || !chatId) return;
+            const map = getReadMap();
+            const tsVal = Math.max(Date.now(), Number(latestTs) || 0, Number(map[chatId]) || 0);
+            map[chatId] = tsVal;
+            try {
+                localStorage.setItem(`smanjo_read_ts_${currentUser.authUid}`, JSON.stringify(map));
+            } catch (e) {
+                console.warn("Gagal simpan readMap:", e);
+            }
+            recalcUnreadBadges();
+            renderPrivateChatList();
+        }
+
+        function isPrivateChatUnread(chatDoc, readMap) {
+            if (!currentUser || !chatDoc) return false;
+            if (!chatDoc.lastSenderId || chatDoc.lastSenderId === currentUser.directoryUserId) return false;
+            if (activeRoom && activeRoom.type === 'private' && activeRoom.id === chatDoc.id) return false;
+            const lastMs = chatDoc.lastTimestamp?.toMillis ? chatDoc.lastTimestamp.toMillis() : (Number(chatDoc.lastTimestamp) || 0);
+            const readMs = Number(readMap[chatDoc.id]) || 0;
+            return lastMs > readMs;
+        }
+
+        function recalcUnreadBadges() {
+            const readMap = getReadMap();
+            let count = 0;
+            privateChatsCache.forEach(c => {
+                if (isPrivateChatUnread(c, readMap)) count++;
+            });
+
+            const label = count > 99 ? '99+' : String(count);
+            document.querySelectorAll('.unread-badge').forEach(el => {
+                el.textContent = label;
+                el.classList.toggle('hidden', count <= 0);
+            });
+            const bellDot = document.getElementById('bell-unread-dot');
+            if (bellDot) bellDot.classList.toggle('hidden', count <= 0);
         }
 
         function initTheme() {
@@ -842,7 +958,7 @@
             el.className = `toast-anim px-4 py-3 rounded-2xl shadow-xl text-xs font-semibold text-center pointer-events-auto ${colors[type] || colors.info}`;
             el.textContent = message;
             container.appendChild(el);
-            setTimeout(() => el.remove(), 3400);
+            setTimeout(() => el.remove(), 3200);
         }
 
         function classToRoomId(className) {
@@ -1002,7 +1118,7 @@
             btn.textContent = "Menyimpan profil...";
 
             try {
-                // WAJIB BERURUTAN: simpan chat_users terlebih dahulu agar hasUserProfile() bernilai true di Rules /users
+                // WAJIB BERURUTAN: chat_users dulu baru users
                 await setDoc(doc(db, 'chat_users', currentUser.authUid), buildChatUserPayload(currentUser));
                 await syncUserToDirectory(currentUser);
 
@@ -1024,6 +1140,7 @@
         }
 
         async function handleLogout() {
+            closeModal('modal-settings');
             if (unsubscribeMessages) unsubscribeMessages();
             if (unsubscribeRoomMeta) unsubscribeRoomMeta();
             if (unsubscribePrivateList) unsubscribePrivateList();
@@ -1050,22 +1167,42 @@
 
         function renderUserUI() {
             if (!currentUser) return;
-            const avatarFallback = `https://placehold.co/120x120/0D2B52/FFFFFF?text=${encodeURIComponent(currentUser.fullName.charAt(0))}`;
+            const initial = (currentUser.fullName || 'S').charAt(0).toUpperCase();
+            const avatarFallback = `https://placehold.co/120x120/0D2B52/FFFFFF?text=${encodeURIComponent(initial)}`;
             const photo = currentUser.photoUrl || avatarFallback;
             const isGuru = currentUser.role === 'GURU';
 
-            document.getElementById('mobile-header-role').textContent = `${currentUser.role} • ${currentUser.className}`;
-            document.getElementById('dash-greeting').textContent = getTimeGreeting();
+            // Chat User Profile Card (di tab Grup Kelas)
+            const chatCard = document.getElementById('chat-user-card');
+            chatCard.className = isGuru
+                ? 'p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-smanjo-gold/70 shadow-sm flex items-center gap-3'
+                : 'p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-smanjo-navy/25 dark:border-slate-700 shadow-sm flex items-center gap-3';
 
-            // Dashboard
-            document.getElementById('dash-avatar').src = photo;
-            document.getElementById('dash-name').textContent = currentUser.fullName;
-            const dashRole = document.getElementById('dash-role-badge');
-            dashRole.textContent = currentUser.role;
-            dashRole.className = isGuru
-                ? "px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase tracking-wide bg-smanjo-gold text-smanjo-navyDark shadow-sm"
-                : "px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wide bg-smanjo-red text-white shadow-sm";
-            document.getElementById('dash-class-badge').textContent = currentUser.className;
+            const chatAvatar = document.getElementById('chat-user-avatar');
+            chatAvatar.className = `w-11 h-11 rounded-full ${isGuru ? 'bg-smanjo-amber' : 'bg-smanjo-navy'} text-white font-bold flex items-center justify-center shrink-0 text-base overflow-hidden`;
+            chatAvatar.innerHTML = '';
+            if (currentUser.photoUrl) {
+                const img = document.createElement('img');
+                img.src = currentUser.photoUrl;
+                img.alt = currentUser.fullName;
+                img.className = 'w-full h-full object-cover';
+                img.onerror = () => { chatAvatar.textContent = initial; };
+                chatAvatar.appendChild(img);
+            } else {
+                chatAvatar.textContent = initial;
+            }
+
+            document.getElementById('chat-user-name').textContent = currentUser.fullName;
+            const rolePill = document.getElementById('chat-user-role-pill');
+            if (isGuru) {
+                rolePill.innerHTML = '<i class="fa-solid fa-circle-check mr-1"></i>GURU';
+                rolePill.className = 'px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-50 dark:bg-amber-900/40 text-amber-700 dark:text-smanjo-gold border border-smanjo-gold/70 shrink-0';
+                document.getElementById('chat-user-sub').textContent = 'Semua Kelas • Moderasi Guru Aktif';
+            } else {
+                rolePill.textContent = currentUser.className;
+                rolePill.className = 'px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-blue-50 dark:bg-blue-900/40 text-smanjo-navy dark:text-blue-300 border border-blue-200 dark:border-blue-800 shrink-0';
+                document.getElementById('chat-user-sub').textContent = `Kelas ${currentUser.className} • Siswa SMANJO`;
+            }
 
             // ID Card
             document.getElementById('card-avatar').src = photo;
@@ -1117,7 +1254,6 @@
             localStorage.setItem('smanjo_offline_profile', JSON.stringify(currentUser));
 
             try {
-                // Gunakan setDoc payload lengkap (userId + updatedAt) agar 100% lolos isValidChatUser
                 await setDoc(doc(db, 'chat_users', currentUser.authUid), buildChatUserPayload(currentUser));
                 await syncUserToDirectory(currentUser);
                 renderUserUI();
@@ -1131,24 +1267,16 @@
         function switchView(viewName) {
             document.querySelectorAll('.app-view').forEach(el => el.classList.add('hidden'));
             document.getElementById(`view-${viewName}`)?.classList.remove('hidden');
-
-            document.querySelectorAll('.nav-btn').forEach(btn => {
-                const active = btn.dataset.nav === viewName;
-                btn.className = active
-                    ? "nav-btn w-full flex items-center justify-between px-4 py-3 rounded-2xl text-sm font-bold bg-white/15 text-white shadow-sm border border-white/10 transition"
-                    : "nav-btn w-full flex items-center justify-between px-4 py-3 rounded-2xl text-sm font-medium text-slate-300 hover:bg-white/10 transition";
-            });
-
-            document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
-                const active = btn.dataset.nav === viewName;
-                btn.className = active
-                    ? "mobile-nav-btn relative flex flex-col items-center justify-center py-1.5 rounded-2xl text-[11px] font-bold text-smanjo-navy dark:text-smanjo-gold bg-smanjo-navy/10 dark:bg-smanjo-gold/15 transition"
-                    : "mobile-nav-btn relative flex flex-col items-center justify-center py-1.5 rounded-2xl text-[11px] font-medium text-slate-400 transition";
-            });
+            if (viewName !== 'chat') {
+                // Jika keluar dari halaman chat, pastikan activeRoom di-reset agar pesan baru tetap memicu badge
+                if (unsubscribeMessages) { unsubscribeMessages(); unsubscribeMessages = null; }
+                if (unsubscribeRoomMeta) { unsubscribeRoomMeta(); unsubscribeRoomMeta = null; }
+                activeRoom = null;
+            }
         }
 
         // =========================================================================
-        // 5. CHAT REAL-TIME (GRUP DISKUSI & PESAN PRIBADI ANTI-DUPLIKAT)
+        // 5. CHAT REAL-TIME (GRUP KELAS, PESAN PRIBADI & ANTI-DUPLIKAT)
         // =========================================================================
         function initRealtimeListeners() {
             if (!currentUser) return;
@@ -1157,6 +1285,7 @@
             unsubscribeDirectory = onSnapshot(collection(db, 'users'), (snap) => {
                 directoryUsers = snap.docs.map(d => d.data());
                 renderPrivateChatList();
+                renderNewPrivateDirectoryList();
             });
 
             if (unsubscribePrivateList) unsubscribePrivateList();
@@ -1164,134 +1293,132 @@
             unsubscribePrivateList = onSnapshot(qPriv, (snap) => {
                 privateChatsCache = snap.docs.map(d => ({ id: d.id, ...d.data() }))
                     .sort((a, b) => (b.lastTimestamp?.toMillis?.() || 0) - (a.lastTimestamp?.toMillis?.() || 0));
+
+                // Jika ruang chat pribadi sedang aktif terbuka, langsung tandai terbaca
+                if (activeRoom && activeRoom.type === 'private') {
+                    const activeDoc = privateChatsCache.find(c => c.id === activeRoom.id);
+                    if (activeDoc) {
+                        const latestMs = activeDoc.lastTimestamp?.toMillis ? activeDoc.lastTimestamp.toMillis() : Date.now();
+                        markChatReadLocal(activeRoom.id, latestMs);
+                        return;
+                    }
+                }
+
+                recalcUnreadBadges();
                 renderPrivateChatList();
-
-                const unreadPriv = privateChatsCache.filter(c => c.lastSenderId && c.lastSenderId !== currentUser.directoryUserId).length;
-                updateUnreadBadges(unreadPriv);
-            });
-        }
-
-        function updateUnreadBadges(count) {
-            const label = count > 99 ? '99+' : String(count);
-            document.querySelectorAll('.unread-badge').forEach(el => {
-                el.textContent = label;
-                el.classList.toggle('hidden', count <= 0);
             });
         }
 
         function switchChatTab(tab) {
+            const isGroup = tab === 'group';
             const tG = document.getElementById('tab-group');
             const tP = document.getElementById('tab-private');
-            const activeCls = "py-2 rounded-xl text-xs font-bold bg-white dark:bg-slate-700 text-smanjo-navy dark:text-white shadow-sm transition";
-            const idleCls = "py-2 rounded-xl text-xs font-bold text-slate-500 dark:text-slate-400 transition";
-            tG.className = tab === 'group' ? activeCls : idleCls;
-            tP.className = tab === 'private' ? activeCls : idleCls;
-            document.getElementById('chat-group-list').classList.toggle('hidden', tab !== 'group');
-            document.getElementById('chat-private-container').classList.toggle('hidden', tab !== 'private');
+            tG.className = isGroup
+                ? 'relative py-2.5 flex flex-col items-center justify-center gap-1 text-smanjo-navy dark:text-white font-bold text-xs transition'
+                : 'relative py-2.5 flex flex-col items-center justify-center gap-1 text-slate-500 dark:text-slate-400 font-semibold text-xs transition';
+            tP.className = !isGroup
+                ? 'relative py-2.5 flex flex-col items-center justify-center gap-1 text-smanjo-navy dark:text-white font-bold text-xs transition'
+                : 'relative py-2.5 flex flex-col items-center justify-center gap-1 text-slate-500 dark:text-slate-400 font-semibold text-xs transition';
+
+            document.getElementById('tab-group-bar').classList.toggle('hidden', !isGroup);
+            document.getElementById('tab-private-bar').classList.toggle('hidden', isGroup);
+            document.getElementById('chat-group-container').classList.toggle('hidden', !isGroup);
+            document.getElementById('chat-private-container').classList.toggle('hidden', isGroup);
+        }
+
+        function setClassFilter(filter) {
+            activeClassFilter = filter;
+            document.querySelectorAll('.class-filter-btn').forEach(btn => {
+                const active = btn.dataset.filter === filter;
+                btn.className = active
+                    ? 'class-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300 shrink-0 transition'
+                    : 'class-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 shrink-0 transition';
+            });
+            renderGroupList();
         }
 
         function renderGroupList() {
+            if (!currentUser) return;
+            const isGuru = currentUser.role === 'GURU';
+            const filtersWrap = document.getElementById('guru-class-filters');
+            const titleEl = document.getElementById('group-section-title');
+            const countPill = document.getElementById('group-count-pill');
             const listEl = document.getElementById('chat-group-list');
-            listEl.innerHTML = '';
 
-            const rooms = [
-                { id: 'ruang_umum', title: 'Ruang Umum SMANJO', subtitle: 'Pengumuman & diskusi seluruh warga sekolah', icon: 'fa-bullhorn', isGeneral: true }
-            ];
+            filtersWrap.classList.toggle('hidden', !isGuru);
 
-            if (currentUser.role === 'GURU') {
-                CLASS_LIST.forEach(c => rooms.push({
-                    id: classToRoomId(c),
-                    title: `Kelas ${c}`,
-                    subtitle: 'Grup Diskusi Kelas',
-                    icon: 'fa-users',
-                    isGeneral: false
-                }));
-            } else {
-                rooms.push({
-                    id: classToRoomId(currentUser.className),
-                    title: `Kelas ${currentUser.className}`,
-                    subtitle: 'Grup Diskusi Kelas Anda',
-                    icon: 'fa-users',
-                    isGeneral: false
+            let classesToShow = [];
+            if (isGuru) {
+                titleEl.textContent = 'Semua Grup Kelas (X – XII)';
+                classesToShow = CLASS_LIST.filter(c => {
+                    if (activeClassFilter === 'ALL') return true;
+                    return c.startsWith(activeClassFilter + '-');
                 });
+                countPill.textContent = `${classesToShow.length} Grup`;
+            } else {
+                titleEl.textContent = 'Grup Kelas Anda';
+                classesToShow = [currentUser.className];
+                countPill.textContent = '1 Grup';
             }
 
-            rooms.forEach(r => {
+            listEl.innerHTML = '';
+            classesToShow.forEach(c => {
+                const roomId = classToRoomId(c);
                 const btn = document.createElement('button');
                 btn.type = 'button';
-                btn.dataset.roomId = r.id;
-                btn.className = 'w-full p-3.5 flex items-center gap-3 hover:bg-slate-50 dark:hover:bg-slate-800/60 active:bg-slate-100 dark:active:bg-slate-800 transition text-left cursor-pointer';
+                btn.className = 'w-full p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow hover:border-smanjo-navy/30 transition active:scale-[0.99] flex items-center gap-3 text-left';
 
                 const iconWrap = document.createElement('div');
-                iconWrap.className = `w-11 h-11 rounded-2xl ${r.isGeneral ? 'bg-gradient-to-br from-smanjo-red to-rose-600' : 'bg-gradient-to-br from-smanjo-navy to-smanjo-navyLight'} text-white flex items-center justify-center shrink-0 shadow-sm`;
-                const icon = document.createElement('i');
-                icon.className = `fa-solid ${r.icon}`;
-                iconWrap.appendChild(icon);
+                iconWrap.className = 'w-11 h-11 rounded-2xl bg-teal-50 dark:bg-teal-900/30 text-smanjo-teal dark:text-teal-300 flex items-center justify-center shrink-0';
+                iconWrap.innerHTML = '<i class="fa-solid fa-users text-base"></i>';
 
-                const infoWrap = document.createElement('div');
-                infoWrap.className = 'min-w-0 flex-1';
-                const titleEl = document.createElement('h4');
-                titleEl.className = 'font-bold text-sm text-slate-800 dark:text-white truncate';
-                titleEl.textContent = r.title;
-                const subEl = document.createElement('p');
-                subEl.className = 'text-xs text-slate-500 dark:text-slate-400 truncate';
-                subEl.textContent = r.subtitle;
-                infoWrap.append(titleEl, subEl);
+                const info = document.createElement('div');
+                info.className = 'min-w-0 flex-1';
 
-                btn.append(iconWrap, infoWrap);
+                const topRow = document.createElement('div');
+                topRow.className = 'flex items-center gap-1.5';
+                const h4 = document.createElement('h4');
+                h4.className = 'font-display font-bold text-sm text-slate-800 dark:text-white truncate';
+                h4.textContent = `Grup Kelas ${c}`;
+                topRow.appendChild(h4);
+
+                if (isGuru) {
+                    const shield = document.createElement('i');
+                    shield.className = 'fa-solid fa-shield text-[11px] text-smanjo-amber shrink-0';
+                    topRow.appendChild(shield);
+                }
+
+                const sub = document.createElement('p');
+                sub.className = 'text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5';
+                sub.textContent = 'Diskusi pelajaran, tugas, dan informasi kelas';
+                info.append(topRow, sub);
+
+                const chev = document.createElement('i');
+                chev.className = 'fa-solid fa-chevron-right text-xs text-slate-400 shrink-0';
+
+                btn.append(iconWrap, info, chev);
                 btn.addEventListener('click', () => {
-                    openChatRoom('group', r.id, r.title, r.subtitle);
+                    openChatRoom('group', roomId, `Grup Kelas ${c}`, 'Grup Diskusi SMANJO');
                 });
                 listEl.appendChild(btn);
             });
         }
 
-        function renderPrivateChatList() {
-            const listEl = document.getElementById('chat-private-list');
-            if (!listEl || !currentUser) return;
-
-            const searchQ = (document.getElementById('private-search-input')?.value || '').toLowerCase().trim();
-
-            const chatByPeerId = new Map();
-            privateChatsCache.forEach(c => {
-                const participants = Array.isArray(c.participants) ? c.participants : [];
-                const peerId = participants.find(id => id !== currentUser.directoryUserId);
-                if (!peerId) return;
-
-                const ts = c.lastTimestamp?.toMillis ? c.lastTimestamp.toMillis() : (Number(c.lastTimestamp) || 0);
-                const existing = chatByPeerId.get(peerId);
-                if (!existing || ts > existing.lastTimestamp) {
-                    chatByPeerId.set(peerId, {
-                        chatId: c.id,
-                        peerId,
-                        name: (c.participantNames && c.participantNames[peerId]) || 'Pengguna',
-                        role: (c.participantRoles && c.participantRoles[peerId]) || '',
-                        className: (c.participantClasses && c.participantClasses[peerId]) || '',
-                        lastMessage: c.lastMessage || '',
-                        lastTimestamp: ts
-                    });
-                }
-            });
-
-            // Deduplikasi ketat berbasis Map (authUid -> userId -> nama+role)
+        // Deduplikasi direktori pengguna (digunakan oleh Pesan Pribadi & Modal Chat Baru)
+        function getDeduplicatedDirectory() {
             const uniqueMap = new Map();
+            directoryUsers.forEach(u => {
+                if (!u) return;
+                if ((u.authUid && u.authUid === currentUser.authUid) || (u.userId && u.userId === currentUser.directoryUserId)) return;
 
-            const upsertEntry = (entry) => {
-                if (
-                    (entry.authUid && entry.authUid === currentUser.authUid) ||
-                    (entry.userId && entry.userId === currentUser.directoryUserId)
-                ) {
-                    return;
-                }
-
-                const normalizedName = (entry.name || '').toLowerCase().trim();
-                const primaryKey = entry.authUid || entry.userId || normalizedName;
+                const normName = (u.name || '').toLowerCase().trim();
+                const primaryKey = u.authUid || u.userId || normName;
                 if (!primaryKey) return;
 
                 let matchedKey = primaryKey;
-                if (!uniqueMap.has(primaryKey) && normalizedName) {
+                if (!uniqueMap.has(primaryKey) && normName) {
                     for (const [k, v] of uniqueMap.entries()) {
-                        if ((v.name || '').toLowerCase().trim() === normalizedName && (v.role || '') === (entry.role || '')) {
+                        if ((v.name || '').toLowerCase().trim() === normName && (v.role || '') === (u.role || '')) {
                             matchedKey = k;
                             break;
                         }
@@ -1299,155 +1426,200 @@
                 }
 
                 const existing = uniqueMap.get(matchedKey);
-                if (!existing) {
-                    uniqueMap.set(matchedKey, entry);
-                    return;
-                }
-
-                const existingScore = existing.lastTimestamp || 0;
-                const incomingScore = entry.lastTimestamp || 0;
-                const existingSeen = existing.lastSeen || 0;
-                const incomingSeen = entry.lastSeen || 0;
-
-                const pickIncoming = incomingScore > existingScore || (incomingScore === existingScore && incomingSeen > existingSeen);
-                const winner = pickIncoming ? entry : existing;
-                const fallback = pickIncoming ? existing : entry;
-
-                uniqueMap.set(matchedKey, {
-                    userId: winner.userId || fallback.userId,
-                    authUid: winner.authUid || fallback.authUid,
-                    chatId: winner.chatId || fallback.chatId || '',
-                    name: winner.name || fallback.name,
-                    role: winner.role || fallback.role,
-                    className: winner.className || fallback.className,
-                    photoUrl: winner.photoUrl || fallback.photoUrl || '',
-                    lastMessage: winner.lastMessage || fallback.lastMessage || '',
-                    lastTimestamp: Math.max(existingScore, incomingScore),
-                    lastSeen: Math.max(existingSeen, incomingSeen)
-                });
-            };
-
-            directoryUsers.forEach(u => {
-                const chatInfo = chatByPeerId.get(u.userId);
                 const seenMs = u.lastSeen?.toMillis ? u.lastSeen.toMillis() : 0;
-                upsertEntry({
-                    userId: u.userId,
-                    authUid: u.authUid || '',
-                    chatId: chatInfo?.chatId || '',
-                    name: u.name || chatInfo?.name || 'Pengguna',
-                    role: u.role || chatInfo?.role || '',
-                    className: u.className || chatInfo?.className || '',
-                    photoUrl: u.photoUrl || '',
-                    lastMessage: chatInfo?.lastMessage || '',
-                    lastTimestamp: chatInfo?.lastTimestamp || 0,
-                    lastSeen: seenMs
-                });
+                if (!existing || seenMs > (existing._seenMs || 0)) {
+                    uniqueMap.set(matchedKey, { ...u, _seenMs: seenMs });
+                }
+            });
+            return Array.from(uniqueMap.values()).sort((a, b) => (a.name || '').localeCompare(b.name || '', 'id'));
+        }
+
+        function renderPrivateChatList() {
+            const listEl = document.getElementById('chat-private-list');
+            if (!listEl || !currentUser) return;
+
+            const readMap = getReadMap();
+            const dirById = new Map();
+            directoryUsers.forEach(u => {
+                if (u && u.userId) dirById.set(u.userId, u);
             });
 
-            chatByPeerId.forEach(c => {
-                upsertEntry({
-                    userId: c.peerId,
-                    authUid: '',
-                    chatId: c.chatId,
-                    name: c.name,
-                    role: c.role,
-                    className: c.className,
-                    photoUrl: '',
-                    lastMessage: c.lastMessage,
-                    lastTimestamp: c.lastTimestamp,
-                    lastSeen: 0
-                });
+            // Deduplikasi ketat percakapan pribadi yang sudah ada
+            const uniqueChats = new Map();
+            privateChatsCache.forEach(c => {
+                const participants = Array.isArray(c.participants) ? c.participants : [];
+                const peerId = participants.find(id => id !== currentUser.directoryUserId);
+                if (!peerId) return;
+
+                const dirUser = dirById.get(peerId) || {};
+                const name = (c.participantNames && c.participantNames[peerId]) || dirUser.name || 'Pengguna';
+                const role = (c.participantRoles && c.participantRoles[peerId]) || dirUser.role || 'SISWA';
+                const className = (c.participantClasses && c.participantClasses[peerId]) || dirUser.className || '';
+                const photoUrl = dirUser.photoUrl || '';
+                const ts = c.lastTimestamp?.toMillis ? c.lastTimestamp.toMillis() : (Number(c.lastTimestamp) || 0);
+                const unread = isPrivateChatUnread(c, readMap);
+
+                const normKey = dirUser.authUid || `${name.toLowerCase().trim()}_${role}`;
+                const existing = uniqueChats.get(normKey);
+                if (!existing || ts > existing.lastTimestamp) {
+                    uniqueChats.set(normKey, {
+                        chatId: c.id,
+                        peerId,
+                        name,
+                        role,
+                        className,
+                        photoUrl,
+                        lastMessage: c.lastMessage || '',
+                        lastTimestamp: ts,
+                        unread
+                    });
+                }
             });
 
-            const cleanList = Array.from(uniqueMap.values())
-                .filter(item => {
-                    if (!searchQ) return true;
-                    return (
-                        (item.name || '').toLowerCase().includes(searchQ) ||
-                        (item.className || '').toLowerCase().includes(searchQ) ||
-                        (item.role || '').toLowerCase().includes(searchQ)
-                    );
-                })
-                .sort((a, b) => {
-                    if (b.lastTimestamp !== a.lastTimestamp) return b.lastTimestamp - a.lastTimestamp;
-                    return (a.name || '').localeCompare(b.name || '', 'id');
-                });
-
+            const items = Array.from(uniqueChats.values()).sort((a, b) => b.lastTimestamp - a.lastTimestamp);
             listEl.innerHTML = '';
 
-            if (!cleanList.length) {
+            if (!items.length) {
                 const empty = document.createElement('div');
-                empty.className = 'p-6 text-center text-xs text-slate-400';
-                empty.textContent = 'Tidak ada kontak ditemukan.';
+                empty.className = 'py-14 px-6 text-center text-slate-400 space-y-2';
+                empty.innerHTML = '<i class="fa-regular fa-comment-dots text-3xl opacity-50"></i><p class="text-xs">Belum ada pesan pribadi.<br/>Ketuk tombol <b>+</b> di kanan bawah untuk memulai.</p>';
                 listEl.appendChild(empty);
                 return;
             }
 
-            cleanList.forEach(item => {
+            items.forEach(item => {
+                const isGuru = item.role === 'GURU';
                 const btn = document.createElement('button');
                 btn.type = 'button';
-                btn.dataset.chatKey = item.userId;
-                btn.className = 'w-full p-3.5 flex items-center gap-3 hover:bg-slate-50 dark:hover:bg-slate-800/60 active:bg-slate-100 dark:active:bg-slate-800 transition text-left cursor-pointer';
+                btn.className = 'w-full p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow hover:border-smanjo-navy/30 transition active:scale-[0.99] flex items-center gap-3 text-left';
 
-                const avatarWrap = document.createElement('div');
-                avatarWrap.className = 'w-11 h-11 rounded-full bg-smanjo-navy text-white font-bold flex items-center justify-center shrink-0 text-sm overflow-hidden border border-slate-200 dark:border-slate-700';
+                // Avatar bulat (oranye amber untuk Guru, navy untuk Siswa)
+                const avatar = document.createElement('div');
+                avatar.className = `w-11 h-11 rounded-full ${isGuru ? 'bg-smanjo-amber' : 'bg-smanjo-navy'} text-white font-bold flex items-center justify-center shrink-0 text-sm overflow-hidden`;
                 if (item.photoUrl) {
                     const img = document.createElement('img');
                     img.src = item.photoUrl;
                     img.alt = item.name;
                     img.className = 'w-full h-full object-cover';
-                    img.onerror = () => {
-                        avatarWrap.textContent = (item.name || 'U').slice(0, 2).toUpperCase();
-                    };
-                    avatarWrap.appendChild(img);
+                    img.onerror = () => { avatar.textContent = (item.name || 'U').charAt(0).toUpperCase(); };
+                    avatar.appendChild(img);
                 } else {
-                    avatarWrap.textContent = (item.name || 'U').slice(0, 2).toUpperCase();
+                    avatar.textContent = (item.name || 'U').charAt(0).toUpperCase();
                 }
 
-                const infoWrap = document.createElement('div');
-                infoWrap.className = 'min-w-0 flex-1';
+                const info = document.createElement('div');
+                info.className = 'min-w-0 flex-1';
 
                 const topRow = document.createElement('div');
                 topRow.className = 'flex items-center justify-between gap-2';
+
+                const nameGroup = document.createElement('div');
+                nameGroup.className = 'flex items-center gap-1.5 min-w-0';
                 const nameEl = document.createElement('h4');
-                nameEl.className = 'font-bold text-sm text-slate-800 dark:text-white truncate';
+                nameEl.className = 'font-display font-bold text-sm text-slate-800 dark:text-white truncate';
                 nameEl.textContent = item.name;
 
-                const isGuru = item.role === 'GURU';
                 const badgeEl = document.createElement('span');
-                badgeEl.className = isGuru
-                    ? 'px-2 py-0.5 rounded-md text-[10px] font-bold shrink-0 bg-smanjo-gold/20 text-amber-700 dark:text-smanjo-gold border border-smanjo-gold/40'
-                    : 'px-2 py-0.5 rounded-md text-[10px] font-bold shrink-0 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
-                badgeEl.textContent = isGuru ? 'GURU' : (item.className || 'SISWA');
-                topRow.append(nameEl, badgeEl);
+                if (isGuru) {
+                    badgeEl.innerHTML = '<i class="fa-solid fa-circle-check mr-0.5"></i>GURU';
+                    badgeEl.className = 'px-2 py-0.5 rounded-full text-[9px] font-extrabold bg-amber-50 dark:bg-amber-900/40 text-amber-700 dark:text-smanjo-gold border border-smanjo-gold/70 shrink-0';
+                } else {
+                    badgeEl.textContent = item.className || 'SISWA';
+                    badgeEl.className = 'px-2 py-0.5 rounded-full text-[9px] font-bold bg-blue-50 dark:bg-blue-900/30 text-smanjo-navy dark:text-blue-300 shrink-0';
+                }
+                nameGroup.append(nameEl, badgeEl);
+
+                const timeEl = document.createElement('span');
+                timeEl.className = `text-[11px] shrink-0 ${item.unread ? 'font-bold text-smanjo-navy dark:text-smanjo-gold' : 'text-slate-400'}`;
+                timeEl.textContent = formatTime(item.lastTimestamp);
+                topRow.append(nameGroup, timeEl);
 
                 const bottomRow = document.createElement('div');
                 bottomRow.className = 'flex items-center justify-between gap-2 mt-0.5';
                 const msgEl = document.createElement('p');
-                msgEl.className = 'text-xs text-slate-500 dark:text-slate-400 truncate';
-                msgEl.textContent = item.lastMessage || 'Ketuk untuk mulai chat pribadi';
+                msgEl.className = `text-xs truncate ${item.unread ? 'font-bold text-slate-800 dark:text-white' : 'text-slate-500 dark:text-slate-400'}`;
+                msgEl.textContent = item.lastMessage === 'Foto' ? '📷 Foto' : (item.lastMessage || 'Ketuk untuk membuka chat');
                 bottomRow.appendChild(msgEl);
 
-                if (item.lastTimestamp) {
-                    const timeEl = document.createElement('span');
-                    timeEl.className = 'text-[10px] text-slate-400 shrink-0';
-                    timeEl.textContent = formatTime(item.lastTimestamp);
-                    bottomRow.appendChild(timeEl);
+                if (item.unread) {
+                    const dot = document.createElement('span');
+                    dot.className = 'w-2.5 h-2.5 rounded-full bg-smanjo-red shrink-0';
+                    bottomRow.appendChild(dot);
                 }
 
-                infoWrap.append(topRow, bottomRow);
-                btn.append(avatarWrap, infoWrap);
+                info.append(topRow, bottomRow);
+                btn.append(avatar, info);
 
                 btn.addEventListener('click', () => {
-                    openOrStartPrivateChat(item.userId, item.name, item.role, item.className);
+                    openOrStartPrivateChat(item.peerId, item.name, item.role, item.className, item.photoUrl, item.lastTimestamp);
                 });
+                listEl.appendChild(btn);
+            });
+        }
 
+        function renderNewPrivateDirectoryList() {
+            const listEl = document.getElementById('new-private-user-list');
+            if (!listEl || !currentUser) return;
+
+            const q = (document.getElementById('new-private-search-input')?.value || '').toLowerCase().trim();
+            const users = getDeduplicatedDirectory().filter(u => {
+                if (!q) return true;
+                return (
+                    (u.name || '').toLowerCase().includes(q) ||
+                    (u.className || '').toLowerCase().includes(q) ||
+                    (u.role || '').toLowerCase().includes(q)
+                );
+            });
+
+            listEl.innerHTML = '';
+            if (!users.length) {
+                const empty = document.createElement('div');
+                empty.className = 'py-8 text-center text-xs text-slate-400';
+                empty.textContent = 'Pengguna tidak ditemukan.';
+                listEl.appendChild(empty);
+                return;
+            }
+
+            users.forEach(u => {
+                const isGuru = u.role === 'GURU';
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'w-full py-3 px-2 flex items-center gap-3 hover:bg-slate-50 dark:hover:bg-slate-800/70 transition text-left';
+
+                const avatar = document.createElement('div');
+                avatar.className = `w-10 h-10 rounded-full ${isGuru ? 'bg-smanjo-amber' : 'bg-smanjo-navy'} text-white font-bold flex items-center justify-center shrink-0 text-sm overflow-hidden`;
+                if (u.photoUrl) {
+                    const img = document.createElement('img');
+                    img.src = u.photoUrl;
+                    img.alt = u.name;
+                    img.className = 'w-full h-full object-cover';
+                    img.onerror = () => { avatar.textContent = (u.name || 'U').charAt(0).toUpperCase(); };
+                    avatar.appendChild(img);
+                } else {
+                    avatar.textContent = (u.name || 'U').charAt(0).toUpperCase();
+                }
+
+                const info = document.createElement('div');
+                info.className = 'min-w-0 flex-1';
+                const nameEl = document.createElement('p');
+                nameEl.className = 'font-bold text-sm text-slate-800 dark:text-white truncate';
+                nameEl.textContent = u.name || 'Pengguna';
+                const subEl = document.createElement('p');
+                subEl.className = 'text-[11px] text-slate-500 dark:text-slate-400 truncate';
+                subEl.textContent = isGuru ? 'GURU • Semua Kelas' : `SISWA • Kelas ${u.className || '-'}`;
+                info.append(nameEl, subEl);
+
+                btn.append(avatar, info);
+                btn.addEventListener('click', () => {
+                    closeModal('modal-new-private');
+                    openOrStartPrivateChat(u.userId, u.name || 'Pengguna', u.role || 'SISWA', u.className || 'X-1', u.photoUrl || '');
+                });
                 listEl.appendChild(btn);
             });
         }
 
         // JANGAN menulis ke private_chats/{chatId} di sini (Rules mewajibkan lastMessage >= 1 karakter)
-        function openOrStartPrivateChat(peerUserId, peerName, peerRole, peerClass) {
+        function openOrStartPrivateChat(peerUserId, peerName, peerRole, peerClass, peerPhoto = '', latestTs = 0) {
             if (!peerUserId || !currentUser) return;
             const myId = ensureValidDirectoryId(currentUser.directoryUserId);
             const peerId = ensureValidDirectoryId(peerUserId);
@@ -1461,10 +1633,14 @@
                 participantClasses: { [myId]: safeStr(currentUser.className, 32), [peerId]: safeStr(peerClass || 'X-1', 32) }
             };
 
-            openChatRoom('private', chatId, peerName, `${peerRole || 'Pengguna'} • ${peerClass || ''}`, privateMeta);
+            const sub = peerRole === 'GURU'
+                ? '🔒 GURU • Pesan Pribadi'
+                : `🔒 Kelas ${peerClass || '-'} • Pesan Pribadi`;
+
+            openChatRoom('private', chatId, peerName, sub, privateMeta, peerRole === 'GURU', peerPhoto, latestTs);
         }
 
-        function openChatRoom(type, id, title, subtitle, privateMeta = null) {
+        function openChatRoom(type, id, title, subtitle, privateMeta = null, isPeerGuru = false, peerPhoto = '', latestTs = 0) {
             if (unsubscribeMessages) unsubscribeMessages();
             if (unsubscribeRoomMeta) unsubscribeRoomMeta();
 
@@ -1474,11 +1650,27 @@
             document.getElementById('active-room-title').textContent = title;
             document.getElementById('active-room-subtitle').textContent = subtitle;
             document.getElementById('pinned-banner').classList.add('hidden');
+            document.getElementById('chat-input').placeholder = type === 'private' ? 'Tulis pesan pribadi...' : 'Tulis pesan...';
 
+            // Header avatar
             const iconEl = document.getElementById('active-room-icon');
-            iconEl.innerHTML = type === 'group'
-                ? '<i class="fa-solid fa-users"></i>'
-                : `<span class="text-sm font-bold">${(title || 'U').slice(0, 2).toUpperCase()}</span>`;
+            iconEl.innerHTML = '';
+            if (type === 'group') {
+                iconEl.className = 'w-10 h-10 rounded-full bg-smanjo-navy text-white flex items-center justify-center font-bold shrink-0 shadow-sm';
+                iconEl.innerHTML = id === 'ruang_umum' ? '<i class="fa-solid fa-earth-asia"></i>' : '<i class="fa-solid fa-users"></i>';
+            } else {
+                iconEl.className = `w-10 h-10 rounded-full ${isPeerGuru ? 'bg-smanjo-amber' : 'bg-smanjo-navy'} text-white flex items-center justify-center font-bold shrink-0 shadow-sm overflow-hidden`;
+                if (peerPhoto) {
+                    const img = document.createElement('img');
+                    img.src = peerPhoto;
+                    img.alt = title;
+                    img.className = 'w-full h-full object-cover';
+                    img.onerror = () => { iconEl.textContent = (title || 'U').charAt(0).toUpperCase(); };
+                    iconEl.appendChild(img);
+                } else {
+                    iconEl.textContent = (title || 'U').charAt(0).toUpperCase();
+                }
+            }
 
             if (window.innerWidth < 768) {
                 document.getElementById('chat-list-panel').classList.add('hidden');
@@ -1498,20 +1690,29 @@
                     markMessagesAsRead('group', id, msgs);
                 });
             } else {
+                // Langsung hilangkan badge belum dibaca saat ruang chat pribadi dibuka
+                markChatReadLocal(id, latestTs);
+
                 const qMsg = query(collection(db, 'private_chats', id, 'messages'), orderBy('timestamp', 'asc'), limit(150));
                 unsubscribeMessages = onSnapshot(qMsg, (snap) => {
                     const msgs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
                     renderMessages(msgs);
                     markMessagesAsRead('private', id, msgs);
+                    const newest = msgs.length ? (msgs[msgs.length - 1].timestamp?.toMillis?.() || Date.now()) : Date.now();
+                    markChatReadLocal(id, newest);
                 });
             }
         }
 
         function closeMobileChatRoom() {
+            if (unsubscribeMessages) { unsubscribeMessages(); unsubscribeMessages = null; }
+            if (unsubscribeRoomMeta) { unsubscribeRoomMeta(); unsubscribeRoomMeta = null; }
+            activeRoom = null;
             document.getElementById('chat-list-panel').classList.remove('hidden');
             const roomPanel = document.getElementById('chat-room-panel');
             roomPanel.classList.add('hidden');
             roomPanel.classList.remove('flex');
+            recalcUnreadBadges();
         }
 
         function renderPinnedBanner(meta) {
@@ -1569,27 +1770,26 @@
                 const bubble = document.createElement('div');
                 bubble.className = `max-w-[82%] sm:max-w-[70%] rounded-2xl px-3.5 py-2.5 shadow-sm ${
                     isMine
-                        ? 'bg-gradient-to-br from-smanjo-navy to-smanjo-navyLight text-white rounded-br-sm'
-                        : 'bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 border border-slate-200/80 dark:border-slate-700 rounded-bl-sm'
+                        ? 'bg-smanjo-navy text-white border border-smanjo-gold/50 rounded-tr-sm'
+                        : 'bg-[#EDF2F7] dark:bg-slate-800 text-slate-800 dark:text-slate-100 rounded-tl-sm'
                 }`;
 
-                if (!isMine && isGroup) {
-                    const headerEl = document.createElement('p');
-                    headerEl.className = 'text-[11px] font-bold mb-0.5 text-smanjo-navy dark:text-blue-300 flex items-center flex-wrap gap-1.5';
-                    const nameSpan = document.createElement('span');
-                    nameSpan.textContent = m.senderName || 'Pengguna';
-                    headerEl.appendChild(nameSpan);
+                // Header pengirim (persis Android: tampilkan nama + pill GURU di bubble keluar/masuk)
+                const headerEl = document.createElement('div');
+                headerEl.className = 'flex items-center flex-wrap gap-1.5 mb-1';
+                const nameSpan = document.createElement('span');
+                nameSpan.className = `text-[11px] font-bold ${isMine ? 'text-slate-100' : 'text-smanjo-navy dark:text-blue-300'}`;
+                nameSpan.textContent = m.senderName || (isMine ? currentUser.fullName : 'Pengguna');
+                headerEl.appendChild(nameSpan);
 
-                    if (m.senderRole) {
-                        const badge = document.createElement('span');
-                        badge.className = m.senderRole === 'GURU'
-                            ? 'px-1.5 py-0.5 rounded text-[9px] font-bold bg-smanjo-gold/25 text-amber-700 dark:text-smanjo-gold'
-                            : 'px-1.5 py-0.5 rounded text-[9px] font-bold bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300';
-                        badge.textContent = m.senderRole;
-                        headerEl.appendChild(badge);
-                    }
-                    bubble.appendChild(headerEl);
+                const showGuruBadge = isMine ? isGuru : (m.senderRole === 'GURU');
+                if (showGuruBadge) {
+                    const badge = document.createElement('span');
+                    badge.className = 'px-1.5 py-0.5 rounded-full text-[9px] font-extrabold bg-amber-50 text-amber-800 border border-smanjo-gold/80';
+                    badge.innerHTML = '<i class="fa-solid fa-circle-check mr-0.5 text-smanjo-amber"></i>GURU';
+                    headerEl.appendChild(badge);
                 }
+                bubble.appendChild(headerEl);
 
                 if (m.text) {
                     const textEl = document.createElement('p');
@@ -1629,7 +1829,7 @@
                 }
 
                 const metaRow = document.createElement('div');
-                metaRow.className = `flex items-center justify-end gap-1 mt-1 text-[10px] ${isMine ? 'text-slate-300' : 'text-slate-400'}`;
+                metaRow.className = `flex items-center justify-end gap-1 mt-1 text-[10px] ${isMine ? 'text-slate-300' : 'text-slate-500 dark:text-slate-400'}`;
                 const timeSpan = document.createElement('span');
                 timeSpan.textContent = formatTime(m.timestamp);
                 metaRow.appendChild(timeSpan);
@@ -1646,7 +1846,7 @@
 
                 if (isGroup && isGuru && !deleted) {
                     const modRow = document.createElement('div');
-                    modRow.className = `mt-1.5 pt-1.5 border-t ${isMine ? 'border-white/15' : 'border-slate-200 dark:border-slate-700'} flex items-center gap-3 text-[10px] opacity-85`;
+                    modRow.className = `mt-1.5 pt-1.5 border-t ${isMine ? 'border-white/15' : 'border-slate-300/70 dark:border-slate-700'} flex items-center gap-3 text-[10px] opacity-85`;
 
                     const pinBtn = document.createElement('button');
                     pinBtn.type = 'button';
@@ -1680,7 +1880,6 @@
             input.value = '';
             updateCharCounter();
 
-            // Hanya sertakan field lampiran yang dipakai & sesuai batas Rules
             const attachments = {};
             if (extraFields.imageBase64) attachments.imageBase64 = String(extraFields.imageBase64).slice(0, 280000);
             if (extraFields.documentTitle) attachments.documentTitle = safeStr(extraFields.documentTitle, 160);
@@ -1717,13 +1916,14 @@
                         lastTimestamp: serverTimestamp()
                     };
                     await setDoc(doc(db, 'private_chats', activeRoom.id), metaPayload);
+                    markChatReadLocal(activeRoom.id, Date.now());
                 }
             } catch (err) {
                 showToast("Gagal mengirim pesan: " + err.message, "error");
             }
         }
 
-        // Moderasi Guru (100% sesuai isValidPinnedAnnouncement & Rules update message)
+        // Moderasi Guru
         async function handleDeleteMessage(msgId) {
             if (!activeRoom || currentUser.role !== 'GURU') return;
             try {
@@ -1757,7 +1957,6 @@
         async function handleUnpinMessage() {
             if (!activeRoom || currentUser.role !== 'GURU') return;
             try {
-                // Wajib tepat 3 field sesuai isValidPinnedAnnouncement di Rules
                 await setDoc(doc(db, 'chat_rooms', activeRoom.id), {
                     pinnedText: "",
                     pinnedBy: "",
@@ -1833,33 +2032,71 @@
         // 6. BINDING SELURUH EVENT LISTENER (100% BEBAS INLINE ONCLICK)
         // =========================================================================
         function bindEvents() {
+            // Login & Theme
             document.getElementById('btn-theme-login').addEventListener('click', toggleTheme);
-            document.getElementById('btn-theme-sidebar').addEventListener('click', toggleTheme);
-            document.getElementById('btn-theme-mobile').addEventListener('click', toggleTheme);
-
             document.getElementById('btn-google-login').addEventListener('click', handleGoogleSignIn);
             document.getElementById('btn-offline-card').addEventListener('click', openOfflineCardOnly);
-            document.getElementById('btn-logout-sidebar').addEventListener('click', handleLogout);
-            document.getElementById('btn-logout-mobile').addEventListener('click', handleLogout);
-            document.getElementById('btn-logout-profile').addEventListener('click', handleLogout);
 
-            document.querySelectorAll('[data-nav]').forEach(btn => {
-                btn.addEventListener('click', () => switchView(btn.dataset.nav));
+            // Beranda Navigation & Settings Modal
+            document.getElementById('btn-open-chat-home').addEventListener('click', () => {
+                switchView('chat');
+                switchChatTab('group');
             });
-            document.getElementById('btn-dash-open-card').addEventListener('click', () => switchView('card'));
-            document.getElementById('btn-fab-chat').addEventListener('click', () => switchView('chat'));
-            document.getElementById('btn-card-edit-profile').addEventListener('click', () => switchView('profile'));
+            document.getElementById('btn-open-card-home').addEventListener('click', () => switchView('card'));
+            document.getElementById('btn-open-settings').addEventListener('click', () => {
+                document.getElementById('modal-settings').classList.remove('hidden');
+            });
+            document.getElementById('btn-close-settings').addEventListener('click', () => closeModal('modal-settings'));
+            document.getElementById('btn-settings-theme').addEventListener('click', () => {
+                toggleTheme();
+                closeModal('modal-settings');
+            });
+            document.getElementById('btn-settings-profile').addEventListener('click', () => {
+                closeModal('modal-settings');
+                switchView('profile');
+            });
+            document.getElementById('btn-settings-logout').addEventListener('click', handleLogout);
 
+            // Card & Profile Back Buttons
+            document.getElementById('btn-card-back').addEventListener('click', () => switchView('dashboard'));
+            document.getElementById('btn-card-edit-profile').addEventListener('click', () => switchView('profile'));
+            document.getElementById('btn-profile-back').addEventListener('click', () => switchView('dashboard'));
+            document.getElementById('btn-logout-profile').addEventListener('click', handleLogout);
+            document.getElementById('form-edit-profile').addEventListener('submit', handleSaveProfile);
+
+            // Diskusi Kelas Top Bar & Tabs
+            document.getElementById('btn-chat-home').addEventListener('click', () => switchView('dashboard'));
+            document.getElementById('btn-chat-bell').addEventListener('click', () => switchChatTab('private'));
+            document.getElementById('btn-chat-edit-profile').addEventListener('click', () => switchView('profile'));
+            document.getElementById('btn-card-profile-pen').addEventListener('click', () => switchView('profile'));
+            document.getElementById('btn-chat-logout').addEventListener('click', handleLogout);
+
+            document.getElementById('tab-group').addEventListener('click', () => switchChatTab('group'));
+            document.getElementById('tab-private').addEventListener('click', () => switchChatTab('private'));
+
+            // Ruang Umum & Filter Kelas Guru
+            document.getElementById('btn-ruang-umum').addEventListener('click', () => {
+                openChatRoom('group', 'ruang_umum', 'Ruang Umum SMANJO', 'Forum diskusi terbuka SMAN 1 Wongsorejo');
+            });
+            document.querySelectorAll('.class-filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => setClassFilter(btn.dataset.filter));
+            });
+
+            // Modal Mulai Pesan Pribadi Baru
+            document.getElementById('btn-fab-new-private').addEventListener('click', () => {
+                document.getElementById('new-private-search-input').value = '';
+                renderNewPrivateDirectoryList();
+                document.getElementById('modal-new-private').classList.remove('hidden');
+            });
+            document.getElementById('btn-close-new-private').addEventListener('click', () => closeModal('modal-new-private'));
+            document.getElementById('new-private-search-input').addEventListener('input', renderNewPrivateDirectoryList);
+
+            // Role Setup Modal
             document.getElementById('role-btn-siswa').addEventListener('click', () => selectSetupRole('SISWA'));
             document.getElementById('role-btn-guru').addEventListener('click', () => selectSetupRole('GURU'));
             document.getElementById('btn-submit-role').addEventListener('click', submitRoleSetup);
 
-            document.getElementById('form-edit-profile').addEventListener('submit', handleSaveProfile);
-
-            document.getElementById('tab-group').addEventListener('click', () => switchChatTab('group'));
-            document.getElementById('tab-private').addEventListener('click', () => switchChatTab('private'));
-            document.getElementById('private-search-input').addEventListener('input', renderPrivateChatList);
-
+            // Chat Room Controls
             document.getElementById('btn-chat-back').addEventListener('click', closeMobileChatRoom);
             document.getElementById('btn-unpin').addEventListener('click', handleUnpinMessage);
             document.getElementById('btn-send-message').addEventListener('click', () => handleSendMessage());
@@ -1873,6 +2110,7 @@
                 }
             });
 
+            // Attachment Modal & Lightbox
             document.getElementById('btn-open-attachment').addEventListener('click', openAttachmentModal);
             document.getElementById('btn-close-attachment').addEventListener('click', () => closeModal('modal-attachment'));
             document.getElementById('btn-show-doc-form').addEventListener('click', () => {
