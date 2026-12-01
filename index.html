@@ -2,19 +2,73 @@
 <html lang="id" class="scroll-smooth">
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
     <title>SMANJO Super App — Portal Digital SMAN 1 Wongsorejo</title>
 
-    <!-- PWA Meta Tags (Ramah Safari iOS & Android Chrome) -->
-    <meta name="theme-color" content="#0D2B52" />
+    <!-- PWA & iOS Full-Screen Meta Tags -->
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="SMANJO App" />
+    <meta name="apple-mobile-web-app-title" content="SMANJO" />
+    <meta name="theme-color" content="#0D2B52" />
     <meta name="description" content="Portal Digital, Kartu Pelajar QR, dan Chat Real-Time SMAN 1 Wongsorejo" />
-    <link rel="apple-touch-icon" href="https://placehold.co/192x192/0D2B52/D4AF37.png?text=SMANJO" />
 
-    <!-- Inline Web App Manifest untuk Add to Home Screen -->
-    <link rel="manifest" href='data:application/manifest+json,{"name":"SMANJO Super App","short_name":"SMANJO","description":"Portal Digital SMAN 1 Wongsorejo","start_url":".","display":"standalone","background_color":"#0D2B52","theme_color":"#0D2B52","icons":[{"src":"https://placehold.co/192x192/0D2B52/D4AF37.png?text=SMANJO","sizes":"192x192","type":"image/png"},{"src":"https://placehold.co/512x512/0D2B52/D4AF37.png?text=SMANJO","sizes":"512x512","type":"image/png"}]}' />
+    <!-- Generator Ikon PNG (192x192 & 512x512) & Web App Manifest Otomatis (1 File) -->
+    <script>
+        (function () {
+            function createSmanjoIconPNG(size) {
+                var canvas = document.createElement('canvas');
+                canvas.width = size;
+                canvas.height = size;
+                var ctx = canvas.getContext('2d');
+                ctx.fillStyle = '#0D2B52';
+                ctx.fillRect(0, 0, size, size);
+                ctx.strokeStyle = '#D4AF37';
+                ctx.lineWidth = Math.round(size * 0.05);
+                var pad = Math.round(size * 0.08);
+                ctx.strokeRect(pad, pad, size - pad * 2, size - pad * 2);
+                ctx.fillStyle = '#FFFFFF';
+                ctx.font = 'bold ' + Math.round(size * 0.34) + 'px Inter, system-ui, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('S1W', size / 2, size / 2);
+                return canvas.toDataURL('image/png');
+            }
+
+            var icon192 = createSmanjoIconPNG(192);
+            var icon512 = createSmanjoIconPNG(512);
+
+            var appleIcon = document.createElement('link');
+            appleIcon.rel = 'apple-touch-icon';
+            appleIcon.href = icon192;
+            document.head.appendChild(appleIcon);
+
+            var favIcon = document.createElement('link');
+            favIcon.rel = 'icon';
+            favIcon.type = 'image/png';
+            favIcon.href = icon192;
+            document.head.appendChild(favIcon);
+
+            var manifestData = {
+                name: 'SMANJO Super App',
+                short_name: 'SMANJO',
+                description: 'Portal Digital Resmi SMAN 1 Wongsorejo',
+                start_url: window.location.href.split('#')[0],
+                display: 'standalone',
+                background_color: '#0D2B52',
+                theme_color: '#0D2B52',
+                icons: [
+                    { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any' },
+                    { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any' }
+                ]
+            };
+
+            var manifestBlob = new Blob([JSON.stringify(manifestData)], { type: 'application/manifest+json' });
+            var manifestLink = document.createElement('link');
+            manifestLink.rel = 'manifest';
+            manifestLink.href = URL.createObjectURL(manifestBlob);
+            document.head.appendChild(manifestLink);
+        })();
+    </script>
 
     <!-- Google Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
