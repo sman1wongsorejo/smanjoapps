@@ -13,7 +13,7 @@
     <meta name="description" content="Portal Digital, Kartu Pelajar QR, dan Chat Real-Time SMAN 1 Wongsorejo" />
     <link rel="apple-touch-icon" href="https://placehold.co/192x192/0D2B52/D4AF37.png?text=SMANJO" />
 
-    <!-- Inline Web App Manifest (Data URI) untuk Add to Home Screen -->
+    <!-- Inline Web App Manifest untuk Add to Home Screen -->
     <link rel="manifest" href='data:application/manifest+json,{"name":"SMANJO Super App","short_name":"SMANJO","description":"Portal Digital SMAN 1 Wongsorejo","start_url":".","display":"standalone","background_color":"#0D2B52","theme_color":"#0D2B52","icons":[{"src":"https://placehold.co/192x192/0D2B52/D4AF37.png?text=SMANJO","sizes":"192x192","type":"image/png"},{"src":"https://placehold.co/512x512/0D2B52/D4AF37.png?text=SMANJO","sizes":"512x512","type":"image/png"}]}' />
 
     <!-- Google Fonts: Inter -->
@@ -54,13 +54,11 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
     <style>
-        /* Custom Scrollbar */
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.4); border-radius: 9999px; }
         .dark ::-webkit-scrollbar-thumb { background: rgba(71, 85, 105, 0.6); }
 
-        /* Glassmorphism Card */
         .glass-card {
             background: rgba(255, 255, 255, 0.92);
             backdrop-filter: blur(14px);
@@ -70,12 +68,10 @@
             background: rgba(15, 23, 42, 0.88);
         }
 
-        /* Safe area padding for iOS PWA */
         .pb-safe {
             padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
         }
 
-        /* Toast animation */
         @keyframes slideUpFade {
             from { opacity: 0; transform: translate(-50%, 16px); }
             to { opacity: 1; transform: translate(-50%, 0); }
@@ -87,10 +83,10 @@
 </head>
 <body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-smanjo-navy selection:text-white overflow-x-hidden">
 
-    <!-- ==================== TOAST NOTIFICATION CONTAINER ==================== -->
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
     <div id="toast-container" class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-[100] flex flex-col gap-2 w-[90%] max-w-sm pointer-events-none"></div>
 
-    <!-- ==================== LOADING SPLASH SCREEN ==================== -->
+    <!-- ==================== LOADING SPLASH ==================== -->
     <div id="loading-screen" class="fixed inset-0 z-[80] flex flex-col items-center justify-center bg-smanjo-navy text-white">
         <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-smanjo-red to-red-700 flex items-center justify-center shadow-xl border-2 border-smanjo-gold/80 animate-pulse mb-4">
             <i class="fa-solid fa-graduation-cap text-2xl"></i>
@@ -101,17 +97,14 @@
 
     <!-- ==================== LOGIN SCREEN ==================== -->
     <div id="login-screen" class="hidden min-h-screen flex flex-col items-center justify-center p-4 bg-gradient-to-br from-smanjo-navy via-smanjo-navyLight to-smanjo-navyDark relative overflow-hidden">
-        <!-- Decorative Blobs -->
         <div class="absolute -top-24 -left-24 w-72 h-72 bg-smanjo-red/25 rounded-full blur-3xl pointer-events-none"></div>
         <div class="absolute -bottom-24 -right-24 w-80 h-80 bg-smanjo-gold/20 rounded-full blur-3xl pointer-events-none"></div>
 
-        <!-- Theme Toggle on Login -->
-        <button onclick="toggleTheme()" class="absolute top-4 right-4 z-20 w-10 h-10 rounded-xl bg-white/15 hover:bg-white/25 text-white flex items-center justify-center backdrop-blur transition" aria-label="Ganti Tema">
+        <button id="btn-theme-login" type="button" class="absolute top-4 right-4 z-20 w-10 h-10 rounded-xl bg-white/15 hover:bg-white/25 text-white flex items-center justify-center backdrop-blur transition" aria-label="Ganti Tema">
             <i class="fa-solid fa-circle-half-stroke"></i>
         </button>
 
         <div class="w-full max-w-md glass-card rounded-3xl shadow-2xl p-7 sm:p-9 border border-white/20 dark:border-slate-700/60 relative z-10 text-center">
-            <!-- School Emblem -->
             <div class="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-br from-smanjo-navy to-smanjo-red flex items-center justify-center shadow-lg mb-5 border-2 border-smanjo-gold/80">
                 <i class="fa-solid fa-graduation-cap text-3xl text-white"></i>
             </div>
@@ -122,8 +115,7 @@
             <h1 class="text-2xl sm:text-3xl font-extrabold text-smanjo-navy dark:text-white tracking-tight">SMANJO Super App</h1>
             <p class="text-sm text-slate-600 dark:text-slate-300 mt-1.5 mb-7">SMAN 1 Wongsorejo • Banyuwangi</p>
 
-            <!-- Google Sign-In Button -->
-            <button id="btn-google-login" onclick="handleGoogleSignIn()" class="w-full py-3.5 px-4 rounded-2xl bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-800 dark:text-white font-bold shadow-md border border-slate-200 dark:border-slate-700 flex items-center justify-center gap-3 transition active:scale-[0.98]">
+            <button id="btn-google-login" type="button" class="w-full py-3.5 px-4 rounded-2xl bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-800 dark:text-white font-bold shadow-md border border-slate-200 dark:border-slate-700 flex items-center justify-center gap-3 transition active:scale-[0.98]">
                 <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google" class="w-5 h-5" onerror="this.style.display='none'" />
                 <span>Masuk dengan Google</span>
             </button>
@@ -132,8 +124,7 @@
                 Gunakan akun Google (atau <b>belajar.id</b>) yang sama dengan aplikasi Android agar profil, kartu pelajar, dan chat otomatis tersinkronisasi.
             </p>
 
-            <!-- Offline Card Fallback Button (if cached in localStorage) -->
-            <button id="btn-offline-card" onclick="openOfflineCardOnly()" class="hidden mt-4 w-full py-2.5 px-4 rounded-xl bg-smanjo-navy/10 dark:bg-white/10 text-smanjo-navy dark:text-slate-200 text-xs font-bold hover:opacity-85 transition">
+            <button id="btn-offline-card" type="button" class="hidden mt-4 w-full py-2.5 px-4 rounded-xl bg-smanjo-navy/10 dark:bg-white/10 text-smanjo-navy dark:text-slate-200 text-xs font-bold hover:opacity-85 transition">
                 <i class="fa-solid fa-id-card mr-1.5"></i>Lihat Kartu Pelajar Offline
             </button>
         </div>
@@ -155,33 +146,33 @@
             </div>
 
             <nav class="flex-1 p-4 space-y-1.5 overflow-y-auto">
-                <button onclick="switchView('dashboard')" data-nav="dashboard" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition">
+                <button type="button" data-nav="dashboard" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition">
                     <i class="fa-solid fa-house w-5 text-center"></i>
                     <span>Beranda</span>
                 </button>
-                <button onclick="switchView('chat')" data-nav="chat" class="nav-btn w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold transition">
+                <button type="button" data-nav="chat" class="nav-btn w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold transition">
                     <span class="flex items-center gap-3">
                         <i class="fa-solid fa-comments w-5 text-center"></i>
                         <span>Chat Sekolah</span>
                     </span>
                     <span class="unread-badge hidden px-2 py-0.5 text-[11px] font-bold rounded-full bg-smanjo-red text-white">0</span>
                 </button>
-                <button onclick="switchView('card')" data-nav="card" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition">
+                <button type="button" data-nav="card" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition">
                     <i class="fa-solid fa-id-card w-5 text-center"></i>
                     <span>Kartu Digital</span>
                 </button>
-                <button onclick="switchView('profile')" data-nav="profile" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition">
+                <button type="button" data-nav="profile" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition">
                     <i class="fa-solid fa-user-gear w-5 text-center"></i>
                     <span>Profil</span>
                 </button>
             </nav>
 
             <div class="p-4 border-t border-white/10 space-y-2">
-                <button onclick="toggleTheme()" class="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-white/10 transition">
+                <button id="btn-theme-sidebar" type="button" class="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-white/10 transition">
                     <i class="fa-solid fa-circle-half-stroke w-5 text-center"></i>
                     <span>Mode Terang / Gelap</span>
                 </button>
-                <button onclick="handleLogout()" class="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-xs font-medium text-red-300 hover:bg-red-500/20 transition">
+                <button id="btn-logout-sidebar" type="button" class="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-xs font-medium text-red-300 hover:bg-red-500/20 transition">
                     <i class="fa-solid fa-right-from-bracket w-5 text-center"></i>
                     <span>Keluar Akun</span>
                 </button>
@@ -198,17 +189,21 @@
                     </div>
                     <div>
                         <h1 class="font-bold text-sm leading-tight">SMANJO Super App</h1>
-                        <p class="text-[11px] text-slate-300">SMAN 1 Wongsorejo</p>
+                        <p id="mobile-header-role" class="text-[11px] text-slate-300">SMAN 1 Wongsorejo</p>
                     </div>
                 </div>
-                <button onclick="toggleTheme()" class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center hover:bg-white/20 transition" aria-label="Ganti Tema">
-                    <i class="fa-solid fa-circle-half-stroke text-sm"></i>
-                </button>
+                <div class="flex items-center gap-2">
+                    <button id="btn-theme-mobile" type="button" class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center hover:bg-white/20 transition" aria-label="Ganti Tema">
+                        <i class="fa-solid fa-circle-half-stroke text-sm"></i>
+                    </button>
+                    <button id="btn-logout-mobile" type="button" class="w-9 h-9 rounded-xl bg-smanjo-red/90 flex items-center justify-center hover:bg-smanjo-red transition" aria-label="Keluar">
+                        <i class="fa-solid fa-right-from-bracket text-sm"></i>
+                    </button>
+                </div>
             </header>
 
             <!-- ==================== VIEW 1: DASHBOARD ==================== -->
             <section id="view-dashboard" class="app-view p-4 sm:p-6 lg:p-8 max-w-5xl w-full mx-auto space-y-6">
-                <!-- Hero Greeting Card -->
                 <div class="rounded-3xl bg-gradient-to-r from-smanjo-navy via-smanjo-navyLight to-smanjo-navyDark p-5 sm:p-7 text-white shadow-xl relative overflow-hidden">
                     <div class="absolute right-0 top-0 w-48 h-48 bg-smanjo-red/25 rounded-full blur-2xl -mr-12 -mt-12 pointer-events-none"></div>
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative z-10">
@@ -223,7 +218,7 @@
                                 </div>
                             </div>
                         </div>
-                        <button onclick="switchView('card')" class="self-start sm:self-center px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur text-xs font-semibold flex items-center gap-2 transition border border-white/20">
+                        <button id="btn-dash-open-card" type="button" class="self-start sm:self-center px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur text-xs font-semibold flex items-center gap-2 transition border border-white/20">
                             <i class="fa-solid fa-qrcode text-smanjo-gold"></i>
                             <span>Kartu Digital</span>
                         </button>
@@ -241,8 +236,7 @@
                     </div>
 
                     <div class="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
-                        <!-- 1. Ujian CBT -->
-                        <a href="https://ujiansmanjo.web.id" target="_blank" rel="noopener noreferrer" class="group p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-lg hover:border-smanjo-navy/40 dark:hover:border-smanjo-gold/40 transition flex flex-col justify-between gap-3">
+                        <a href="https://ujiansmanjo.web.id" target="_blank" rel="noopener" class="group p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-lg hover:border-smanjo-navy/40 dark:hover:border-smanjo-gold/40 transition flex flex-col justify-between gap-3">
                             <div class="w-12 h-12 rounded-2xl bg-blue-50 dark:bg-blue-900/30 text-smanjo-navy dark:text-blue-300 flex items-center justify-center text-xl group-hover:scale-105 transition">
                                 <i class="fa-solid fa-laptop-file"></i>
                             </div>
@@ -252,8 +246,7 @@
                             </div>
                         </a>
 
-                        <!-- 2. LMS Lite -->
-                        <a href="https://very88.github.io/lmslite" target="_blank" rel="noopener noreferrer" class="group p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-lg hover:border-smanjo-navy/40 dark:hover:border-smanjo-gold/40 transition flex flex-col justify-between gap-3">
+                        <a href="https://very88.github.io/lmslite" target="_blank" rel="noopener" class="group p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-lg hover:border-smanjo-navy/40 dark:hover:border-smanjo-gold/40 transition flex flex-col justify-between gap-3">
                             <div class="w-12 h-12 rounded-2xl bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-300 flex items-center justify-center text-xl group-hover:scale-105 transition">
                                 <i class="fa-solid fa-book-open-reader"></i>
                             </div>
@@ -263,8 +256,7 @@
                             </div>
                         </a>
 
-                        <!-- 3. Absen Daring -->
-                        <a href="https://sman1wongsorejo.github.io/Absen.Daring" target="_blank" rel="noopener noreferrer" class="group p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-lg hover:border-smanjo-navy/40 dark:hover:border-smanjo-gold/40 transition flex flex-col justify-between gap-3">
+                        <a href="https://sman1wongsorejo.github.io/Absen.Daring" target="_blank" rel="noopener" class="group p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-lg hover:border-smanjo-navy/40 dark:hover:border-smanjo-gold/40 transition flex flex-col justify-between gap-3">
                             <div class="w-12 h-12 rounded-2xl bg-amber-50 dark:bg-amber-900/30 text-amber-600 dark:text-amber-300 flex items-center justify-center text-xl group-hover:scale-105 transition">
                                 <i class="fa-solid fa-location-dot"></i>
                             </div>
@@ -274,8 +266,7 @@
                             </div>
                         </a>
 
-                        <!-- 4. Si Berselang -->
-                        <a href="https://sman1wongsorejo.github.io/siberselang" target="_blank" rel="noopener noreferrer" class="group p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-lg hover:border-smanjo-navy/40 dark:hover:border-smanjo-gold/40 transition flex flex-col justify-between gap-3">
+                        <a href="https://sman1wongsorejo.github.io/siberselang" target="_blank" rel="noopener" class="group p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-lg hover:border-smanjo-navy/40 dark:hover:border-smanjo-gold/40 transition flex flex-col justify-between gap-3">
                             <div class="w-12 h-12 rounded-2xl bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-300 flex items-center justify-center text-xl group-hover:scale-105 transition">
                                 <i class="fa-solid fa-school-flag"></i>
                             </div>
@@ -285,8 +276,7 @@
                             </div>
                         </a>
 
-                        <!-- 5. Lapor Perundungan -->
-                        <a href="https://sman1wongsorejo.github.io/laporperundungan" target="_blank" rel="noopener noreferrer" class="group p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-lg hover:border-smanjo-red/40 transition flex flex-col justify-between gap-3">
+                        <a href="https://sman1wongsorejo.github.io/laporperundungan" target="_blank" rel="noopener" class="group p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-lg hover:border-smanjo-red/40 transition flex flex-col justify-between gap-3">
                             <div class="w-12 h-12 rounded-2xl bg-red-50 dark:bg-red-900/30 text-smanjo-red dark:text-red-300 flex items-center justify-center text-xl group-hover:scale-105 transition">
                                 <i class="fa-solid fa-shield-heart"></i>
                             </div>
@@ -296,8 +286,7 @@
                             </div>
                         </a>
 
-                        <!-- 6. Admin CBT -->
-                        <a href="https://sman1wongsorejo.github.io/admincbt" target="_blank" rel="noopener noreferrer" class="group p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-lg hover:border-smanjo-gold/60 transition flex flex-col justify-between gap-3">
+                        <a href="https://sman1wongsorejo.github.io/admincbt" target="_blank" rel="noopener" class="group p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-lg hover:border-smanjo-gold/60 transition flex flex-col justify-between gap-3">
                             <div class="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-smanjo-gold flex items-center justify-center text-xl group-hover:scale-105 transition">
                                 <i class="fa-solid fa-user-shield"></i>
                             </div>
@@ -310,22 +299,22 @@
                 </div>
 
                 <!-- Floating Chat FAB -->
-                <button onclick="switchView('chat')" class="fixed right-5 bottom-24 md:bottom-8 z-40 w-14 h-14 rounded-2xl bg-smanjo-navy hover:bg-smanjo-navyLight text-white shadow-xl flex items-center justify-center transition active:scale-95 border border-white/20" aria-label="Buka Chat">
+                <button id="btn-fab-chat" type="button" class="fixed right-5 bottom-24 md:bottom-8 z-30 w-14 h-14 rounded-2xl bg-smanjo-navy hover:bg-smanjo-navyLight text-white shadow-xl flex items-center justify-center transition active:scale-95 border border-white/20" aria-label="Buka Chat">
                     <i class="fa-solid fa-comment-dots text-xl"></i>
                     <span class="unread-badge hidden absolute -top-2 -right-2 min-w-[22px] h-[22px] px-1.5 rounded-full bg-smanjo-red text-white text-[11px] font-extrabold flex items-center justify-center shadow border-2 border-white dark:border-slate-950">0</span>
                 </button>
             </section>
 
             <!-- ==================== VIEW 2: CHAT REAL-TIME ==================== -->
-            <section id="view-chat" class="app-view hidden flex-1 flex flex-col md:flex-row h-[calc(100vh-124px)] md:h-screen overflow-hidden">
+            <section id="view-chat" class="app-view hidden flex-1 flex flex-col md:flex-row h-[calc(100vh-124px)] md:h-screen overflow-hidden relative z-10">
                 <!-- Left Panel: Rooms & Private Chat List -->
                 <div id="chat-list-panel" class="w-full md:w-80 lg:w-96 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-col h-full">
-                    <div class="p-3 border-b border-slate-200 dark:border-slate-800">
+                    <div class="p-3 border-b border-slate-200 dark:border-slate-800 shrink-0">
                         <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-800">
-                            <button id="tab-group" onclick="switchChatTab('group')" class="py-2 rounded-lg text-xs font-bold bg-white dark:bg-slate-700 text-smanjo-navy dark:text-white shadow-sm transition">
+                            <button id="tab-group" type="button" class="py-2 rounded-lg text-xs font-bold bg-white dark:bg-slate-700 text-smanjo-navy dark:text-white shadow-sm transition">
                                 <i class="fa-solid fa-users mr-1.5"></i>Grup Diskusi
                             </button>
-                            <button id="tab-private" onclick="switchChatTab('private')" class="py-2 rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400 transition">
+                            <button id="tab-private" type="button" class="py-2 rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400 transition">
                                 <i class="fa-solid fa-user-group mr-1.5"></i>Pesan Pribadi
                             </button>
                         </div>
@@ -334,12 +323,12 @@
                     <!-- Group List -->
                     <div id="chat-group-list" class="flex-1 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800/70"></div>
 
-                    <!-- Private List (Merged Users + Private Chats dengan Pencarian & Anti-Duplikat) -->
+                    <!-- Private List (Anti-Duplikat + Pencarian) -->
                     <div id="chat-private-container" class="hidden flex-1 flex flex-col overflow-hidden">
-                        <div class="p-3 border-b border-slate-100 dark:border-slate-800">
+                        <div class="p-3 border-b border-slate-100 dark:border-slate-800 shrink-0">
                             <div class="relative">
-                                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-xs text-slate-400"></i>
-                                <input id="private-search-input" type="text" oninput="renderPrivateChatList()" placeholder="Cari nama atau kelas..." class="w-full pl-9 pr-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-smanjo-navy dark:focus:ring-smanjo-gold" />
+                                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-xs text-slate-400 pointer-events-none"></i>
+                                <input id="private-search-input" type="text" placeholder="Cari nama atau kelas..." class="w-full pl-9 pr-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-smanjo-navy dark:focus:ring-smanjo-gold" />
                             </div>
                         </div>
                         <div id="chat-private-list" class="flex-1 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800/70"></div>
@@ -360,10 +349,10 @@
                         <!-- Chat Room Header -->
                         <div class="px-4 py-3 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 shrink-0">
                             <div class="flex items-center gap-3 min-w-0">
-                                <button onclick="closeMobileChatRoom()" class="md:hidden w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-200 shrink-0">
+                                <button id="btn-chat-back" type="button" class="md:hidden w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-200 shrink-0 active:scale-95">
                                     <i class="fa-solid fa-arrow-left"></i>
                                 </button>
-                                <div class="w-10 h-10 rounded-xl bg-smanjo-navy text-white flex items-center justify-center font-bold shrink-0">
+                                <div id="active-room-icon" class="w-10 h-10 rounded-xl bg-smanjo-navy text-white flex items-center justify-center font-bold shrink-0">
                                     <i class="fa-solid fa-users"></i>
                                 </div>
                                 <div class="min-w-0">
@@ -373,7 +362,7 @@
                             </div>
                         </div>
 
-                        <!-- Sticky Pinned Announcement Banner (Group Only) -->
+                        <!-- Sticky Pinned Announcement Banner -->
                         <div id="pinned-banner" class="hidden px-4 py-2.5 bg-amber-50 dark:bg-amber-950/60 border-b border-amber-200 dark:border-amber-800/60 flex items-start justify-between gap-3 shrink-0">
                             <div class="flex items-start gap-2.5 min-w-0">
                                 <i class="fa-solid fa-thumbtack text-smanjo-red mt-0.5 text-xs shrink-0"></i>
@@ -382,7 +371,7 @@
                                     <p id="pinned-text" class="text-xs text-slate-700 dark:text-slate-200 line-clamp-2 mt-0.5"></p>
                                 </div>
                             </div>
-                            <button id="btn-unpin" onclick="handleUnpinMessage()" class="hidden px-2.5 py-1 rounded-lg bg-amber-200/70 dark:bg-amber-900 text-amber-900 dark:text-amber-200 text-[11px] font-bold hover:opacity-80 shrink-0">
+                            <button id="btn-unpin" type="button" class="hidden px-2.5 py-1 rounded-lg bg-amber-200/70 dark:bg-amber-900 text-amber-900 dark:text-amber-200 text-[11px] font-bold hover:opacity-80 shrink-0">
                                 Lepas Pin
                             </button>
                         </div>
@@ -396,11 +385,11 @@
                                 <span id="char-counter">0</span> / 2000 karakter
                             </div>
                             <div class="flex items-end gap-2">
-                                <button onclick="openAttachmentModal()" class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-center shrink-0 transition" title="Lampirkan Foto atau Dokumen">
+                                <button id="btn-open-attachment" type="button" class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-center shrink-0 transition" title="Lampirkan Foto atau Dokumen">
                                     <i class="fa-solid fa-paperclip"></i>
                                 </button>
                                 <textarea id="chat-input" rows="1" maxlength="2000" placeholder="Tulis pesan..." class="flex-1 resize-none max-h-32 px-3.5 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 text-sm text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-smanjo-navy dark:focus:ring-smanjo-gold"></textarea>
-                                <button onclick="handleSendMessage()" class="w-10 h-10 rounded-xl bg-smanjo-navy hover:bg-smanjo-navyLight text-white flex items-center justify-center shrink-0 shadow transition active:scale-95" aria-label="Kirim Pesan">
+                                <button id="btn-send-message" type="button" class="w-10 h-10 rounded-xl bg-smanjo-navy hover:bg-smanjo-navyLight text-white flex items-center justify-center shrink-0 shadow transition active:scale-95" aria-label="Kirim Pesan">
                                     <i class="fa-solid fa-paper-plane text-sm"></i>
                                 </button>
                             </div>
@@ -416,12 +405,11 @@
                         <h2 class="text-xl font-extrabold text-slate-800 dark:text-white">Kartu Identitas Digital</h2>
                         <p class="text-xs text-slate-500 dark:text-slate-400">Tersimpan offline • QR Code terverifikasi SMANJO</p>
                     </div>
-                    <button onclick="switchView('profile')" class="px-3.5 py-2 rounded-xl bg-slate-200/70 dark:bg-slate-800 text-xs font-bold hover:opacity-80 transition">
+                    <button id="btn-card-edit-profile" type="button" class="px-3.5 py-2 rounded-xl bg-slate-200/70 dark:bg-slate-800 text-xs font-bold hover:opacity-80 transition">
                         <i class="fa-solid fa-pen mr-1.5"></i>Edit Data
                     </button>
                 </div>
 
-                <!-- Authentic Navy & Red ID Card -->
                 <div class="max-w-md mx-auto rounded-3xl overflow-hidden shadow-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
                     <div class="bg-gradient-to-r from-smanjo-navy via-smanjo-navyLight to-smanjo-navyDark p-5 text-white relative">
                         <div class="absolute bottom-0 left-0 right-0 h-1.5 bg-smanjo-red"></div>
@@ -455,7 +443,6 @@
                             </div>
                         </div>
 
-                        <!-- QR Code Box -->
                         <div class="mt-5 p-4 rounded-2xl bg-white border-2 border-dashed border-slate-200 shadow-inner flex flex-col items-center">
                             <div id="qrcode-container" class="flex items-center justify-center"></div>
                             <p class="text-[10px] text-slate-400 font-medium mt-2.5">Pindai QR untuk absensi & layanan perpustakaan</p>
@@ -480,7 +467,7 @@
                         </div>
                     </div>
 
-                    <form onsubmit="handleSaveProfile(event)" class="space-y-4">
+                    <form id="form-edit-profile" class="space-y-4">
                         <div>
                             <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">Nama Lengkap</label>
                             <input id="input-profile-name" type="text" required class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-smanjo-navy" />
@@ -496,7 +483,7 @@
                 </div>
 
                 <div class="p-4 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-                    <button onclick="handleLogout()" class="w-full flex items-center justify-between p-3 rounded-xl hover:bg-red-50 dark:hover:bg-red-950/40 text-smanjo-red transition text-sm font-semibold">
+                    <button id="btn-logout-profile" type="button" class="w-full flex items-center justify-between p-3 rounded-xl hover:bg-red-50 dark:hover:bg-red-950/40 text-smanjo-red transition text-sm font-semibold">
                         <span class="flex items-center gap-3"><i class="fa-solid fa-right-from-bracket w-5"></i> Keluar Akun</span>
                         <i class="fa-solid fa-chevron-right text-xs"></i>
                     </button>
@@ -506,27 +493,27 @@
 
         <!-- MOBILE BOTTOM NAVIGATION -->
         <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-t border-slate-200 dark:border-slate-800 px-2 pt-2 pb-safe grid grid-cols-4 gap-1">
-            <button onclick="switchView('dashboard')" data-nav="dashboard" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold transition">
+            <button type="button" data-nav="dashboard" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold transition">
                 <i class="fa-solid fa-house text-lg mb-0.5"></i>
                 <span>Beranda</span>
             </button>
-            <button onclick="switchView('chat')" data-nav="chat" class="mobile-nav-btn relative flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold transition">
+            <button type="button" data-nav="chat" class="mobile-nav-btn relative flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold transition">
                 <i class="fa-solid fa-comments text-lg mb-0.5"></i>
                 <span>Chat</span>
                 <span class="unread-badge hidden absolute top-0.5 right-4 min-w-[18px] h-[18px] px-1 rounded-full bg-smanjo-red text-white text-[10px] font-bold flex items-center justify-center">0</span>
             </button>
-            <button onclick="switchView('card')" data-nav="card" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold transition">
+            <button type="button" data-nav="card" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold transition">
                 <i class="fa-solid fa-id-card text-lg mb-0.5"></i>
                 <span>Kartu</span>
             </button>
-            <button onclick="switchView('profile')" data-nav="profile" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold transition">
+            <button type="button" data-nav="profile" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold transition">
                 <i class="fa-solid fa-user text-lg mb-0.5"></i>
                 <span>Profil</span>
             </button>
         </nav>
     </div>
 
-    <!-- ==================== MODAL: ROLE SETUP (FIRST LOGIN) ==================== -->
+    <!-- ==================== MODAL: ROLE SETUP (ONBOARDING) ==================== -->
     <div id="modal-role-setup" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl p-6 shadow-2xl border border-slate-200 dark:border-slate-700 space-y-5">
             <div class="text-center">
@@ -535,11 +522,11 @@
             </div>
 
             <div class="grid grid-cols-2 gap-3">
-                <button type="button" id="role-btn-siswa" onclick="selectSetupRole('SISWA')" class="p-3.5 rounded-2xl border-2 border-smanjo-navy bg-smanjo-navy/5 text-smanjo-navy dark:text-white font-bold text-sm flex flex-col items-center gap-1.5">
+                <button type="button" id="role-btn-siswa" class="p-3.5 rounded-2xl border-2 border-smanjo-navy bg-smanjo-navy/5 text-smanjo-navy dark:text-white font-bold text-sm flex flex-col items-center gap-1.5">
                     <i class="fa-solid fa-user-graduate text-xl"></i>
                     <span>SISWA</span>
                 </button>
-                <button type="button" id="role-btn-guru" onclick="selectSetupRole('GURU')" class="p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-700 text-slate-500 font-bold text-sm flex flex-col items-center gap-1.5">
+                <button type="button" id="role-btn-guru" class="p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-700 text-slate-500 font-bold text-sm flex flex-col items-center gap-1.5">
                     <i class="fa-solid fa-chalkboard-user text-xl"></i>
                     <span>GURU</span>
                 </button>
@@ -560,7 +547,7 @@
                 <input id="setup-nisn" type="text" placeholder="Nomor induk Anda" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
             </div>
 
-            <button onclick="submitRoleSetup()" class="w-full py-3.5 rounded-2xl bg-smanjo-navy hover:bg-smanjo-navyLight text-white font-bold text-sm shadow-lg transition">
+            <button id="btn-submit-role" type="button" class="w-full py-3.5 rounded-2xl bg-smanjo-navy hover:bg-smanjo-navyLight text-white font-bold text-sm shadow-lg transition">
                 Simpan & Masuk Aplikasi
             </button>
         </div>
@@ -571,16 +558,16 @@
         <div class="w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl p-6 shadow-2xl border border-slate-200 dark:border-slate-700 space-y-4">
             <div class="flex items-center justify-between">
                 <h3 class="font-bold text-base">Lampirkan ke Obrolan</h3>
-                <button onclick="closeModal('modal-attachment')" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+                <button id="btn-close-attachment" type="button" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <div class="grid grid-cols-2 gap-3">
                 <label class="cursor-pointer p-4 rounded-2xl bg-blue-50 dark:bg-blue-900/30 border border-blue-200 dark:border-blue-800 flex flex-col items-center gap-2 hover:opacity-90 transition">
                     <i class="fa-solid fa-image text-2xl text-smanjo-navy dark:text-blue-300"></i>
                     <span class="text-xs font-bold">Kirim Foto</span>
                     <span class="text-[10px] text-slate-500">Auto-kompres &lt;200KB</span>
-                    <input id="photo-file-input" type="file" accept="image/*" class="hidden" onchange="handlePhotoSelected(event)" />
+                    <input id="photo-file-input" type="file" accept="image/*" class="hidden" />
                 </label>
-                <button onclick="showDocInputForm()" class="p-4 rounded-2xl bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-800 flex flex-col items-center gap-2 hover:opacity-90 transition">
+                <button id="btn-show-doc-form" type="button" class="p-4 rounded-2xl bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-800 flex flex-col items-center gap-2 hover:opacity-90 transition">
                     <i class="fa-solid fa-file-pdf text-2xl text-smanjo-red dark:text-red-300"></i>
                     <span class="text-xs font-bold">Dokumen / PDF</span>
                     <span class="text-[10px] text-slate-500">Tautan Google Drive</span>
@@ -589,25 +576,13 @@
             <div id="doc-attachment-form" class="hidden pt-3 border-t border-slate-200 dark:border-slate-800 space-y-3">
                 <input id="doc-title-input" type="text" placeholder="Judul Dokumen (misal: Modul Fisika Bab 3)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
                 <input id="doc-url-input" type="url" placeholder="https://drive.google.com/..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
-                <button onclick="handleSendDocument()" class="w-full py-2.5 rounded-xl bg-smanjo-red text-white text-xs font-bold">Kirim Dokumen</button>
+                <button id="btn-send-doc" type="button" class="w-full py-2.5 rounded-xl bg-smanjo-red text-white text-xs font-bold">Kirim Dokumen</button>
             </div>
-        </div>
-    </div>
-
-    <!-- ==================== MODAL: USER DIRECTORY (PRIVATE CHAT) ==================== -->
-    <div id="modal-directory" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl p-5 shadow-2xl border border-slate-200 dark:border-slate-700 flex flex-col max-h-[80vh]">
-            <div class="flex items-center justify-between mb-3">
-                <h3 class="font-bold text-base">Direktori Guru & Siswa</h3>
-                <button onclick="closeModal('modal-directory')" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
-            </div>
-            <input id="directory-search" type="text" oninput="renderDirectoryList()" placeholder="Cari nama atau kelas (misal: X-1, Guru)..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs mb-3 focus:outline-none focus:ring-2 focus:ring-smanjo-navy" />
-            <div id="directory-list" class="flex-1 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800"></div>
         </div>
     </div>
 
     <!-- ==================== MODAL: IMAGE LIGHTBOX ==================== -->
-    <div id="modal-lightbox" class="hidden fixed inset-0 z-[90] bg-black/90 flex items-center justify-center p-4" onclick="closeModal('modal-lightbox')">
+    <div id="modal-lightbox" class="hidden fixed inset-0 z-[90] bg-black/90 flex items-center justify-center p-4 cursor-pointer">
         <img id="lightbox-img" src="" alt="Pratinjau Foto" class="max-w-full max-h-[90vh] rounded-2xl shadow-2xl object-contain" />
     </div>
 
@@ -662,12 +637,12 @@
             }
         }
 
-        window.toggleTheme = () => {
+        function toggleTheme() {
             const isDark = document.documentElement.classList.toggle('dark');
             localStorage.setItem('smanjo_theme', isDark ? 'dark' : 'light');
-        };
+        }
 
-        window.showToast = (message, type = 'info') => {
+        function showToast(message, type = 'info') {
             const container = document.getElementById('toast-container');
             const colors = {
                 info: 'bg-smanjo-navy text-white',
@@ -679,7 +654,7 @@
             el.textContent = message;
             container.appendChild(el);
             setTimeout(() => el.remove(), 3200);
-        };
+        }
 
         function generateUUID() {
             if (crypto.randomUUID) return crypto.randomUUID();
@@ -690,20 +665,19 @@
         }
 
         function classToRoomId(className) {
-            return 'kelas_' + className.toLowerCase().replace('-', '_');
-        }
-
-        function escapeHtml(str = '') {
-            return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+            return 'kelas_' + String(className || 'x_1').toLowerCase().replace('-', '_');
         }
 
         function formatTime(ts) {
             if (!ts) return '';
             const d = ts.toDate ? ts.toDate() : new Date(ts);
+            if (Number.isNaN(d.getTime())) return '';
             return d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
         }
 
-        window.closeModal = (id) => document.getElementById(id).classList.add('hidden');
+        function closeModal(id) {
+            document.getElementById(id)?.classList.add('hidden');
+        }
 
         // =========================================================================
         // 3. AUTENTIKASI GOOGLE & PROFIL (SINKRON ANDROID)
@@ -717,14 +691,13 @@
             } else {
                 document.getElementById('app-shell').classList.add('hidden');
                 document.getElementById('login-screen').classList.remove('hidden');
-                // Tampilkan tombol Kartu Offline jika profil pernah tersimpan
                 if (localStorage.getItem('smanjo_offline_profile')) {
                     document.getElementById('btn-offline-card').classList.remove('hidden');
                 }
             }
         });
 
-        window.openOfflineCardOnly = () => {
+        function openOfflineCardOnly() {
             try {
                 const cached = JSON.parse(localStorage.getItem('smanjo_offline_profile'));
                 if (!cached) return;
@@ -737,9 +710,9 @@
             } catch (e) {
                 showToast("Data offline tidak ditemukan.", "error");
             }
-        };
+        }
 
-        window.handleGoogleSignIn = async () => {
+        async function handleGoogleSignIn() {
             const provider = new GoogleAuthProvider();
             try {
                 await signInWithPopup(auth, provider);
@@ -750,7 +723,7 @@
                     showToast("Gagal masuk: " + err.message, "error");
                 }
             }
-        };
+        }
 
         async function loadOrSetupFirebaseUser(fbUser) {
             try {
@@ -782,12 +755,18 @@
 
         function openRoleSetupModal() {
             const sel = document.getElementById('setup-class-select');
-            sel.innerHTML = CLASS_LIST.map(c => `<option value="${c}">${c}</option>`).join('');
+            sel.innerHTML = '';
+            CLASS_LIST.forEach(c => {
+                const opt = document.createElement('option');
+                opt.value = c;
+                opt.textContent = c;
+                sel.appendChild(opt);
+            });
             selectSetupRole('SISWA');
             document.getElementById('modal-role-setup').classList.remove('hidden');
         }
 
-        window.selectSetupRole = (role) => {
+        function selectSetupRole(role) {
             setupSelectedRole = role;
             const btnS = document.getElementById('role-btn-siswa');
             const btnG = document.getElementById('role-btn-guru');
@@ -797,9 +776,9 @@
             btnG.className = role === 'GURU' ? activeCls : idleCls;
             document.getElementById('setup-siswa-fields').classList.toggle('hidden', role !== 'SISWA');
             document.getElementById('setup-guru-fields').classList.toggle('hidden', role !== 'GURU');
-        };
+        }
 
-        window.submitRoleSetup = async () => {
+        async function submitRoleSetup() {
             if (!pendingAuthUser) return;
             let className = "Semua Kelas";
             let teacherCode = "";
@@ -855,7 +834,7 @@
             } catch (err) {
                 showToast("Gagal menyimpan profil: " + err.message, "error");
             }
-        };
+        }
 
         async function syncUserToDirectory(userObj) {
             await setDoc(doc(db, 'users', userObj.directoryUserId), {
@@ -870,7 +849,7 @@
             }, { merge: true });
         }
 
-        window.handleLogout = async () => {
+        async function handleLogout() {
             if (unsubscribeMessages) unsubscribeMessages();
             if (unsubscribeRoomMeta) unsubscribeRoomMeta();
             if (unsubscribePrivateList) unsubscribePrivateList();
@@ -879,7 +858,7 @@
             activeRoom = null;
             await signOut(auth);
             showToast("Anda telah keluar.", "info");
-        };
+        }
 
         // =========================================================================
         // 4. UI RENDERING, ID CARD & PROFILE
@@ -900,6 +879,8 @@
             const avatarFallback = `https://placehold.co/120x120/0D2B52/FFFFFF?text=${encodeURIComponent(currentUser.fullName.charAt(0))}`;
             const photo = currentUser.photoUrl || avatarFallback;
             const isGuru = currentUser.role === 'GURU';
+
+            document.getElementById('mobile-header-role').textContent = `${currentUser.role} • ${currentUser.className}`;
 
             // Dashboard
             document.getElementById('dash-avatar').src = photo;
@@ -923,7 +904,7 @@
                 ? "px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase bg-smanjo-gold text-smanjo-navyDark"
                 : "px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase bg-smanjo-red text-white";
 
-            // QR Code exact Android JSON format
+            // QR Code format persis Android
             const qrContainer = document.getElementById('qrcode-container');
             qrContainer.innerHTML = '';
             const qrPayload = JSON.stringify({
@@ -950,7 +931,7 @@
             document.getElementById('input-profile-nisn').value = currentUser.nisnNip || "";
         }
 
-        window.handleSaveProfile = async (e) => {
+        async function handleSaveProfile(e) {
             e.preventDefault();
             const newName = document.getElementById('input-profile-name').value.trim();
             const newNisn = document.getElementById('input-profile-nisn').value.trim();
@@ -972,11 +953,11 @@
                 renderUserUI();
                 showToast("Tersimpan lokal, gagal sinkron server: " + err.message, "error");
             }
-        };
+        }
 
-        window.switchView = (viewName) => {
+        function switchView(viewName) {
             document.querySelectorAll('.app-view').forEach(el => el.classList.add('hidden'));
-            document.getElementById(`view-${viewName}`).classList.remove('hidden');
+            document.getElementById(`view-${viewName}`)?.classList.remove('hidden');
 
             document.querySelectorAll('.nav-btn').forEach(btn => {
                 const active = btn.dataset.nav === viewName;
@@ -991,20 +972,21 @@
                     ? "mobile-nav-btn relative flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold text-smanjo-navy dark:text-smanjo-gold transition"
                     : "mobile-nav-btn relative flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-medium text-slate-400 transition";
             });
-        };
+        }
 
         // =========================================================================
-        // 5. CHAT REAL-TIME (GRUP & PESAN PRIBADI + MODERASI + LAMPIRAN)
+        // 5. CHAT REAL-TIME (GRUP DISKUSI & PESAN PRIBADI ANTI-DUPLIKAT)
         // =========================================================================
         function initRealtimeListeners() {
             if (!currentUser) return;
 
+            if (unsubscribeDirectory) unsubscribeDirectory();
             unsubscribeDirectory = onSnapshot(collection(db, 'users'), (snap) => {
                 directoryUsers = snap.docs.map(d => d.data());
-                renderDirectoryList();
                 renderPrivateChatList();
             });
 
+            if (unsubscribePrivateList) unsubscribePrivateList();
             const qPriv = query(collection(db, 'private_chats'), where('participants', 'array-contains', currentUser.directoryUserId));
             unsubscribePrivateList = onSnapshot(qPriv, (snap) => {
                 privateChatsCache = snap.docs.map(d => ({ id: d.id, ...d.data() }))
@@ -1015,7 +997,83 @@
                 updateUnreadBadges(unreadPriv);
             });
         }
-        window.renderPrivateChatList = () => {
+
+        function updateUnreadBadges(count) {
+            const label = count > 99 ? '99+' : String(count);
+            document.querySelectorAll('.unread-badge').forEach(el => {
+                el.textContent = label;
+                el.classList.toggle('hidden', count <= 0);
+            });
+        }
+
+        function switchChatTab(tab) {
+            const tG = document.getElementById('tab-group');
+            const tP = document.getElementById('tab-private');
+            const activeCls = "py-2 rounded-lg text-xs font-bold bg-white dark:bg-slate-700 text-smanjo-navy dark:text-white shadow-sm transition";
+            const idleCls = "py-2 rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400 transition";
+            tG.className = tab === 'group' ? activeCls : idleCls;
+            tP.className = tab === 'private' ? activeCls : idleCls;
+            document.getElementById('chat-group-list').classList.toggle('hidden', tab !== 'group');
+            document.getElementById('chat-private-container').classList.toggle('hidden', tab !== 'private');
+        }
+
+        function renderGroupList() {
+            const listEl = document.getElementById('chat-group-list');
+            listEl.innerHTML = '';
+
+            const rooms = [
+                { id: 'ruang_umum', title: 'Ruang Umum SMANJO', subtitle: 'Pengumuman & diskusi seluruh warga sekolah', icon: 'fa-bullhorn', isGeneral: true }
+            ];
+
+            if (currentUser.role === 'GURU') {
+                CLASS_LIST.forEach(c => rooms.push({
+                    id: classToRoomId(c),
+                    title: `Kelas ${c}`,
+                    subtitle: 'Grup Diskusi Kelas',
+                    icon: 'fa-users',
+                    isGeneral: false
+                }));
+            } else {
+                rooms.push({
+                    id: classToRoomId(currentUser.className),
+                    title: `Kelas ${currentUser.className}`,
+                    subtitle: 'Grup Diskusi Kelas Anda',
+                    icon: 'fa-users',
+                    isGeneral: false
+                });
+            }
+
+            rooms.forEach(r => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.dataset.roomId = r.id;
+                btn.className = 'w-full p-3.5 flex items-center gap-3 hover:bg-slate-50 dark:hover:bg-slate-800/60 active:bg-slate-100 dark:active:bg-slate-800 transition text-left cursor-pointer';
+
+                const iconWrap = document.createElement('div');
+                iconWrap.className = `w-11 h-11 rounded-2xl ${r.isGeneral ? 'bg-smanjo-red' : 'bg-smanjo-navy'} text-white flex items-center justify-center shrink-0`;
+                const icon = document.createElement('i');
+                icon.className = `fa-solid ${r.icon}`;
+                iconWrap.appendChild(icon);
+
+                const infoWrap = document.createElement('div');
+                infoWrap.className = 'min-w-0 flex-1';
+                const titleEl = document.createElement('h4');
+                titleEl.className = 'font-bold text-sm text-slate-800 dark:text-white truncate';
+                titleEl.textContent = r.title;
+                const subEl = document.createElement('p');
+                subEl.className = 'text-xs text-slate-500 dark:text-slate-400 truncate';
+                subEl.textContent = r.subtitle;
+                infoWrap.append(titleEl, subEl);
+
+                btn.append(iconWrap, infoWrap);
+                btn.addEventListener('click', () => {
+                    openChatRoom('group', r.id, r.title, r.subtitle);
+                });
+                listEl.appendChild(btn);
+            });
+        }
+
+        function renderPrivateChatList() {
             const listEl = document.getElementById('chat-private-list');
             if (!listEl || !currentUser) return;
 
@@ -1030,7 +1088,7 @@
 
                 const ts = c.lastTimestamp?.toMillis ? c.lastTimestamp.toMillis() : (Number(c.lastTimestamp) || 0);
                 const existing = chatByPeerId.get(peerId);
-                if (!existing || ts > existing.ts) {
+                if (!existing || ts > existing.lastTimestamp) {
                     chatByPeerId.set(peerId, {
                         chatId: c.id,
                         peerId,
@@ -1038,17 +1096,15 @@
                         role: (c.participantRoles && c.participantRoles[peerId]) || '',
                         className: (c.participantClasses && c.participantClasses[peerId]) || '',
                         lastMessage: c.lastMessage || '',
-                        lastTimestamp: ts,
-                        lastSenderId: c.lastSenderId || ''
+                        lastTimestamp: ts
                     });
                 }
             });
 
-            // 2. Gabungkan users + private_chats lalu lakukan DEDUPLIKASI KETAT
+            // 2. Gabungkan users + private_chats lalu DEDUPLIKASI KETAT dengan Map
             const uniqueMap = new Map();
 
             const upsertEntry = (entry) => {
-                // Jangan tampilkan akun diri sendiri
                 if (
                     (entry.authUid && entry.authUid === currentUser.authUid) ||
                     (entry.userId && entry.userId === currentUser.directoryUserId)
@@ -1060,7 +1116,6 @@
                 const primaryKey = entry.authUid || entry.userId || normalizedName;
                 if (!primaryKey) return;
 
-                // Cek apakah sudah ada entri dengan authUid, userId, atau nama yang sama persis
                 let matchedKey = primaryKey;
                 if (!uniqueMap.has(primaryKey) && normalizedName) {
                     for (const [k, v] of uniqueMap.entries()) {
@@ -1077,7 +1132,6 @@
                     return;
                 }
 
-                // Pertahankan data dengan lastTimestamp pesan paling baru (atau lastSeen terbaru)
                 const existingScore = existing.lastTimestamp || 0;
                 const incomingScore = entry.lastTimestamp || 0;
                 const existingSeen = existing.lastSeen || 0;
@@ -1101,7 +1155,6 @@
                 });
             };
 
-            // Masukkan semua pengguna dari direktori `users`
             directoryUsers.forEach(u => {
                 const chatInfo = chatByPeerId.get(u.userId);
                 const seenMs = u.lastSeen?.toMillis ? u.lastSeen.toMillis() : 0;
@@ -1119,7 +1172,6 @@
                 });
             });
 
-            // Masukkan kontak dari `private_chats` yang mungkin belum ada di `users`
             chatByPeerId.forEach(c => {
                 upsertEntry({
                     userId: c.peerId,
@@ -1135,7 +1187,6 @@
                 });
             });
 
-            // 3. Filter pencarian & urutkan: lastTimestamp terbaru di atas, sisanya urut abjad
             const cleanList = Array.from(uniqueMap.values())
                 .filter(item => {
                     if (!searchQ) return true;
@@ -1150,44 +1201,82 @@
                     return (a.name || '').localeCompare(b.name || '', 'id');
                 });
 
+            listEl.innerHTML = '';
+
             if (!cleanList.length) {
-                listEl.innerHTML = `<div class="p-6 text-center text-xs text-slate-400">Tidak ada kontak ditemukan.</div>`;
+                const empty = document.createElement('div');
+                empty.className = 'p-6 text-center text-xs text-slate-400';
+                empty.textContent = 'Tidak ada kontak ditemukan.';
+                listEl.appendChild(empty);
                 return;
             }
 
-            listEl.innerHTML = cleanList.map(item => {
+            cleanList.forEach(item => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.dataset.chatKey = item.userId;
+                btn.className = 'w-full p-3.5 flex items-center gap-3 hover:bg-slate-50 dark:hover:bg-slate-800/60 active:bg-slate-100 dark:active:bg-slate-800 transition text-left cursor-pointer';
+
+                // Avatar
+                const avatarWrap = document.createElement('div');
+                avatarWrap.className = 'w-11 h-11 rounded-full bg-smanjo-navy text-white font-bold flex items-center justify-center shrink-0 text-sm overflow-hidden border border-slate-200 dark:border-slate-700';
+                if (item.photoUrl) {
+                    const img = document.createElement('img');
+                    img.src = item.photoUrl;
+                    img.alt = item.name;
+                    img.className = 'w-full h-full object-cover';
+                    img.onerror = () => {
+                        avatarWrap.textContent = (item.name || 'U').slice(0, 2).toUpperCase();
+                    };
+                    avatarWrap.appendChild(img);
+                } else {
+                    avatarWrap.textContent = (item.name || 'U').slice(0, 2).toUpperCase();
+                }
+
+                // Info
+                const infoWrap = document.createElement('div');
+                infoWrap.className = 'min-w-0 flex-1';
+
+                const topRow = document.createElement('div');
+                topRow.className = 'flex items-center justify-between gap-2';
+                const nameEl = document.createElement('h4');
+                nameEl.className = 'font-bold text-sm text-slate-800 dark:text-white truncate';
+                nameEl.textContent = item.name;
+
                 const isGuru = item.role === 'GURU';
-                const badgeText = isGuru ? 'GURU' : (item.className || 'SISWA');
-                const badgeCls = isGuru
-                    ? 'bg-smanjo-gold/20 text-amber-700 dark:text-smanjo-gold border border-smanjo-gold/40'
-                    : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
-                const avatarHtml = item.photoUrl
-                    ? `<img src="${escapeHtml(item.photoUrl)}" alt="${escapeHtml(item.name)}" class="w-11 h-11 rounded-full object-cover shrink-0 border border-slate-200 dark:border-slate-700" onerror="this.style.display='none'" />`
-                    : `<div class="w-11 h-11 rounded-full bg-smanjo-navy text-white font-bold flex items-center justify-center shrink-0 text-sm">${escapeHtml((item.name || 'U').slice(0, 2).toUpperCase())}</div>`;
+                const badgeEl = document.createElement('span');
+                badgeEl.className = isGuru
+                    ? 'px-2 py-0.5 rounded-md text-[10px] font-bold shrink-0 bg-smanjo-gold/20 text-amber-700 dark:text-smanjo-gold border border-smanjo-gold/40'
+                    : 'px-2 py-0.5 rounded-md text-[10px] font-bold shrink-0 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+                badgeEl.textContent = isGuru ? 'GURU' : (item.className || 'SISWA');
+                topRow.append(nameEl, badgeEl);
 
-                const safeName = escapeHtml(item.name).replace(/'/g, "\\'");
-                const safeRole = escapeHtml(item.role).replace(/'/g, "\\'");
-                const safeClass = escapeHtml(item.className).replace(/'/g, "\\'");
+                const bottomRow = document.createElement('div');
+                bottomRow.className = 'flex items-center justify-between gap-2 mt-0.5';
+                const msgEl = document.createElement('p');
+                msgEl.className = 'text-xs text-slate-500 dark:text-slate-400 truncate';
+                msgEl.textContent = item.lastMessage || 'Ketuk untuk mulai chat pribadi';
+                bottomRow.appendChild(msgEl);
 
-                return `
-                    <button onclick="openOrStartPrivateChat('${escapeHtml(item.userId)}', '${safeName}', '${safeRole}', '${safeClass}')" class="w-full p-3.5 flex items-center gap-3 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition text-left">
-                        ${avatarHtml}
-                        <div class="min-w-0 flex-1">
-                            <div class="flex items-center justify-between gap-2">
-                                <h4 class="font-bold text-sm text-slate-800 dark:text-white truncate">${escapeHtml(item.name)}</h4>
-                                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold shrink-0 ${badgeCls}">${escapeHtml(badgeText)}</span>
-                            </div>
-                            <div class="flex items-center justify-between gap-2 mt-0.5">
-                                <p class="text-xs text-slate-500 dark:text-slate-400 truncate">${escapeHtml(item.lastMessage || 'Ketuk untuk mulai chat pribadi')}</p>
-                                ${item.lastTimestamp ? `<span class="text-[10px] text-slate-400 shrink-0">${formatTime(item.lastTimestamp)}</span>` : ''}
-                            </div>
-                        </div>
-                    </button>
-                `;
-            }).join('');
-        };
+                if (item.lastTimestamp) {
+                    const timeEl = document.createElement('span');
+                    timeEl.className = 'text-[10px] text-slate-400 shrink-0';
+                    timeEl.textContent = formatTime(item.lastTimestamp);
+                    bottomRow.appendChild(timeEl);
+                }
 
-        window.openOrStartPrivateChat = async (peerUserId, peerName, peerRole, peerClass) => {
+                infoWrap.append(topRow, bottomRow);
+                btn.append(avatarWrap, infoWrap);
+
+                btn.addEventListener('click', () => {
+                    openOrStartPrivateChat(item.userId, item.name, item.role, item.className);
+                });
+
+                listEl.appendChild(btn);
+            });
+        }
+
+        async function openOrStartPrivateChat(peerUserId, peerName, peerRole, peerClass) {
             if (!peerUserId || !currentUser) return;
             const participants = [currentUser.directoryUserId, peerUserId].sort();
             const chatId = participants.join('_');
@@ -1195,23 +1284,68 @@
             const meta = {
                 participants,
                 participantNames: { [currentUser.directoryUserId]: currentUser.fullName, [peerUserId]: peerName },
-                participantRoles: { [currentUser.directoryUserId]: currentUser.role, [peerUserId]: peerRole },
-                participantClasses: { [currentUser.directoryUserId]: currentUser.className, [peerUserId]: peerClass }
+                participantRoles: { [currentUser.directoryUserId]: currentUser.role, [peerUserId]: peerRole || '' },
+                participantClasses: { [currentUser.directoryUserId]: currentUser.className, [peerUserId]: peerClass || '' }
             };
 
             try {
                 await setDoc(doc(db, 'private_chats', chatId), meta, { merge: true });
-                openChatRoom('private', chatId, peerName, `${peerRole} • ${peerClass}`);
+                openChatRoom('private', chatId, peerName, `${peerRole || 'Pengguna'} • ${peerClass || ''}`);
             } catch (err) {
                 showToast("Gagal membuka chat pribadi: " + err.message, "error");
             }
-        };
+        }
 
-        window.closeMobileChatRoom = () => {
+        function openChatRoom(type, id, title, subtitle) {
+            if (unsubscribeMessages) unsubscribeMessages();
+            if (unsubscribeRoomMeta) unsubscribeRoomMeta();
+
+            activeRoom = { type, id, title, subtitle };
+            document.getElementById('chat-empty-state').classList.add('hidden');
+            document.getElementById('chat-active-wrapper').classList.remove('hidden');
+            document.getElementById('active-room-title').textContent = title;
+            document.getElementById('active-room-subtitle').textContent = subtitle;
+            document.getElementById('pinned-banner').classList.add('hidden');
+
+            const iconEl = document.getElementById('active-room-icon');
+            iconEl.innerHTML = type === 'group'
+                ? '<i class="fa-solid fa-users"></i>'
+                : `<span class="text-sm font-bold">${(title || 'U').slice(0, 2).toUpperCase()}</span>`;
+
+            // Responsif mobile: sembunyikan list, tampilkan room
+            if (window.innerWidth < 768) {
+                document.getElementById('chat-list-panel').classList.add('hidden');
+                const roomPanel = document.getElementById('chat-room-panel');
+                roomPanel.classList.remove('hidden');
+                roomPanel.classList.add('flex');
+            }
+
+            if (type === 'group') {
+                unsubscribeRoomMeta = onSnapshot(doc(db, 'chat_rooms', id), (snap) => {
+                    renderPinnedBanner(snap.exists() ? snap.data() : null);
+                });
+                const qMsg = query(collection(db, 'chat_rooms', id, 'messages'), orderBy('timestamp', 'asc'), limit(150));
+                unsubscribeMessages = onSnapshot(qMsg, (snap) => {
+                    const msgs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                    renderMessages(msgs);
+                    markMessagesAsRead('group', id, msgs);
+                });
+            } else {
+                const qMsg = query(collection(db, 'private_chats', id, 'messages'), orderBy('timestamp', 'asc'), limit(150));
+                unsubscribeMessages = onSnapshot(qMsg, (snap) => {
+                    const msgs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                    renderMessages(msgs);
+                    markMessagesAsRead('private', id, msgs);
+                });
+            }
+        }
+
+        function closeMobileChatRoom() {
             document.getElementById('chat-list-panel').classList.remove('hidden');
-            document.getElementById('chat-room-panel').classList.add('hidden');
-            document.getElementById('chat-room-panel').classList.remove('flex');
-        };
+            const roomPanel = document.getElementById('chat-room-panel');
+            roomPanel.classList.add('hidden');
+            roomPanel.classList.remove('flex');
+        }
 
         function renderPinnedBanner(meta) {
             const banner = document.getElementById('pinned-banner');
@@ -1241,8 +1375,13 @@
 
         function renderMessages(msgs) {
             const container = document.getElementById('chat-messages-container');
+            container.innerHTML = '';
+
             if (!msgs.length) {
-                container.innerHTML = `<div class="text-center text-xs text-slate-400 py-10">Belum ada pesan. Mulailah obrolan!</div>`;
+                const empty = document.createElement('div');
+                empty.className = 'text-center text-xs text-slate-400 py-10';
+                empty.textContent = 'Belum ada pesan. Mulailah obrolan!';
+                container.appendChild(empty);
                 return;
             }
 
@@ -1250,65 +1389,128 @@
             const myId = isGroup ? currentUser.authUid : currentUser.directoryUserId;
             const isGuru = currentUser.role === 'GURU';
 
-            container.innerHTML = msgs.map(m => {
+            msgs.forEach(m => {
                 const senderId = isGroup ? m.senderUid : m.senderId;
                 const isMine = senderId === myId;
                 const readBy = Array.isArray(m.readBy) ? m.readBy : [];
                 const isRead = readBy.length > 1;
                 const deleted = Boolean(m.isDeleted);
 
-                const checkIcon = isMine
-                    ? (isRead
-                        ? `<i class="fa-solid fa-check-double text-smanjo-read ml-1" title="Dibaca"></i>`
-                        : `<i class="fa-solid fa-check text-slate-300 ml-1" title="Terkirim"></i>`)
-                    : '';
+                const row = document.createElement('div');
+                row.className = `flex ${isMine ? 'justify-end' : 'justify-start'}`;
 
-                const roleBadge = (isGroup && !isMine)
-                    ? `<span class="ml-1.5 px-1.5 py-0.5 rounded text-[9px] font-bold ${m.senderRole === 'GURU' ? 'bg-smanjo-gold/25 text-amber-700 dark:text-smanjo-gold' : 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300'}">${escapeHtml(m.senderRole || '')}</span>`
-                    : '';
+                const bubble = document.createElement('div');
+                bubble.className = `max-w-[82%] sm:max-w-[70%] rounded-2xl px-3.5 py-2.5 shadow-sm ${
+                    isMine
+                        ? 'bg-smanjo-navy text-white rounded-br-sm'
+                        : 'bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 border border-slate-200/70 dark:border-slate-700 rounded-bl-sm'
+                }`;
 
-                const imgHtml = (!deleted && m.imageBase64)
-                    ? `<img src="data:image/jpeg;base64,${m.imageBase64}" onclick="openLightbox('data:image/jpeg;base64,${m.imageBase64}')" class="mt-1.5 max-w-[220px] rounded-xl cursor-pointer hover:opacity-90 border border-white/20" />`
-                    : '';
+                // Nama pengirim + badge peran di grup
+                if (!isMine && isGroup) {
+                    const headerEl = document.createElement('p');
+                    headerEl.className = 'text-[11px] font-bold mb-0.5 text-smanjo-navy dark:text-blue-300 flex items-center flex-wrap gap-1.5';
+                    const nameSpan = document.createElement('span');
+                    nameSpan.textContent = m.senderName || 'Pengguna';
+                    headerEl.appendChild(nameSpan);
 
-                const docHtml = (!deleted && m.documentUrl)
-                    ? `<a href="${escapeHtml(m.documentUrl)}" target="_blank" rel="noopener noreferrer" class="mt-1.5 p-2.5 rounded-xl bg-black/10 dark:bg-white/10 flex items-center gap-2.5 hover:opacity-90 transition">
-                        <i class="fa-solid fa-file-pdf text-lg text-red-400 shrink-0"></i>
-                        <div class="min-w-0">
-                            <p class="text-xs font-bold truncate">${escapeHtml(m.documentTitle || 'Dokumen')}</p>
-                            <p class="text-[10px] opacity-75 truncate">Buka tautan dokumen</p>
-                        </div>
-                       </a>`
-                    : '';
+                    if (m.senderRole) {
+                        const badge = document.createElement('span');
+                        badge.className = m.senderRole === 'GURU'
+                            ? 'px-1.5 py-0.5 rounded text-[9px] font-bold bg-smanjo-gold/25 text-amber-700 dark:text-smanjo-gold'
+                            : 'px-1.5 py-0.5 rounded text-[9px] font-bold bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300';
+                        badge.textContent = m.senderRole;
+                        headerEl.appendChild(badge);
+                    }
+                    bubble.appendChild(headerEl);
+                }
 
-                const modHtml = (isGroup && isGuru && !deleted)
-                    ? `<div class="mt-1.5 pt-1.5 border-t ${isMine ? 'border-white/15' : 'border-slate-200 dark:border-slate-700'} flex items-center gap-3 text-[10px] opacity-80">
-                        <button onclick="handlePinMessage('${m.id}', '${escapeHtml((m.text || 'Lampiran').slice(0, 140)).replace(/'/g, "\\'")}')" class="hover:underline flex items-center gap-1"><i class="fa-solid fa-thumbtack"></i> Pin</button>
-                        <button onclick="handleDeleteMessage('${m.id}')" class="hover:underline text-red-400 flex items-center gap-1"><i class="fa-solid fa-trash"></i> Hapus</button>
-                       </div>`
-                    : '';
+                // Teks pesan
+                if (m.text) {
+                    const textEl = document.createElement('p');
+                    textEl.className = `text-xs sm:text-sm whitespace-pre-wrap break-words ${deleted ? 'italic opacity-60' : ''}`;
+                    textEl.textContent = m.text;
+                    bubble.appendChild(textEl);
+                }
 
-                return `
-                    <div class="flex ${isMine ? 'justify-end' : 'justify-start'}">
-                        <div class="max-w-[82%] sm:max-w-[70%] rounded-2xl px-3.5 py-2.5 shadow-sm ${isMine ? 'bg-smanjo-navy text-white rounded-br-sm' : 'bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 border border-slate-200/70 dark:border-slate-700 rounded-bl-sm'}">
-                            ${!isMine && isGroup ? `<p class="text-[11px] font-bold mb-0.5 text-smanjo-navy dark:text-blue-300">${escapeHtml(m.senderName || 'Pengguna')}${roleBadge}</p>` : ''}
-                            <p class="text-xs sm:text-sm whitespace-pre-wrap break-words ${deleted ? 'italic opacity-60' : ''}">${escapeHtml(m.text || '')}</p>
-                            ${imgHtml}
-                            ${docHtml}
-                            <div class="flex items-center justify-end gap-1 mt-1 text-[10px] ${isMine ? 'text-slate-300' : 'text-slate-400'}">
-                                <span>${formatTime(m.timestamp)}</span>
-                                ${checkIcon}
-                            </div>
-                            ${modHtml}
-                        </div>
-                    </div>
-                `;
-            }).join('');
+                // Lampiran Foto
+                if (!deleted && m.imageBase64) {
+                    const img = document.createElement('img');
+                    const src = `data:image/jpeg;base64,${m.imageBase64}`;
+                    img.src = src;
+                    img.alt = 'Foto lampiran';
+                    img.className = 'mt-1.5 max-w-[220px] rounded-xl cursor-pointer hover:opacity-90 border border-white/20';
+                    img.addEventListener('click', () => openLightbox(src));
+                    bubble.appendChild(img);
+                }
+
+                // Lampiran Dokumen
+                if (!deleted && m.documentUrl) {
+                    const link = document.createElement('a');
+                    link.href = m.documentUrl;
+                    link.target = '_blank';
+                    link.rel = 'noopener noreferrer';
+                    link.className = 'mt-1.5 p-2.5 rounded-xl bg-black/10 dark:bg-white/10 flex items-center gap-2.5 hover:opacity-90 transition';
+                    link.innerHTML = `<i class="fa-solid fa-file-pdf text-lg text-red-400 shrink-0"></i>`;
+                    const docInfo = document.createElement('div');
+                    docInfo.className = 'min-w-0';
+                    const docTitle = document.createElement('p');
+                    docTitle.className = 'text-xs font-bold truncate';
+                    docTitle.textContent = m.documentTitle || 'Dokumen';
+                    const docSub = document.createElement('p');
+                    docSub.className = 'text-[10px] opacity-75 truncate';
+                    docSub.textContent = 'Buka tautan dokumen';
+                    docInfo.append(docTitle, docSub);
+                    link.appendChild(docInfo);
+                    bubble.appendChild(link);
+                }
+
+                // Timestamp & Centang 1/2
+                const metaRow = document.createElement('div');
+                metaRow.className = `flex items-center justify-end gap-1 mt-1 text-[10px] ${isMine ? 'text-slate-300' : 'text-slate-400'}`;
+                const timeSpan = document.createElement('span');
+                timeSpan.textContent = formatTime(m.timestamp);
+                metaRow.appendChild(timeSpan);
+
+                if (isMine) {
+                    const checkIcon = document.createElement('i');
+                    checkIcon.className = isRead
+                        ? 'fa-solid fa-check-double text-smanjo-read ml-1'
+                        : 'fa-solid fa-check text-slate-300 ml-1';
+                    checkIcon.title = isRead ? 'Dibaca' : 'Terkirim';
+                    metaRow.appendChild(checkIcon);
+                }
+                bubble.appendChild(metaRow);
+
+                // Tombol Moderasi Khusus GURU (di Grup)
+                if (isGroup && isGuru && !deleted) {
+                    const modRow = document.createElement('div');
+                    modRow.className = `mt-1.5 pt-1.5 border-t ${isMine ? 'border-white/15' : 'border-slate-200 dark:border-slate-700'} flex items-center gap-3 text-[10px] opacity-85`;
+
+                    const pinBtn = document.createElement('button');
+                    pinBtn.type = 'button';
+                    pinBtn.className = 'hover:underline flex items-center gap-1 cursor-pointer';
+                    pinBtn.innerHTML = '<i class="fa-solid fa-thumbtack"></i> Pin';
+                    pinBtn.addEventListener('click', () => handlePinMessage((m.text || 'Lampiran').slice(0, 140)));
+
+                    const delBtn = document.createElement('button');
+                    delBtn.type = 'button';
+                    delBtn.className = 'hover:underline text-red-400 flex items-center gap-1 cursor-pointer';
+                    delBtn.innerHTML = '<i class="fa-solid fa-trash"></i> Hapus';
+                    delBtn.addEventListener('click', () => handleDeleteMessage(m.id));
+
+                    modRow.append(pinBtn, delBtn);
+                    bubble.appendChild(modRow);
+                }
+
+                row.appendChild(bubble);
+                container.appendChild(row);
+            });
 
             container.scrollTop = container.scrollHeight;
         }
 
-        window.handleSendMessage = async (extraFields = {}) => {
+        async function handleSendMessage(extraFields = {}) {
             if (!activeRoom) return;
             const input = document.getElementById('chat-input');
             const text = input.value.trim();
@@ -1352,10 +1554,10 @@
             } catch (err) {
                 showToast("Gagal mengirim pesan: " + err.message, "error");
             }
-        };
+        }
 
         // Moderasi Guru
-        window.handleDeleteMessage = async (msgId) => {
+        async function handleDeleteMessage(msgId) {
             if (!activeRoom || currentUser.role !== 'GURU') return;
             try {
                 await updateDoc(doc(db, 'chat_rooms', activeRoom.id, 'messages', msgId), {
@@ -1369,9 +1571,9 @@
             } catch (err) {
                 showToast("Gagal menghapus: " + err.message, "error");
             }
-        };
+        }
 
-        window.handlePinMessage = async (msgId, textPreview) => {
+        async function handlePinMessage(textPreview) {
             if (!activeRoom || currentUser.role !== 'GURU') return;
             try {
                 await setDoc(doc(db, 'chat_rooms', activeRoom.id), {
@@ -1383,9 +1585,9 @@
             } catch (err) {
                 showToast("Gagal menyematkan: " + err.message, "error");
             }
-        };
+        }
 
-        window.handleUnpinMessage = async () => {
+        async function handleUnpinMessage() {
             if (!activeRoom || currentUser.role !== 'GURU') return;
             try {
                 await setDoc(doc(db, 'chat_rooms', activeRoom.id), {
@@ -1396,19 +1598,15 @@
             } catch (err) {
                 showToast("Gagal melepas pin: " + err.message, "error");
             }
-        };
+        }
 
         // Lampiran Foto & Dokumen
-        window.openAttachmentModal = () => {
+        function openAttachmentModal() {
             document.getElementById('doc-attachment-form').classList.add('hidden');
             document.getElementById('modal-attachment').classList.remove('hidden');
-        };
+        }
 
-        window.showDocInputForm = () => {
-            document.getElementById('doc-attachment-form').classList.remove('hidden');
-        };
-
-        window.handlePhotoSelected = (e) => {
+        function handlePhotoSelected(e) {
             const file = e.target.files[0];
             if (!file) return;
             const reader = new FileReader();
@@ -1435,9 +1633,9 @@
             };
             reader.readAsDataURL(file);
             e.target.value = '';
-        };
+        }
 
-        window.handleSendDocument = () => {
+        function handleSendDocument() {
             const title = document.getElementById('doc-title-input').value.trim();
             const url = document.getElementById('doc-url-input').value.trim();
             if (!title || !url.startsWith('https://')) {
@@ -1448,71 +1646,12 @@
             document.getElementById('doc-url-input').value = '';
             closeModal('modal-attachment');
             handleSendMessage({ documentTitle: title, documentUrl: url });
-        };
+        }
 
-        window.openLightbox = (src) => {
+        function openLightbox(src) {
             document.getElementById('lightbox-img').src = src;
             document.getElementById('modal-lightbox').classList.remove('hidden');
-        };
-
-        // Direktori Pengguna & Pesan Pribadi
-        window.openUserDirectoryModal = () => {
-            document.getElementById('directory-search').value = '';
-            renderDirectoryList();
-            document.getElementById('modal-directory').classList.remove('hidden');
-        };
-
-        window.renderDirectoryList = () => {
-            const q = (document.getElementById('directory-search').value || '').toLowerCase();
-            const listEl = document.getElementById('directory-list');
-            const filtered = directoryUsers.filter(u =>
-                u.userId !== currentUser?.directoryUserId &&
-                ((u.name || '').toLowerCase().includes(q) || (u.className || '').toLowerCase().includes(q) || (u.role || '').toLowerCase().includes(q))
-            );
-
-            if (!filtered.length) {
-                listEl.innerHTML = `<p class="p-4 text-center text-xs text-slate-400">Tidak ada pengguna ditemukan.</p>`;
-                return;
-            }
-
-            listEl.innerHTML = filtered.map(u => `
-                <button onclick="startPrivateChat('${u.userId}')" class="w-full py-3 px-2 flex items-center justify-between gap-3 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-xl transition text-left">
-                    <div class="flex items-center gap-3 min-w-0">
-                        <div class="w-10 h-10 rounded-xl bg-smanjo-navy text-white font-bold flex items-center justify-center shrink-0">
-                            ${escapeHtml((u.name || 'U').charAt(0).toUpperCase())}
-                        </div>
-                        <div class="min-w-0">
-                            <p class="font-bold text-xs sm:text-sm truncate">${escapeHtml(u.name)}</p>
-                            <p class="text-[11px] text-slate-500">${escapeHtml(u.role)} • ${escapeHtml(u.className)}</p>
-                        </div>
-                    </div>
-                    <i class="fa-solid fa-paper-plane text-xs text-smanjo-navy dark:text-smanjo-gold"></i>
-                </button>
-            `).join('');
-        };
-
-        window.startPrivateChat = async (peerUserId) => {
-            const peer = directoryUsers.find(u => u.userId === peerUserId);
-            if (!peer) return;
-            closeModal('modal-directory');
-
-            const participants = [currentUser.directoryUserId, peer.userId].sort();
-            const chatId = participants.join('_');
-
-            const meta = {
-                participants,
-                participantNames: { [currentUser.directoryUserId]: currentUser.fullName, [peer.userId]: peer.name },
-                participantRoles: { [currentUser.directoryUserId]: currentUser.role, [peer.userId]: peer.role },
-                participantClasses: { [currentUser.directoryUserId]: currentUser.className, [peer.userId]: peer.className }
-            };
-
-            try {
-                await setDoc(doc(db, 'private_chats', chatId), meta, { merge: true });
-                openChatRoom('private', chatId, peer.name, `${peer.role} • ${peer.className}`);
-            } catch (err) {
-                showToast("Gagal memulai chat pribadi: " + err.message, "error");
-            }
-        };
+        }
 
         function updateCharCounter() {
             const len = document.getElementById('chat-input').value.length;
@@ -1521,15 +1660,71 @@
             wrap.classList.toggle('hidden', len <= 1500);
         }
 
-        document.getElementById('chat-input').addEventListener('input', updateCharCounter);
-        document.getElementById('chat-input').addEventListener('keydown', (e) => {
-            if (e.key === 'Enter' && !e.shiftKey) {
-                e.preventDefault();
-                handleSendMessage();
-            }
-        });
+        // =========================================================================
+        // 6. BINDING SELURUH EVENT LISTENER (100% BEBAS INLINE ONCLICK)
+        // =========================================================================
+        function bindEvents() {
+            // Theme toggles
+            document.getElementById('btn-theme-login').addEventListener('click', toggleTheme);
+            document.getElementById('btn-theme-sidebar').addEventListener('click', toggleTheme);
+            document.getElementById('btn-theme-mobile').addEventListener('click', toggleTheme);
 
+            // Auth & Logout
+            document.getElementById('btn-google-login').addEventListener('click', handleGoogleSignIn);
+            document.getElementById('btn-offline-card').addEventListener('click', openOfflineCardOnly);
+            document.getElementById('btn-logout-sidebar').addEventListener('click', handleLogout);
+            document.getElementById('btn-logout-mobile').addEventListener('click', handleLogout);
+            document.getElementById('btn-logout-profile').addEventListener('click', handleLogout);
+
+            // Navigation (Sidebar & Mobile Bottom Nav)
+            document.querySelectorAll('[data-nav]').forEach(btn => {
+                btn.addEventListener('click', () => switchView(btn.dataset.nav));
+            });
+            document.getElementById('btn-dash-open-card').addEventListener('click', () => switchView('card'));
+            document.getElementById('btn-fab-chat').addEventListener('click', () => switchView('chat'));
+            document.getElementById('btn-card-edit-profile').addEventListener('click', () => switchView('profile'));
+
+            // Role Setup Modal
+            document.getElementById('role-btn-siswa').addEventListener('click', () => selectSetupRole('SISWA'));
+            document.getElementById('role-btn-guru').addEventListener('click', () => selectSetupRole('GURU'));
+            document.getElementById('btn-submit-role').addEventListener('click', submitRoleSetup);
+
+            // Profile Form
+            document.getElementById('form-edit-profile').addEventListener('submit', handleSaveProfile);
+
+            // Chat Tabs & Search
+            document.getElementById('tab-group').addEventListener('click', () => switchChatTab('group'));
+            document.getElementById('tab-private').addEventListener('click', () => switchChatTab('private'));
+            document.getElementById('private-search-input').addEventListener('input', renderPrivateChatList);
+
+            // Chat Room Controls
+            document.getElementById('btn-chat-back').addEventListener('click', closeMobileChatRoom);
+            document.getElementById('btn-unpin').addEventListener('click', handleUnpinMessage);
+            document.getElementById('btn-send-message').addEventListener('click', () => handleSendMessage());
+
+            const chatInput = document.getElementById('chat-input');
+            chatInput.addEventListener('input', updateCharCounter);
+            chatInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    handleSendMessage();
+                }
+            });
+
+            // Attachment Modal & Lightbox
+            document.getElementById('btn-open-attachment').addEventListener('click', openAttachmentModal);
+            document.getElementById('btn-close-attachment').addEventListener('click', () => closeModal('modal-attachment'));
+            document.getElementById('btn-show-doc-form').addEventListener('click', () => {
+                document.getElementById('doc-attachment-form').classList.remove('hidden');
+            });
+            document.getElementById('photo-file-input').addEventListener('change', handlePhotoSelected);
+            document.getElementById('btn-send-doc').addEventListener('click', handleSendDocument);
+            document.getElementById('modal-lightbox').addEventListener('click', () => closeModal('modal-lightbox'));
+        }
+
+        // Boot Aplikasi
         initTheme();
+        bindEvents();
     </script>
 </body>
 </html>
