@@ -1,1904 +1,1535 @@
 <!DOCTYPE html>
-<html lang="id" class="light">
+<html lang="id" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>SMANJO Super App — Portal Digital SMAN 1 Wongsorejo</title>
-  <meta name="description" content="Portal Digital SMAN 1 Wongsorejo: Layanan Sekolah, Kartu Pelajar Digital, dan Chat Real-Time." />
-  <meta name="theme-color" content="#0D2B52" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="SMANJO App" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>SMANJO Super App — Portal Digital SMAN 1 Wongsorejo</title>
 
-  <!-- Inline PWA Manifest & App Icon -->
-  <link id="dynamic-manifest" rel="manifest" href="" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230D2B52'/%3E%3Crect x='14' y='14' width='152' height='152' rx='30' fill='none' stroke='%23D4AF37' stroke-width='6'/%3E%3Ctext x='90' y='108' font-family='Arial,sans-serif' font-weight='900' font-size='56' text-anchor='middle' fill='%23FFFFFF'%3ES1W%3C/text%3E%3Crect x='50' y='128' width='80' height='8' rx='4' fill='%23C62828'/%3E%3C/svg%3E" />
+    <!-- PWA Meta Tags (Ramah Safari iOS & Android Chrome) -->
+    <meta name="theme-color" content="#0D2B52" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="SMANJO App" />
+    <meta name="description" content="Portal Digital, Kartu Pelajar QR, dan Chat Real-Time SMAN 1 Wongsorejo" />
+    <link rel="apple-touch-icon" href="https://placehold.co/192x192/0D2B52/D4AF37.png?text=SMANJO" />
 
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            navy: {
-              50: '#eef3f9',
-              100: '#d5e0f0',
-              600: '#163d73',
-              700: '#0D2B52',
-              800: '#091f3d',
-              900: '#051326'
-            },
-            smanjored: '#C62828',
-            smanjogold: '#D4AF37',
-            readblue: '#34B7F1'
-          },
-          fontFamily: {
-            sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', '-apple-system', 'sans-serif']
-          }
+    <!-- Inline Web App Manifest (Data URI) untuk Add to Home Screen -->
+    <link rel="manifest" href='data:application/manifest+json,{"name":"SMANJO Super App","short_name":"SMANJO","description":"Portal Digital SMAN 1 Wongsorejo","start_url":".","display":"standalone","background_color":"#0D2B52","theme_color":"#0D2B52","icons":[{"src":"https://placehold.co/192x192/0D2B52/D4AF37.png?text=SMANJO","sizes":"192x192","type":"image/png"},{"src":"https://placehold.co/512x512/0D2B52/D4AF37.png?text=SMANJO","sizes":"512x512","type":"image/png"}]}' />
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <!-- FontAwesome 6 Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        smanjo: {
+                            navy: '#0D2B52',
+                            navyDark: '#071A33',
+                            navyLight: '#17427A',
+                            red: '#C62828',
+                            redLight: '#E53935',
+                            gold: '#D4AF37',
+                            read: '#34B7F1',
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+
+    <!-- QRCode.js CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.4); border-radius: 9999px; }
+        .dark ::-webkit-scrollbar-thumb { background: rgba(71, 85, 105, 0.6); }
+
+        /* Glassmorphism Card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
         }
-      }
-    };
-  </script>
+        .dark .glass-card {
+            background: rgba(15, 23, 42, 0.88);
+        }
 
-  <!-- Google Fonts & Lucide Icons & QRCode -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+        /* Safe area padding for iOS PWA */
+        .pb-safe {
+            padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+        }
 
-  <style>
-    html, body {
-      height: 100%;
-      overscroll-behavior-y: none;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .safe-pb { padding-bottom: max(0.75rem, env(safe-area-inset-bottom)); }
-    .safe-pt { padding-top: max(0.75rem, env(safe-area-inset-top)); }
-    .glass-card {
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-    }
-    .chat-scroll::-webkit-scrollbar { width: 5px; }
-    .chat-scroll::-webkit-scrollbar-thumb { background: rgba(100,116,139,0.35); border-radius: 9999px; }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .animate-fade-up { animation: fadeUp 0.25s ease-out forwards; }
-    #qrcode-container img, #qrcode-container canvas {
-      margin: 0 auto;
-      border-radius: 8px;
-    }
-  </style>
+        /* Toast animation */
+        @keyframes slideUpFade {
+            from { opacity: 0; transform: translate(-50%, 16px); }
+            to { opacity: 1; transform: translate(-50%, 0); }
+        }
+        .toast-anim {
+            animation: slideUpFade 0.25s ease-out forwards;
+        }
+    </style>
 </head>
-<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 font-sans antialiased selection:bg-navy-700 selection:text-white">
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-smanjo-navy selection:text-white overflow-x-hidden">
 
-  <!-- Toast Container -->
-  <div id="toast-container" class="fixed top-4 right-4 left-4 md:left-auto md:w-80 z-[100] flex flex-col gap-2 pointer-events-none"></div>
+    <!-- ==================== TOAST NOTIFICATION CONTAINER ==================== -->
+    <div id="toast-container" class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-[100] flex flex-col gap-2 w-[90%] max-w-sm pointer-events-none"></div>
 
-  <!-- Offline Indicator Banner -->
-  <div id="offline-banner" class="hidden fixed top-0 inset-x-0 z-[90] bg-amber-500 text-slate-950 text-xs font-semibold text-center py-1.5 px-3 shadow">
-    Mode Offline — Kartu Digital tetap tersedia dari cache perangkat.
-  </div>
-
-  <!-- ========================================================= -->
-  <!-- VIEW 1: LOADING / SPLASH                                  -->
-  <!-- ========================================================= -->
-  <div id="view-loading" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-navy-700 text-white p-6">
-    <div class="w-20 h-20 rounded-3xl bg-white/10 border-2 border-smanjogold flex items-center justify-center shadow-2xl mb-5 animate-pulse">
-      <span class="text-2xl font-extrabold tracking-tight">S1W</span>
+    <!-- ==================== LOADING SPLASH SCREEN ==================== -->
+    <div id="loading-screen" class="fixed inset-0 z-[80] flex flex-col items-center justify-center bg-smanjo-navy text-white">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-smanjo-red to-red-700 flex items-center justify-center shadow-xl border-2 border-smanjo-gold/80 animate-pulse mb-4">
+            <i class="fa-solid fa-graduation-cap text-2xl"></i>
+        </div>
+        <h2 class="font-extrabold text-lg tracking-tight">SMANJO Super App</h2>
+        <p class="text-xs text-slate-300 mt-1">Menghubungkan ke portal sekolah...</p>
     </div>
-    <h1 class="text-xl font-extrabold tracking-wide">SMANJO Super App</h1>
-    <p class="text-xs text-blue-200 mt-1">Portal Digital SMAN 1 Wongsorejo</p>
-    <div class="mt-6 w-8 h-8 border-4 border-white/25 border-t-smanjogold rounded-full animate-spin"></div>
-  </div>
 
-  <!-- ========================================================= -->
-  <!-- VIEW 2: LOGIN SCREEN                                      -->
-  <!-- ========================================================= -->
-  <div id="view-login" class="hidden min-h-screen flex flex-col items-center justify-center p-5 relative overflow-hidden bg-gradient-to-br from-navy-800 via-navy-700 to-slate-900 text-white">
-    <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-smanjored/25 blur-3xl"></div>
-    <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-smanjogold/20 blur-3xl"></div>
+    <!-- ==================== LOGIN SCREEN ==================== -->
+    <div id="login-screen" class="hidden min-h-screen flex flex-col items-center justify-center p-4 bg-gradient-to-br from-smanjo-navy via-smanjo-navyLight to-smanjo-navyDark relative overflow-hidden">
+        <!-- Decorative Blobs -->
+        <div class="absolute -top-24 -left-24 w-72 h-72 bg-smanjo-red/25 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -right-24 w-80 h-80 bg-smanjo-gold/20 rounded-full blur-3xl pointer-events-none"></div>
 
-    <div class="w-full max-w-md relative z-10 bg-white/10 glass-card border border-white/15 rounded-3xl p-7 shadow-2xl animate-fade-up">
-      <div class="flex flex-col items-center text-center">
-        <div class="w-20 h-20 rounded-2xl bg-navy-900/80 border-2 border-smanjogold flex flex-col items-center justify-center shadow-lg mb-4">
-          <span class="text-2xl font-extrabold tracking-tight text-white">S1W</span>
-          <span class="w-10 h-1 bg-smanjored rounded-full mt-1"></span>
+        <!-- Theme Toggle on Login -->
+        <button onclick="toggleTheme()" class="absolute top-4 right-4 z-20 w-10 h-10 rounded-xl bg-white/15 hover:bg-white/25 text-white flex items-center justify-center backdrop-blur transition" aria-label="Ganti Tema">
+            <i class="fa-solid fa-circle-half-stroke"></i>
+        </button>
+
+        <div class="w-full max-w-md glass-card rounded-3xl shadow-2xl p-7 sm:p-9 border border-white/20 dark:border-slate-700/60 relative z-10 text-center">
+            <!-- School Emblem -->
+            <div class="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-br from-smanjo-navy to-smanjo-red flex items-center justify-center shadow-lg mb-5 border-2 border-smanjo-gold/80">
+                <i class="fa-solid fa-graduation-cap text-3xl text-white"></i>
+            </div>
+
+            <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold tracking-wider uppercase bg-smanjo-navy/10 text-smanjo-navy dark:bg-smanjo-gold/20 dark:text-smanjo-gold mb-2">
+                Portal Digital Resmi
+            </span>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-smanjo-navy dark:text-white tracking-tight">SMANJO Super App</h1>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-1.5 mb-7">SMAN 1 Wongsorejo • Banyuwangi</p>
+
+            <!-- Google Sign-In Button -->
+            <button id="btn-google-login" onclick="handleGoogleSignIn()" class="w-full py-3.5 px-4 rounded-2xl bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-800 dark:text-white font-bold shadow-md border border-slate-200 dark:border-slate-700 flex items-center justify-center gap-3 transition active:scale-[0.98]">
+                <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google" class="w-5 h-5" onerror="this.style.display='none'" />
+                <span>Masuk dengan Google</span>
+            </button>
+
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-5 leading-relaxed">
+                Gunakan akun Google (atau <b>belajar.id</b>) yang sama dengan aplikasi Android agar profil, kartu pelajar, dan chat otomatis tersinkronisasi.
+            </p>
+
+            <!-- Offline Card Fallback Button (if cached in localStorage) -->
+            <button id="btn-offline-card" onclick="openOfflineCardOnly()" class="hidden mt-4 w-full py-2.5 px-4 rounded-xl bg-smanjo-navy/10 dark:bg-white/10 text-smanjo-navy dark:text-slate-200 text-xs font-bold hover:opacity-85 transition">
+                <i class="fa-solid fa-id-card mr-1.5"></i>Lihat Kartu Pelajar Offline
+            </button>
         </div>
-        <span class="px-3 py-1 rounded-full bg-smanjogold/20 border border-smanjogold/40 text-smanjogold text-[11px] font-bold tracking-wider uppercase mb-2">
-          Web &amp; PWA Edition
-        </span>
-        <h1 class="text-2xl font-extrabold tracking-tight">SMANJO Super App</h1>
-        <p class="text-sm text-blue-100/80 mt-1.5 leading-relaxed">
-          Portal Digital Terpadu SMAN 1 Wongsorejo.<br/>
-          Tersinkronisasi langsung dengan aplikasi Android.
-        </p>
-      </div>
-
-      <div class="mt-7 space-y-3">
-        <button id="btn-google-login" class="w-full flex items-center justify-center gap-3 bg-white hover:bg-slate-100 active:scale-[0.99] text-slate-800 font-bold py-3.5 px-5 rounded-2xl shadow-lg transition">
-          <svg class="w-5 h-5" viewBox="0 0 24 24">
-            <path fill="#EA4335" d="M12 5.04c1.64 0 3.12.56 4.28 1.66l3.2-3.2C17.54 1.69 14.99.6 12 .6 7.31.6 3.26 3.29 1.29 7.21l3.73 2.9C5.9 7.45 8.7 5.04 12 5.04z"/>
-            <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.55-.2-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58l3.71 2.88c2.17-2 3.71-4.94 3.71-8.7z"/>
-            <path fill="#FBBC05" d="M5.02 14.89A7.01 7.01 0 0 1 4.65 12c0-.99.18-1.95.37-2.89l-3.73-2.9A11.87 11.87 0 0 0 .06 12c0 1.92.46 3.74 1.23 5.36l3.73-2.47z"/>
-            <path fill="#34A853" d="M12 23.4c3.24 0 5.95-1.08 7.93-2.91l-3.71-2.88c-1.08.72-2.45 1.16-4.22 1.16-3.3 0-6.1-2.41-6.98-5.07l-3.73 2.47C3.26 20.71 7.31 23.4 12 23.4z"/>
-          </svg>
-          <span>Masuk dengan Google</span>
-        </button>
-
-        <button id="btn-offline-card" class="hidden w-full flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold py-3 px-4 rounded-2xl text-sm transition">
-          <i data-lucide="id-card" class="w-4 h-4 text-smanjogold"></i>
-          <span>Buka Kartu Digital (Offline)</span>
-        </button>
-      </div>
-
-      <div class="mt-6 pt-5 border-t border-white/15 text-center space-y-2">
-        <p class="text-[11px] text-blue-200/80">
-          Gunakan akun Google (atau akun belajar.id) yang sama dengan versi Android agar riwayat chat &amp; profil langsung terhubung.
-        </p>
-        <p class="text-[10px] text-blue-200/60">
-          Pengguna iPhone/iPad: Klik tombol <strong>Share</strong> di Safari lalu pilih <strong>Add to Home Screen</strong>.
-        </p>
-      </div>
     </div>
-  </div>
 
-  <!-- ========================================================= -->
-  <!-- VIEW 3: ONBOARDING ROLE & PROFIL                          -->
-  <!-- ========================================================= -->
-  <div id="view-onboarding" class="hidden min-h-screen flex items-center justify-center p-4 bg-slate-100 dark:bg-slate-950">
-    <div class="w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl shadow-xl border border-slate-200 dark:border-slate-800 p-6 animate-fade-up">
-      <div class="text-center mb-6">
-        <div class="w-14 h-14 mx-auto rounded-2xl bg-navy-700 text-white flex items-center justify-center mb-3 shadow-md">
-          <i data-lucide="user-check" class="w-7 h-7 text-smanjogold"></i>
-        </div>
-        <h2 class="text-xl font-extrabold text-navy-700 dark:text-white">Lengkapi Profil Anda</h2>
-        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Pilih peran Anda di SMAN 1 Wongsorejo untuk sinkronisasi ruang chat &amp; kartu digital.</p>
-      </div>
+    <!-- ==================== MAIN APP SHELL ==================== -->
+    <div id="app-shell" class="hidden min-h-screen flex flex-col md:flex-row">
 
-      <form id="form-onboarding" class="space-y-4">
-        <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Nama Lengkap</label>
-          <input id="onb-name" type="text" required class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-navy-700" placeholder="Nama lengkap sesuai absen" />
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">NISN / NIP (Opsional)</label>
-          <input id="onb-nisn" type="text" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-navy-700" placeholder="Masukkan NISN atau NIP" />
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Peran</label>
-          <div class="grid grid-cols-2 gap-3">
-            <label class="cursor-pointer">
-              <input type="radio" name="onb-role" value="SISWA" checked class="peer sr-only" />
-              <div class="p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-700 peer-checked:border-navy-700 peer-checked:bg-navy-50 dark:peer-checked:bg-navy-900/60 text-center transition">
-                <i data-lucide="graduation-cap" class="w-6 h-6 mx-auto mb-1 text-navy-700 dark:text-blue-300"></i>
-                <div class="text-sm font-bold">SISWA</div>
-              </div>
-            </label>
-            <label class="cursor-pointer">
-              <input type="radio" name="onb-role" value="GURU" class="peer sr-only" />
-              <div class="p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-700 peer-checked:border-smanjogold peer-checked:bg-amber-50 dark:peer-checked:bg-amber-950/30 text-center transition">
-                <i data-lucide="award" class="w-6 h-6 mx-auto mb-1 text-smanjogold"></i>
-                <div class="text-sm font-bold">GURU</div>
-              </div>
-            </label>
-          </div>
-        </div>
-
-        <div id="onb-class-wrapper">
-          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Pilih Kelas</label>
-          <select id="onb-class" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-navy-700">
-            <option value="X-1">X-1</option><option value="X-2">X-2</option><option value="X-3">X-3</option><option value="X-4">X-4</option>
-            <option value="XI-1">XI-1</option><option value="XI-2">XI-2</option><option value="XI-3">XI-3</option><option value="XI-4">XI-4</option>
-            <option value="XII-1">XII-1</option><option value="XII-2">XII-2</option><option value="XII-3">XII-3</option><option value="XII-4">XII-4</option>
-          </select>
-        </div>
-
-        <div id="onb-teacher-code-wrapper" class="hidden">
-          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Kode Verifikasi Guru</label>
-          <input id="onb-teacher-code" type="password" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-smanjogold" placeholder="Masukkan kode resmi guru" />
-          <p class="text-[11px] text-slate-500 mt-1">Diverifikasi otomatis dengan konfigurasi server sekolah.</p>
-        </div>
-
-        <button type="submit" id="btn-onb-submit" class="w-full bg-navy-700 hover:bg-navy-600 text-white font-bold py-3.5 rounded-2xl shadow-lg transition flex items-center justify-center gap-2">
-          <span>Simpan &amp; Masuk</span>
-          <i data-lucide="arrow-right" class="w-4 h-4"></i>
-        </button>
-
-        <button type="button" id="btn-onb-logout" class="w-full text-xs text-slate-500 hover:text-smanjored py-2 font-semibold">
-          Ganti Akun Google
-        </button>
-      </form>
-    </div>
-  </div>
-
-  <!-- ========================================================= -->
-  <!-- VIEW 4: MAIN APPLICATION SHELL                            -->
-  <!-- ========================================================= -->
-  <div id="view-app" class="hidden min-h-screen flex flex-col md:flex-row">
-
-    <!-- DESKTOP SIDEBAR -->
-    <aside class="hidden md:flex md:flex-col w-64 shrink-0 bg-navy-700 text-white border-r border-navy-800 sticky top-0 h-screen">
-      <div class="p-5 border-b border-white/10 flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-white/10 border border-smanjogold flex items-center justify-center font-extrabold text-sm">S1W</div>
-        <div>
-          <div class="font-extrabold text-sm tracking-wide">SMANJO Super App</div>
-          <div class="text-[11px] text-blue-200">SMAN 1 Wongsorejo</div>
-        </div>
-      </div>
-
-      <nav class="flex-1 p-3 space-y-1.5">
-        <button data-tab="dashboard" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition">
-          <i data-lucide="layout-grid" class="w-5 h-5"></i>
-          <span>Beranda Portal</span>
-        </button>
-        <button data-tab="chat" class="nav-btn w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold transition">
-          <span class="flex items-center gap-3">
-            <i data-lucide="message-circle" class="w-5 h-5"></i>
-            <span>Chat Sekolah</span>
-          </span>
-          <span class="unread-badge-global hidden bg-smanjored text-white text-[10px] font-bold px-2 py-0.5 rounded-full">0</span>
-        </button>
-        <button data-tab="card" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition">
-          <i data-lucide="id-card" class="w-5 h-5"></i>
-          <span>Kartu Digital</span>
-        </button>
-      </nav>
-
-      <div class="p-4 border-t border-white/10 space-y-3">
-        <div class="flex items-center gap-3 bg-white/10 rounded-2xl p-2.5">
-          <img id="sidebar-avatar" src="" alt="Avatar" class="w-9 h-9 rounded-full object-cover border border-white/30 bg-navy-900" />
-          <div class="min-w-0 flex-1">
-            <div id="sidebar-name" class="text-xs font-bold truncate">Pengguna</div>
-            <div id="sidebar-role" class="text-[10px] text-blue-200 truncate">SISWA</div>
-          </div>
-        </div>
-        <div class="flex gap-2">
-          <button id="btn-theme-desktop" class="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold transition">
-            <i data-lucide="moon" class="w-3.5 h-3.5"></i>
-            <span>Tema</span>
-          </button>
-          <button id="btn-logout-desktop" class="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-xl bg-smanjored/80 hover:bg-smanjored text-xs font-semibold transition">
-            <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
-            <span>Keluar</span>
-          </button>
-        </div>
-      </div>
-    </aside>
-
-    <!-- MAIN CONTENT AREA -->
-    <div class="flex-1 flex flex-col min-w-0 min-h-screen">
-
-      <!-- MOBILE TOP HEADER -->
-      <header class="md:hidden sticky top-0 z-30 bg-navy-700 text-white px-4 py-3 safe-pt shadow-md flex items-center justify-between">
-        <div class="flex items-center gap-2.5">
-          <div class="w-8 h-8 rounded-lg bg-white/10 border border-smanjogold flex items-center justify-center font-extrabold text-xs">S1W</div>
-          <div>
-            <h1 class="text-sm font-extrabold leading-tight">SMANJO Super App</h1>
-            <p id="mobile-header-sub" class="text-[10px] text-blue-200 leading-tight">SMAN 1 Wongsorejo</p>
-          </div>
-        </div>
-        <div class="flex items-center gap-1.5">
-          <button id="btn-theme-mobile" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 transition" title="Ganti Tema">
-            <i data-lucide="moon" class="w-4 h-4"></i>
-          </button>
-          <button id="btn-logout-mobile" class="p-2 rounded-xl bg-smanjored/80 hover:bg-smanjored transition" title="Keluar">
-            <i data-lucide="log-out" class="w-4 h-4"></i>
-          </button>
-        </div>
-      </header>
-
-      <!-- ===================================================== -->
-      <!-- TAB 1: DASHBOARD PORTAL SEKOLAH                       -->
-      <!-- ===================================================== -->
-      <main id="tab-dashboard" class="tab-panel flex-1 p-4 md:p-8 pb-24 md:pb-8 max-w-5xl w-full mx-auto space-y-6">
-        <!-- Hero Greeting Card -->
-        <section class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-navy-700 via-navy-600 to-navy-800 text-white p-5 md:p-7 shadow-lg">
-          <div class="absolute right-0 top-0 w-44 h-44 bg-smanjogold/15 rounded-full blur-2xl -translate-y-1/2 translate-x-1/4"></div>
-          <div class="relative z-10 flex items-center justify-between gap-4">
-            <div class="min-w-0">
-              <div class="flex items-center gap-2 mb-1.5">
-                <span id="dash-role-badge" class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold tracking-wider uppercase bg-white/20 text-white">SISWA</span>
-                <span id="dash-class-badge" class="text-xs text-blue-200 font-semibold">Kelas</span>
-              </div>
-              <h2 class="text-xl md:text-2xl font-extrabold truncate">Halo, <span id="dash-user-name">Pengguna</span>!</h2>
-              <p class="text-xs md:text-sm text-blue-100/85 mt-1">Akses seluruh layanan digital SMAN 1 Wongsorejo dalam satu genggaman.</p>
-            </div>
-            <img id="dash-avatar" src="" alt="Foto" class="w-14 h-14 md:w-16 md:h-16 rounded-2xl object-cover border-2 border-smanjogold/80 shrink-0 shadow-md bg-navy-900" />
-          </div>
-        </section>
-
-        <!-- Layanan Portal Sekolah -->
-        <section>
-          <div class="flex items-center justify-between mb-3.5">
-            <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Layanan Digital Sekolah</h3>
-            <span class="text-[11px] text-slate-400">6 Layanan Aktif</span>
-          </div>
-          <div id="portal-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3.5 md:gap-4">
-            <!-- Rendered by JS -->
-          </div>
-        </section>
-
-        <!-- Quick Shortcuts -->
-        <section class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-          <button onclick="switchTab('card')" class="flex items-center gap-4 p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-navy-700 dark:hover:border-smanjogold transition text-left">
-            <div class="w-12 h-12 rounded-2xl bg-navy-50 dark:bg-navy-900 text-navy-700 dark:text-smanjogold flex items-center justify-center shrink-0">
-              <i data-lucide="qr-code" class="w-6 h-6"></i>
-            </div>
-            <div>
-              <div class="font-bold text-sm">Kartu Pelajar Digital</div>
-              <div class="text-xs text-slate-500 dark:text-slate-400">Tampilkan QR Code &amp; identitas (bisa offline)</div>
-            </div>
-          </button>
-
-          <button onclick="switchTab('chat')" class="flex items-center gap-4 p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-navy-700 dark:hover:border-smanjogold transition text-left">
-            <div class="w-12 h-12 rounded-2xl bg-red-50 dark:bg-red-950/40 text-smanjored flex items-center justify-center shrink-0">
-              <i data-lucide="messages-square" class="w-6 h-6"></i>
-            </div>
-            <div>
-              <div class="font-bold text-sm">Ruang Diskusi &amp; Pesan</div>
-              <div class="text-xs text-slate-500 dark:text-slate-400">Grup kelas, ruang umum &amp; chat pribadi</div>
-            </div>
-          </button>
-        </section>
-      </main>
-
-      <!-- Floating Chat Button on Dashboard (Mobile & Desktop) -->
-      <button id="fab-chat" onclick="switchTab('chat')" class="fixed bottom-20 right-4 md:bottom-7 md:right-7 z-30 w-13 h-13 p-3.5 rounded-full bg-navy-700 hover:bg-navy-600 text-white shadow-xl border-2 border-white/20 flex items-center justify-center transition active:scale-95" title="Buka Chat">
-        <i data-lucide="message-circle" class="w-6 h-6"></i>
-        <span class="unread-badge-global hidden absolute -top-1.5 -right-1.5 min-w-[22px] h-[22px] px-1 bg-smanjored text-white text-[10px] font-extrabold rounded-full flex items-center justify-center border-2 border-white dark:border-slate-950">0</span>
-      </button>
-
-      <!-- ===================================================== -->
-      <!-- TAB 2: CHAT REAL-TIME (GRUP & PRIBADI)                -->
-      <!-- ===================================================== -->
-      <main id="tab-chat" class="tab-panel hidden flex-1 flex flex-col md:flex-row h-[calc(100dvh-56px-64px)] md:h-screen overflow-hidden">
-
-        <!-- Chat Left Panel (Room List / User Directory) -->
-        <div id="chat-list-panel" class="w-full md:w-80 lg:w-96 shrink-0 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col h-full">
-          <!-- Sub-tabs: Grup vs Pribadi -->
-          <div class="p-3 border-b border-slate-200 dark:border-slate-800">
-            <div class="grid grid-cols-2 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
-              <button id="subtab-groups" class="py-2 rounded-lg text-xs font-bold transition bg-white dark:bg-slate-700 text-navy-700 dark:text-white shadow-sm">
-                Grup Diskusi
-              </button>
-              <button id="subtab-private" class="py-2 rounded-lg text-xs font-bold transition text-slate-500 dark:text-slate-400">
-                Pesan Pribadi
-              </button>
-            </div>
-            <!-- Search bar for private chat -->
-            <div id="private-search-box" class="hidden mt-2.5 relative">
-              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-              <input id="input-search-users" type="text" placeholder="Cari nama atau kelas..." class="w-full pl-9 pr-3 py-2 text-xs rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-navy-700" />
-            </div>
-          </div>
-
-          <!-- List Container -->
-          <div id="chat-rooms-list" class="flex-1 overflow-y-auto chat-scroll divide-y divide-slate-100 dark:divide-slate-800/70">
-            <!-- Rendered by JS -->
-          </div>
-          <div id="chat-private-list" class="hidden flex-1 overflow-y-auto chat-scroll divide-y divide-slate-100 dark:divide-slate-800/70">
-            <!-- Rendered by JS -->
-          </div>
-        </div>
-
-        <!-- Chat Right Panel (Active Conversation) -->
-        <div id="chat-room-panel" class="hidden md:flex flex-1 flex-col bg-slate-100 dark:bg-slate-950 h-full relative">
-          <!-- Empty State (Desktop) -->
-          <div id="chat-empty-state" class="flex-1 flex flex-col items-center justify-center text-center p-6 text-slate-400">
-            <div class="w-16 h-16 rounded-3xl bg-slate-200 dark:bg-slate-800 flex items-center justify-center mb-3">
-              <i data-lucide="message-square-dashed" class="w-8 h-8"></i>
-            </div>
-            <p class="font-bold text-sm text-slate-600 dark:text-slate-300">Pilih Ruang Chat</p>
-            <p class="text-xs mt-1 max-w-xs">Pilih Grup Diskusi atau Pesan Pribadi di sebelah kiri untuk mulai berkirim pesan.</p>
-          </div>
-
-          <!-- Active Chat Wrapper -->
-          <div id="chat-active-wrapper" class="hidden flex-1 flex flex-col h-full overflow-hidden">
-            <!-- Chat Header -->
-            <div class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-3 py-2.5 flex items-center gap-3 shrink-0">
-              <button id="btn-chat-back" class="md:hidden p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">
-                <i data-lucide="arrow-left" class="w-5 h-5"></i>
-              </button>
-              <div id="active-chat-icon" class="w-10 h-10 rounded-full bg-navy-700 text-white flex items-center justify-center font-bold text-sm shrink-0">
-                #
-              </div>
-              <div class="min-w-0 flex-1">
-                <div id="active-chat-title" class="font-bold text-sm truncate">Ruang Umum</div>
-                <div id="active-chat-subtitle" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Diskusi Sekolah</div>
-              </div>
-            </div>
-
-            <!-- Pinned Announcement Banner (Group only) -->
-            <div id="pinned-banner" class="hidden bg-amber-50 dark:bg-amber-950/50 border-b border-amber-200 dark:border-amber-800/70 px-3.5 py-2 flex items-start gap-2.5 shrink-0">
-              <i data-lucide="pin" class="w-4 h-4 text-amber-600 dark:text-smanjogold shrink-0 mt-0.5"></i>
-              <div class="min-w-0 flex-1">
-                <div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-700 dark:text-smanjogold">
-                  Pengumuman Disematkan · <span id="pinned-by">Guru</span>
-                </div>
-                <div id="pinned-text" class="text-xs text-slate-800 dark:text-amber-100 line-clamp-2 mt-0.5"></div>
-              </div>
-              <button id="btn-unpin" class="hidden text-[11px] font-bold text-smanjored hover:underline shrink-0 px-2 py-1">
-                Lepas Pin
-              </button>
-            </div>
-
-            <!-- Messages Feed -->
-            <div id="chat-messages-feed" class="flex-1 overflow-y-auto chat-scroll p-3.5 md:p-5 space-y-2.5">
-              <!-- Messages rendered by JS -->
-            </div>
-
-            <!-- Pending Attachment Preview -->
-            <div id="attachment-preview" class="hidden bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 px-3.5 py-2 flex items-center justify-between gap-3">
-              <div class="flex items-center gap-2.5 min-w-0">
-                <img id="preview-thumb" class="hidden w-11 h-11 rounded-lg object-cover border border-slate-200" />
-                <div id="preview-doc-icon" class="hidden w-10 h-10 rounded-lg bg-red-100 dark:bg-red-950 text-smanjored flex items-center justify-center shrink-0">
-                  <i data-lucide="file-text" class="w-5 h-5"></i>
+        <!-- DESKTOP SIDEBAR -->
+        <aside class="hidden md:flex md:flex-col md:w-64 lg:w-72 bg-smanjo-navy dark:bg-slate-900 text-white border-r border-slate-200/10 shrink-0 sticky top-0 h-screen">
+            <div class="p-6 flex items-center gap-3 border-b border-white/10">
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-smanjo-red to-red-700 flex items-center justify-center shadow border border-smanjo-gold/70 shrink-0">
+                    <i class="fa-solid fa-graduation-cap text-xl text-white"></i>
                 </div>
                 <div class="min-w-0">
-                  <div id="preview-title" class="text-xs font-bold truncate">Lampiran</div>
-                  <div id="preview-meta" class="text-[10px] text-slate-500 truncate">Siap dikirim</div>
+                    <h2 class="font-extrabold text-lg leading-tight truncate">SMANJO App</h2>
+                    <p class="text-[11px] text-slate-300 truncate">SMAN 1 Wongsorejo</p>
                 </div>
-              </div>
-              <button id="btn-clear-attachment" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">
-                <i data-lucide="x" class="w-4 h-4"></i>
-              </button>
             </div>
 
-            <!-- Message Composer -->
-            <div class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 p-2.5 md:p-3 shrink-0">
-              <div id="char-counter" class="hidden text-[10px] font-semibold text-right text-slate-400 mb-1 pr-2">0 / 2000</div>
-              <div class="flex items-end gap-2">
-                <!-- Attach Button -->
-                <div class="relative">
-                  <button id="btn-attach-menu" type="button" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition" title="Lampirkan Foto / Dokumen">
-                    <i data-lucide="paperclip" class="w-5 h-5"></i>
-                  </button>
-                  <!-- Attach Popover -->
-                  <div id="attach-popover" class="hidden absolute bottom-13 left-0 w-48 bg-white dark:bg-slate-800 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-700 p-1.5 z-40">
-                    <button id="btn-pick-photo" type="button" class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-700 text-xs font-semibold text-left">
-                      <i data-lucide="image" class="w-4 h-4 text-blue-600"></i>
-                      <span>Kirim Foto (Galeri)</span>
-                    </button>
-                    <button id="btn-pick-doc" type="button" class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-700 text-xs font-semibold text-left">
-                      <i data-lucide="file-text" class="w-4 h-4 text-smanjored"></i>
-                      <span>Kirim Tautan PDF/Drive</span>
-                    </button>
-                  </div>
-                  <input id="input-photo-file" type="file" accept="image/*" class="hidden" />
-                </div>
-
-                <!-- Textarea -->
-                <textarea id="input-chat-text" rows="1" maxlength="2000" placeholder="Tulis pesan..." class="flex-1 resize-none max-h-32 px-3.5 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-navy-700 leading-snug"></textarea>
-
-                <!-- Send Button -->
-                <button id="btn-send-msg" type="button" class="p-2.5 rounded-xl bg-navy-700 hover:bg-navy-600 text-white shadow transition active:scale-95 shrink-0">
-                  <i data-lucide="send" class="w-5 h-5"></i>
+            <nav class="flex-1 p-4 space-y-1.5 overflow-y-auto">
+                <button onclick="switchView('dashboard')" data-nav="dashboard" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition">
+                    <i class="fa-solid fa-house w-5 text-center"></i>
+                    <span>Beranda</span>
                 </button>
-              </div>
+                <button onclick="switchView('chat')" data-nav="chat" class="nav-btn w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold transition">
+                    <span class="flex items-center gap-3">
+                        <i class="fa-solid fa-comments w-5 text-center"></i>
+                        <span>Chat Sekolah</span>
+                    </span>
+                    <span class="unread-badge hidden px-2 py-0.5 text-[11px] font-bold rounded-full bg-smanjo-red text-white">0</span>
+                </button>
+                <button onclick="switchView('card')" data-nav="card" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition">
+                    <i class="fa-solid fa-id-card w-5 text-center"></i>
+                    <span>Kartu Digital</span>
+                </button>
+                <button onclick="switchView('profile')" data-nav="profile" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition">
+                    <i class="fa-solid fa-user-gear w-5 text-center"></i>
+                    <span>Profil</span>
+                </button>
+            </nav>
+
+            <div class="p-4 border-t border-white/10 space-y-2">
+                <button onclick="toggleTheme()" class="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-white/10 transition">
+                    <i class="fa-solid fa-circle-half-stroke w-5 text-center"></i>
+                    <span>Mode Terang / Gelap</span>
+                </button>
+                <button onclick="handleLogout()" class="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-xs font-medium text-red-300 hover:bg-red-500/20 transition">
+                    <i class="fa-solid fa-right-from-bracket w-5 text-center"></i>
+                    <span>Keluar Akun</span>
+                </button>
             </div>
-          </div>
-        </div>
-      </main>
+        </aside>
 
-      <!-- ===================================================== -->
-      <!-- TAB 3: KARTU PELAJAR DIGITAL (OFFLINE + QR CODE)      -->
-      <!-- ===================================================== -->
-      <main id="tab-card" class="tab-panel hidden flex-1 p-4 md:p-8 pb-24 md:pb-8 max-w-2xl w-full mx-auto space-y-6">
-        <div class="flex items-center justify-between">
-          <div>
-            <h2 class="text-xl font-extrabold text-navy-700 dark:text-white">Kartu Identitas Digital</h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Tersimpan offline &amp; tersinkronisasi dengan database sekolah.</p>
-          </div>
-          <button id="btn-edit-card" class="px-3.5 py-2 rounded-xl bg-navy-50 dark:bg-slate-800 text-navy-700 dark:text-blue-300 text-xs font-bold flex items-center gap-1.5 hover:bg-navy-100 transition">
-            <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
-            <span>Edit Data</span>
-          </button>
-        </div>
+        <!-- MAIN CONTENT AREA -->
+        <main class="flex-1 flex flex-col min-w-0 pb-20 md:pb-0">
+            <!-- Mobile Top Header -->
+            <header class="md:hidden sticky top-0 z-30 bg-smanjo-navy dark:bg-slate-900 text-white px-4 py-3 flex items-center justify-between shadow-md">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-smanjo-red flex items-center justify-center border border-smanjo-gold/70">
+                        <i class="fa-solid fa-graduation-cap text-base"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-bold text-sm leading-tight">SMANJO Super App</h1>
+                        <p class="text-[11px] text-slate-300">SMAN 1 Wongsorejo</p>
+                    </div>
+                </div>
+                <button onclick="toggleTheme()" class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center hover:bg-white/20 transition" aria-label="Ganti Tema">
+                    <i class="fa-solid fa-circle-half-stroke text-sm"></i>
+                </button>
+            </header>
 
-        <!-- ID Card Visual -->
-        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-navy-800 via-navy-700 to-navy-900 text-white shadow-2xl border border-white/10">
-          <!-- Decorative red & gold accents -->
-          <div class="h-2.5 w-full bg-gradient-to-r from-smanjored via-red-500 to-smanjogold"></div>
-          <div class="absolute -right-12 -bottom-12 w-48 h-48 rounded-full bg-smanjored/20 blur-2xl"></div>
+            <!-- ==================== VIEW 1: DASHBOARD ==================== -->
+            <section id="view-dashboard" class="app-view p-4 sm:p-6 lg:p-8 max-w-5xl w-full mx-auto space-y-6">
+                <!-- Hero Greeting Card -->
+                <div class="rounded-3xl bg-gradient-to-r from-smanjo-navy via-smanjo-navyLight to-smanjo-navyDark p-5 sm:p-7 text-white shadow-xl relative overflow-hidden">
+                    <div class="absolute right-0 top-0 w-48 h-48 bg-smanjo-red/25 rounded-full blur-2xl -mr-12 -mt-12 pointer-events-none"></div>
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative z-10">
+                        <div class="flex items-center gap-4">
+                            <img id="dash-avatar" src="https://placehold.co/100x100/0D2B52/FFFFFF?text=S" alt="Foto Profil" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl object-cover border-2 border-smanjo-gold shadow-md shrink-0" />
+                            <div class="min-w-0">
+                                <p class="text-xs text-slate-300 font-medium">Selamat datang,</p>
+                                <h2 id="dash-name" class="text-lg sm:text-2xl font-extrabold truncate">Memuat...</h2>
+                                <div class="flex flex-wrap items-center gap-2 mt-1.5">
+                                    <span id="dash-role-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wide bg-smanjo-red text-white">SISWA</span>
+                                    <span id="dash-class-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white/15 text-white">Kelas</span>
+                                </div>
+                            </div>
+                        </div>
+                        <button onclick="switchView('card')" class="self-start sm:self-center px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur text-xs font-semibold flex items-center gap-2 transition border border-white/20">
+                            <i class="fa-solid fa-qrcode text-smanjo-gold"></i>
+                            <span>Kartu Digital</span>
+                        </button>
+                    </div>
+                </div>
 
-          <div class="p-6 relative z-10">
-            <!-- Card Header -->
-            <div class="flex items-center justify-between pb-4 border-b border-white/15">
-              <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-white/10 border border-smanjogold flex items-center justify-center font-extrabold text-sm">S1W</div>
+                <!-- 6 Layanan Portal Sekolah -->
                 <div>
-                  <div class="text-xs font-extrabold tracking-wider uppercase text-smanjogold">SMA Negeri 1 Wongsorejo</div>
-                  <div class="text-[10px] text-blue-200">Kartu Identitas Digital Resmi</div>
+                    <div class="flex items-center justify-between mb-3.5">
+                        <h3 class="text-base sm:text-lg font-bold text-slate-800 dark:text-white flex items-center gap-2">
+                            <i class="fa-solid fa-table-cells-large text-smanjo-red"></i>
+                            <span>Layanan Portal Sekolah</span>
+                        </h3>
+                        <span class="text-xs text-slate-500 dark:text-slate-400">6 Layanan</span>
+                    </div>
+
+                    <div class="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+                        <!-- 1. Ujian CBT -->
+                        <a href="https://ujiansmanjo.web.id" target="_blank" rel="noopener noreferrer" class="group p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-lg hover:border-smanjo-navy/40 dark:hover:border-smanjo-gold/40 transition flex flex-col justify-between gap-3">
+                            <div class="w-12 h-12 rounded-2xl bg-blue-50 dark:bg-blue-900/30 text-smanjo-navy dark:text-blue-300 flex items-center justify-center text-xl group-hover:scale-105 transition">
+                                <i class="fa-solid fa-laptop-file"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm sm:text-base text-slate-800 dark:text-white">Ujian CBT</h4>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2">Portal ujian berbasis komputer SMANJO</p>
+                            </div>
+                        </a>
+
+                        <!-- 2. LMS Lite -->
+                        <a href="https://very88.github.io/lmslite" target="_blank" rel="noopener noreferrer" class="group p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-lg hover:border-smanjo-navy/40 dark:hover:border-smanjo-gold/40 transition flex flex-col justify-between gap-3">
+                            <div class="w-12 h-12 rounded-2xl bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-300 flex items-center justify-center text-xl group-hover:scale-105 transition">
+                                <i class="fa-solid fa-book-open-reader"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm sm:text-base text-slate-800 dark:text-white">LMS Lite</h4>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2">Materi pembelajaran & tugas daring</p>
+                            </div>
+                        </a>
+
+                        <!-- 3. Absen Daring -->
+                        <a href="https://sman1wongsorejo.github.io/Absen.Daring" target="_blank" rel="noopener noreferrer" class="group p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-lg hover:border-smanjo-navy/40 dark:hover:border-smanjo-gold/40 transition flex flex-col justify-between gap-3">
+                            <div class="w-12 h-12 rounded-2xl bg-amber-50 dark:bg-amber-900/30 text-amber-600 dark:text-amber-300 flex items-center justify-center text-xl group-hover:scale-105 transition">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm sm:text-base text-slate-800 dark:text-white">Absen Daring</h4>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2">Presensi kehadiran harian berbasis lokasi</p>
+                            </div>
+                        </a>
+
+                        <!-- 4. Si Berselang -->
+                        <a href="https://sman1wongsorejo.github.io/siberselang" target="_blank" rel="noopener noreferrer" class="group p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-lg hover:border-smanjo-navy/40 dark:hover:border-smanjo-gold/40 transition flex flex-col justify-between gap-3">
+                            <div class="w-12 h-12 rounded-2xl bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-300 flex items-center justify-center text-xl group-hover:scale-105 transition">
+                                <i class="fa-solid fa-school-flag"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm sm:text-base text-slate-800 dark:text-white">Si Berselang</h4>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2">Monitoring kebersihan & layanan siswa</p>
+                            </div>
+                        </a>
+
+                        <!-- 5. Lapor Perundungan -->
+                        <a href="https://sman1wongsorejo.github.io/laporperundungan" target="_blank" rel="noopener noreferrer" class="group p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-lg hover:border-smanjo-red/40 transition flex flex-col justify-between gap-3">
+                            <div class="w-12 h-12 rounded-2xl bg-red-50 dark:bg-red-900/30 text-smanjo-red dark:text-red-300 flex items-center justify-center text-xl group-hover:scale-105 transition">
+                                <i class="fa-solid fa-shield-heart"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm sm:text-base text-slate-800 dark:text-white">Lapor Perundungan</h4>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2">Kanal pelaporan aman anti-bullying</p>
+                            </div>
+                        </a>
+
+                        <!-- 6. Admin CBT -->
+                        <a href="https://sman1wongsorejo.github.io/admincbt" target="_blank" rel="noopener noreferrer" class="group p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-lg hover:border-smanjo-gold/60 transition flex flex-col justify-between gap-3">
+                            <div class="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-smanjo-gold flex items-center justify-center text-xl group-hover:scale-105 transition">
+                                <i class="fa-solid fa-user-shield"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm sm:text-base text-slate-800 dark:text-white">Admin CBT</h4>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2">Panel kontrol & manajemen ujian guru</p>
+                            </div>
+                        </a>
+                    </div>
                 </div>
-              </div>
-              <span id="card-role-pill" class="px-3 py-1 rounded-full text-[10px] font-extrabold tracking-wider uppercase bg-white/15 text-white border border-white/20">SISWA</span>
-            </div>
 
-            <!-- Card Body -->
-            <div class="mt-5 flex flex-col sm:flex-row items-center gap-5">
-              <img id="card-photo" src="" alt="Foto Profil" class="w-24 h-24 rounded-2xl object-cover border-2 border-smanjogold shadow-lg bg-navy-900 shrink-0" />
-              <div class="text-center sm:text-left flex-1 min-w-0">
-                <div class="text-[10px] uppercase tracking-wider text-blue-200/80">Nama Lengkap</div>
-                <div id="card-name" class="text-lg font-extrabold tracking-tight truncate">-</div>
+                <!-- Floating Chat FAB -->
+                <button onclick="switchView('chat')" class="fixed right-5 bottom-24 md:bottom-8 z-40 w-14 h-14 rounded-2xl bg-smanjo-navy hover:bg-smanjo-navyLight text-white shadow-xl flex items-center justify-center transition active:scale-95 border border-white/20" aria-label="Buka Chat">
+                    <i class="fa-solid fa-comment-dots text-xl"></i>
+                    <span class="unread-badge hidden absolute -top-2 -right-2 min-w-[22px] h-[22px] px-1.5 rounded-full bg-smanjo-red text-white text-[11px] font-extrabold flex items-center justify-center shadow border-2 border-white dark:border-slate-950">0</span>
+                </button>
+            </section>
 
-                <div class="grid grid-cols-2 gap-3 mt-3">
-                  <div>
-                    <div class="text-[10px] uppercase tracking-wider text-blue-200/80">NISN / NIP</div>
-                    <div id="card-nisn" class="text-sm font-bold font-mono">-</div>
-                  </div>
-                  <div>
-                    <div class="text-[10px] uppercase tracking-wider text-blue-200/80">Kelas / Unit</div>
-                    <div id="card-class" class="text-sm font-bold">-</div>
-                  </div>
+            <!-- ==================== VIEW 2: CHAT REAL-TIME ==================== -->
+            <section id="view-chat" class="app-view hidden flex-1 flex flex-col md:flex-row h-[calc(100vh-124px)] md:h-screen overflow-hidden">
+                <!-- Left Panel: Rooms & Private Chat List -->
+                <div id="chat-list-panel" class="w-full md:w-80 lg:w-96 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-col h-full">
+                    <div class="p-3 border-b border-slate-200 dark:border-slate-800">
+                        <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-800">
+                            <button id="tab-group" onclick="switchChatTab('group')" class="py-2 rounded-lg text-xs font-bold bg-white dark:bg-slate-700 text-smanjo-navy dark:text-white shadow-sm transition">
+                                <i class="fa-solid fa-users mr-1.5"></i>Grup Diskusi
+                            </button>
+                            <button id="tab-private" onclick="switchChatTab('private')" class="py-2 rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400 transition">
+                                <i class="fa-solid fa-user-group mr-1.5"></i>Pesan Pribadi
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Group List -->
+                    <div id="chat-group-list" class="flex-1 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800/70"></div>
+
+                    <!-- Private List (Merged Users + Private Chats dengan Pencarian & Anti-Duplikat) -->
+                    <div id="chat-private-container" class="hidden flex-1 flex flex-col overflow-hidden">
+                        <div class="p-3 border-b border-slate-100 dark:border-slate-800">
+                            <div class="relative">
+                                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-xs text-slate-400"></i>
+                                <input id="private-search-input" type="text" oninput="renderPrivateChatList()" placeholder="Cari nama atau kelas..." class="w-full pl-9 pr-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-smanjo-navy dark:focus:ring-smanjo-gold" />
+                            </div>
+                        </div>
+                        <div id="chat-private-list" class="flex-1 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800/70"></div>
+                    </div>
                 </div>
-              </div>
+
+                <!-- Right Panel: Active Chat Room -->
+                <div id="chat-room-panel" class="hidden md:flex flex-1 flex-col bg-slate-50 dark:bg-slate-950 h-full relative">
+                    <div id="chat-empty-state" class="flex-1 flex flex-col items-center justify-center p-6 text-center text-slate-400">
+                        <div class="w-16 h-16 rounded-2xl bg-slate-200/70 dark:bg-slate-800 flex items-center justify-center text-2xl mb-3">
+                            <i class="fa-regular fa-comments"></i>
+                        </div>
+                        <p class="font-bold text-slate-600 dark:text-slate-300">Pilih Ruang Obrolan</p>
+                        <p class="text-xs mt-1 max-w-xs">Pilih grup diskusi kelas atau mulai pesan pribadi dengan guru dan teman sekolah.</p>
+                    </div>
+
+                    <div id="chat-active-wrapper" class="hidden flex-1 flex flex-col h-full overflow-hidden">
+                        <!-- Chat Room Header -->
+                        <div class="px-4 py-3 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 shrink-0">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <button onclick="closeMobileChatRoom()" class="md:hidden w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-200 shrink-0">
+                                    <i class="fa-solid fa-arrow-left"></i>
+                                </button>
+                                <div class="w-10 h-10 rounded-xl bg-smanjo-navy text-white flex items-center justify-center font-bold shrink-0">
+                                    <i class="fa-solid fa-users"></i>
+                                </div>
+                                <div class="min-w-0">
+                                    <h3 id="active-room-title" class="font-bold text-sm text-slate-800 dark:text-white truncate">Ruang Umum</h3>
+                                    <p id="active-room-subtitle" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Grup Diskusi SMANJO</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sticky Pinned Announcement Banner (Group Only) -->
+                        <div id="pinned-banner" class="hidden px-4 py-2.5 bg-amber-50 dark:bg-amber-950/60 border-b border-amber-200 dark:border-amber-800/60 flex items-start justify-between gap-3 shrink-0">
+                            <div class="flex items-start gap-2.5 min-w-0">
+                                <i class="fa-solid fa-thumbtack text-smanjo-red mt-0.5 text-xs shrink-0"></i>
+                                <div class="min-w-0">
+                                    <p class="text-[11px] font-bold text-amber-900 dark:text-amber-300">Pengumuman Disematkan • <span id="pinned-by">Guru</span></p>
+                                    <p id="pinned-text" class="text-xs text-slate-700 dark:text-slate-200 line-clamp-2 mt-0.5"></p>
+                                </div>
+                            </div>
+                            <button id="btn-unpin" onclick="handleUnpinMessage()" class="hidden px-2.5 py-1 rounded-lg bg-amber-200/70 dark:bg-amber-900 text-amber-900 dark:text-amber-200 text-[11px] font-bold hover:opacity-80 shrink-0">
+                                Lepas Pin
+                            </button>
+                        </div>
+
+                        <!-- Messages Container -->
+                        <div id="chat-messages-container" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+
+                        <!-- Composer Bar -->
+                        <div class="p-3 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 shrink-0">
+                            <div id="char-counter-wrap" class="hidden text-right text-[11px] font-semibold text-amber-600 dark:text-amber-400 mb-1 pr-2">
+                                <span id="char-counter">0</span> / 2000 karakter
+                            </div>
+                            <div class="flex items-end gap-2">
+                                <button onclick="openAttachmentModal()" class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-center shrink-0 transition" title="Lampirkan Foto atau Dokumen">
+                                    <i class="fa-solid fa-paperclip"></i>
+                                </button>
+                                <textarea id="chat-input" rows="1" maxlength="2000" placeholder="Tulis pesan..." class="flex-1 resize-none max-h-32 px-3.5 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 text-sm text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-smanjo-navy dark:focus:ring-smanjo-gold"></textarea>
+                                <button onclick="handleSendMessage()" class="w-10 h-10 rounded-xl bg-smanjo-navy hover:bg-smanjo-navyLight text-white flex items-center justify-center shrink-0 shadow transition active:scale-95" aria-label="Kirim Pesan">
+                                    <i class="fa-solid fa-paper-plane text-sm"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== VIEW 3: KARTU PELAJAR DIGITAL ==================== -->
+            <section id="view-card" class="app-view hidden p-4 sm:p-6 lg:p-8 max-w-3xl w-full mx-auto space-y-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="text-xl font-extrabold text-slate-800 dark:text-white">Kartu Identitas Digital</h2>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Tersimpan offline • QR Code terverifikasi SMANJO</p>
+                    </div>
+                    <button onclick="switchView('profile')" class="px-3.5 py-2 rounded-xl bg-slate-200/70 dark:bg-slate-800 text-xs font-bold hover:opacity-80 transition">
+                        <i class="fa-solid fa-pen mr-1.5"></i>Edit Data
+                    </button>
+                </div>
+
+                <!-- Authentic Navy & Red ID Card -->
+                <div class="max-w-md mx-auto rounded-3xl overflow-hidden shadow-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
+                    <div class="bg-gradient-to-r from-smanjo-navy via-smanjo-navyLight to-smanjo-navyDark p-5 text-white relative">
+                        <div class="absolute bottom-0 left-0 right-0 h-1.5 bg-smanjo-red"></div>
+                        <div class="flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-xl bg-white/15 flex items-center justify-center border border-smanjo-gold/70">
+                                    <i class="fa-solid fa-graduation-cap text-xl text-smanjo-gold"></i>
+                                </div>
+                                <div>
+                                    <p class="text-[10px] uppercase tracking-widest text-smanjo-gold font-bold">Kartu Identitas Resmi</p>
+                                    <h3 class="font-extrabold text-sm sm:text-base leading-tight">SMAN 1 WONGSOREJO</h3>
+                                </div>
+                            </div>
+                            <span id="card-role-pill" class="px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase bg-smanjo-red text-white">SISWA</span>
+                        </div>
+                    </div>
+
+                    <div class="p-6 flex flex-col items-center text-center">
+                        <img id="card-avatar" src="https://placehold.co/120x120/0D2B52/FFFFFF?text=S" alt="Foto" class="w-24 h-24 rounded-2xl object-cover border-4 border-smanjo-navy dark:border-smanjo-gold shadow-lg -mt-2 mb-3" />
+                        <h4 id="card-name" class="text-lg font-extrabold text-slate-800 dark:text-white">Nama Pengguna</h4>
+                        <p id="card-class" class="text-xs font-semibold text-smanjo-red dark:text-red-400 mt-0.5">Kelas</p>
+
+                        <div class="w-full mt-4 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700 grid grid-cols-2 gap-2 text-left text-xs">
+                            <div>
+                                <p class="text-[10px] text-slate-400 uppercase font-bold">NISN / NIP</p>
+                                <p id="card-nisn" class="font-bold text-slate-800 dark:text-white mt-0.5">-</p>
+                            </div>
+                            <div>
+                                <p class="text-[10px] text-slate-400 uppercase font-bold">ID Direktori</p>
+                                <p id="card-uid-short" class="font-mono font-semibold text-slate-600 dark:text-slate-300 mt-0.5 truncate">-</p>
+                            </div>
+                        </div>
+
+                        <!-- QR Code Box -->
+                        <div class="mt-5 p-4 rounded-2xl bg-white border-2 border-dashed border-slate-200 shadow-inner flex flex-col items-center">
+                            <div id="qrcode-container" class="flex items-center justify-center"></div>
+                            <p class="text-[10px] text-slate-400 font-medium mt-2.5">Pindai QR untuk absensi & layanan perpustakaan</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== VIEW 4: PROFIL ==================== -->
+            <section id="view-profile" class="app-view hidden p-4 sm:p-6 lg:p-8 max-w-2xl w-full mx-auto space-y-6">
+                <h2 class="text-xl font-extrabold text-slate-800 dark:text-white">Profil Pengguna</h2>
+
+                <div class="p-5 sm:p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+                    <div class="flex items-center gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
+                        <img id="profile-avatar" src="https://placehold.co/100x100/0D2B52/FFFFFF?text=S" alt="Avatar" class="w-16 h-16 rounded-2xl object-cover border-2 border-smanjo-navy" />
+                        <div class="min-w-0">
+                            <p id="profile-email" class="text-xs text-slate-500 dark:text-slate-400 truncate">-</p>
+                            <div class="flex items-center gap-2 mt-1">
+                                <span id="profile-role-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-smanjo-navy text-white">SISWA</span>
+                                <span id="profile-class-label" class="text-xs font-semibold text-slate-600 dark:text-slate-300">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form onsubmit="handleSaveProfile(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">Nama Lengkap</label>
+                            <input id="input-profile-name" type="text" required class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-smanjo-navy" />
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">NISN (Siswa) / NIP (Guru)</label>
+                            <input id="input-profile-nisn" type="text" placeholder="Contoh: 0081234567" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-smanjo-navy" />
+                        </div>
+                        <button type="submit" class="w-full py-3 rounded-xl bg-smanjo-navy hover:bg-smanjo-navyLight text-white font-bold text-sm shadow transition active:scale-[0.98]">
+                            <i class="fa-solid fa-floppy-disk mr-2"></i>Simpan & Sinkronkan Profil
+                        </button>
+                    </form>
+                </div>
+
+                <div class="p-4 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <button onclick="handleLogout()" class="w-full flex items-center justify-between p-3 rounded-xl hover:bg-red-50 dark:hover:bg-red-950/40 text-smanjo-red transition text-sm font-semibold">
+                        <span class="flex items-center gap-3"><i class="fa-solid fa-right-from-bracket w-5"></i> Keluar Akun</span>
+                        <i class="fa-solid fa-chevron-right text-xs"></i>
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <!-- MOBILE BOTTOM NAVIGATION -->
+        <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-t border-slate-200 dark:border-slate-800 px-2 pt-2 pb-safe grid grid-cols-4 gap-1">
+            <button onclick="switchView('dashboard')" data-nav="dashboard" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold transition">
+                <i class="fa-solid fa-house text-lg mb-0.5"></i>
+                <span>Beranda</span>
+            </button>
+            <button onclick="switchView('chat')" data-nav="chat" class="mobile-nav-btn relative flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold transition">
+                <i class="fa-solid fa-comments text-lg mb-0.5"></i>
+                <span>Chat</span>
+                <span class="unread-badge hidden absolute top-0.5 right-4 min-w-[18px] h-[18px] px-1 rounded-full bg-smanjo-red text-white text-[10px] font-bold flex items-center justify-center">0</span>
+            </button>
+            <button onclick="switchView('card')" data-nav="card" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold transition">
+                <i class="fa-solid fa-id-card text-lg mb-0.5"></i>
+                <span>Kartu</span>
+            </button>
+            <button onclick="switchView('profile')" data-nav="profile" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold transition">
+                <i class="fa-solid fa-user text-lg mb-0.5"></i>
+                <span>Profil</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- ==================== MODAL: ROLE SETUP (FIRST LOGIN) ==================== -->
+    <div id="modal-role-setup" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl p-6 shadow-2xl border border-slate-200 dark:border-slate-700 space-y-5">
+            <div class="text-center">
+                <h3 class="text-xl font-extrabold text-smanjo-navy dark:text-white">Lengkapi Profil Anda</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Pilih peran Anda di SMAN 1 Wongsorejo</p>
             </div>
 
-            <!-- QR Code Box -->
-            <div class="mt-6 bg-white rounded-2xl p-4 text-center shadow-inner">
-              <div id="qrcode-container" class="flex justify-center"></div>
-              <p class="text-[11px] font-semibold text-slate-600 mt-2.5">Pindai QR Code untuk verifikasi identitas &amp; absensi kegiatan</p>
+            <div class="grid grid-cols-2 gap-3">
+                <button type="button" id="role-btn-siswa" onclick="selectSetupRole('SISWA')" class="p-3.5 rounded-2xl border-2 border-smanjo-navy bg-smanjo-navy/5 text-smanjo-navy dark:text-white font-bold text-sm flex flex-col items-center gap-1.5">
+                    <i class="fa-solid fa-user-graduate text-xl"></i>
+                    <span>SISWA</span>
+                </button>
+                <button type="button" id="role-btn-guru" onclick="selectSetupRole('GURU')" class="p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-700 text-slate-500 font-bold text-sm flex flex-col items-center gap-1.5">
+                    <i class="fa-solid fa-chalkboard-user text-xl"></i>
+                    <span>GURU</span>
+                </button>
             </div>
-          </div>
-        </div>
-      </main>
 
-      <!-- MOBILE BOTTOM NAVIGATION -->
-      <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-slate-900/95 glass-card border-t border-slate-200 dark:border-slate-800 safe-pb">
-        <div class="grid grid-cols-3 h-15">
-          <button data-tab="dashboard" class="mobile-nav-btn flex flex-col items-center justify-center gap-0.5 py-2 text-[11px] font-bold">
-            <i data-lucide="layout-grid" class="w-5 h-5"></i>
-            <span>Beranda</span>
-          </button>
-          <button data-tab="chat" class="mobile-nav-btn relative flex flex-col items-center justify-center gap-0.5 py-2 text-[11px] font-bold">
-            <div class="relative">
-              <i data-lucide="message-circle" class="w-5 h-5"></i>
-              <span class="unread-badge-global hidden absolute -top-1.5 -right-2.5 min-w-[18px] h-[18px] px-1 bg-smanjored text-white text-[9px] font-extrabold rounded-full flex items-center justify-center">0</span>
+            <div id="setup-siswa-fields" class="space-y-2">
+                <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">Pilih Kelas</label>
+                <select id="setup-class-select" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-semibold"></select>
             </div>
-            <span>Chat</span>
-          </button>
-          <button data-tab="card" class="mobile-nav-btn flex flex-col items-center justify-center gap-0.5 py-2 text-[11px] font-bold">
-            <i data-lucide="id-card" class="w-5 h-5"></i>
-            <span>Kartu</span>
-          </button>
+
+            <div id="setup-guru-fields" class="hidden space-y-2">
+                <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">Kode Verifikasi Guru</label>
+                <input id="setup-teacher-code" type="password" placeholder="Masukkan kode resmi guru" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">NISN / NIP (Opsional)</label>
+                <input id="setup-nisn" type="text" placeholder="Nomor induk Anda" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+            </div>
+
+            <button onclick="submitRoleSetup()" class="w-full py-3.5 rounded-2xl bg-smanjo-navy hover:bg-smanjo-navyLight text-white font-bold text-sm shadow-lg transition">
+                Simpan & Masuk Aplikasi
+            </button>
         </div>
-      </nav>
     </div>
-  </div>
 
-  <!-- ========================================================= -->
-  <!-- MODALS                                                    -->
-  <!-- ========================================================= -->
-
-  <!-- Modal: Edit Kartu Digital -->
-  <div id="modal-edit-card" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-sm bg-white dark:bg-slate-900 rounded-3xl p-6 shadow-2xl border border-slate-200 dark:border-slate-800">
-      <h3 class="text-lg font-extrabold text-navy-700 dark:text-white mb-4">Edit Data Kartu Digital</h3>
-      <form id="form-edit-card" class="space-y-4">
-        <div>
-          <label class="block text-xs font-bold text-slate-500 mb-1">Nama Lengkap</label>
-          <input id="edit-card-name" type="text" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+    <!-- ==================== MODAL: ATTACHMENT (PHOTO / DOC) ==================== -->
+    <div id="modal-attachment" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
+        <div class="w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl p-6 shadow-2xl border border-slate-200 dark:border-slate-700 space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="font-bold text-base">Lampirkan ke Obrolan</h3>
+                <button onclick="closeModal('modal-attachment')" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+                <label class="cursor-pointer p-4 rounded-2xl bg-blue-50 dark:bg-blue-900/30 border border-blue-200 dark:border-blue-800 flex flex-col items-center gap-2 hover:opacity-90 transition">
+                    <i class="fa-solid fa-image text-2xl text-smanjo-navy dark:text-blue-300"></i>
+                    <span class="text-xs font-bold">Kirim Foto</span>
+                    <span class="text-[10px] text-slate-500">Auto-kompres &lt;200KB</span>
+                    <input id="photo-file-input" type="file" accept="image/*" class="hidden" onchange="handlePhotoSelected(event)" />
+                </label>
+                <button onclick="showDocInputForm()" class="p-4 rounded-2xl bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-800 flex flex-col items-center gap-2 hover:opacity-90 transition">
+                    <i class="fa-solid fa-file-pdf text-2xl text-smanjo-red dark:text-red-300"></i>
+                    <span class="text-xs font-bold">Dokumen / PDF</span>
+                    <span class="text-[10px] text-slate-500">Tautan Google Drive</span>
+                </button>
+            </div>
+            <div id="doc-attachment-form" class="hidden pt-3 border-t border-slate-200 dark:border-slate-800 space-y-3">
+                <input id="doc-title-input" type="text" placeholder="Judul Dokumen (misal: Modul Fisika Bab 3)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
+                <input id="doc-url-input" type="url" placeholder="https://drive.google.com/..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
+                <button onclick="handleSendDocument()" class="w-full py-2.5 rounded-xl bg-smanjo-red text-white text-xs font-bold">Kirim Dokumen</button>
+            </div>
         </div>
-        <div>
-          <label class="block text-xs font-bold text-slate-500 mb-1">NISN / NIP</label>
-          <input id="edit-card-nisn" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" placeholder="Contoh: 0081234567" />
-        </div>
-        <div class="flex gap-2.5 pt-2">
-          <button type="button" onclick="closeModal('modal-edit-card')" class="flex-1 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">Batal</button>
-          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-navy-700 text-white text-xs font-bold">Simpan</button>
-        </div>
-      </form>
     </div>
-  </div>
 
-  <!-- Modal: Kirim Dokumen / PDF -->
-  <div id="modal-doc-link" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-sm bg-white dark:bg-slate-900 rounded-3xl p-6 shadow-2xl border border-slate-200 dark:border-slate-800">
-      <h3 class="text-base font-extrabold text-navy-700 dark:text-white mb-1">Kirim Dokumen / PDF</h3>
-      <p class="text-xs text-slate-500 mb-4">Tempelkan tautan Google Drive atau file PDF (wajib HTTPS).</p>
-      <form id="form-doc-link" class="space-y-3.5">
-        <div>
-          <label class="block text-xs font-bold text-slate-500 mb-1">Judul Dokumen</label>
-          <input id="doc-title-input" type="text" required placeholder="Contoh: Modul PJOK Bab 2.pdf" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+    <!-- ==================== MODAL: USER DIRECTORY (PRIVATE CHAT) ==================== -->
+    <div id="modal-directory" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl p-5 shadow-2xl border border-slate-200 dark:border-slate-700 flex flex-col max-h-[80vh]">
+            <div class="flex items-center justify-between mb-3">
+                <h3 class="font-bold text-base">Direktori Guru & Siswa</h3>
+                <button onclick="closeModal('modal-directory')" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <input id="directory-search" type="text" oninput="renderDirectoryList()" placeholder="Cari nama atau kelas (misal: X-1, Guru)..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs mb-3 focus:outline-none focus:ring-2 focus:ring-smanjo-navy" />
+            <div id="directory-list" class="flex-1 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800"></div>
         </div>
-        <div>
-          <label class="block text-xs font-bold text-slate-500 mb-1">Tautan HTTPS</label>
-          <input id="doc-url-input" type="url" required placeholder="https://drive.google.com/..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
-        </div>
-        <div class="flex gap-2.5 pt-2">
-          <button type="button" onclick="closeModal('modal-doc-link')" class="flex-1 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">Batal</button>
-          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-navy-700 text-white text-xs font-bold">Lampirkan</button>
-        </div>
-      </form>
     </div>
-  </div>
 
-  <!-- Modal: Moderasi Guru -->
-  <div id="modal-moderation" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-xs bg-white dark:bg-slate-900 rounded-3xl p-5 shadow-2xl border border-slate-200 dark:border-slate-800 space-y-2.5">
-      <div class="flex items-center gap-2 pb-2 border-b border-slate-200 dark:border-slate-800">
-        <i data-lucide="shield-check" class="w-5 h-5 text-smanjogold"></i>
-        <h3 class="text-sm font-extrabold">Moderasi Guru</h3>
-      </div>
-      <p id="mod-preview-text" class="text-xs text-slate-500 line-clamp-2 italic"></p>
-      <button id="btn-mod-pin" class="w-full flex items-center gap-2.5 px-4 py-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-smanjogold font-bold text-xs hover:bg-amber-100 transition">
-        <i data-lucide="pin" class="w-4 h-4"></i>
-        <span>Sematkan (Pin) di Atas</span>
-      </button>
-      <button id="btn-mod-delete" class="w-full flex items-center gap-2.5 px-4 py-3 rounded-xl bg-red-50 dark:bg-red-950/40 text-smanjored font-bold text-xs hover:bg-red-100 transition">
-        <i data-lucide="trash-2" class="w-4 h-4"></i>
-        <span>Hapus Pesan Ini</span>
-      </button>
-      <button onclick="closeModal('modal-moderation')" class="w-full py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold mt-1">Batal</button>
+    <!-- ==================== MODAL: IMAGE LIGHTBOX ==================== -->
+    <div id="modal-lightbox" class="hidden fixed inset-0 z-[90] bg-black/90 flex items-center justify-center p-4" onclick="closeModal('modal-lightbox')">
+        <img id="lightbox-img" src="" alt="Pratinjau Foto" class="max-w-full max-h-[90vh] rounded-2xl shadow-2xl object-contain" />
     </div>
-  </div>
 
-  <!-- Modal: Zoom Image Fullscreen -->
-  <div id="modal-image-zoom" class="hidden fixed inset-0 z-[80] bg-black/90 flex items-center justify-center p-4" onclick="closeModal('modal-image-zoom')">
-    <button class="absolute top-4 right-4 p-2.5 rounded-full bg-white/15 text-white hover:bg-white/25">
-      <i data-lucide="x" class="w-6 h-6"></i>
-    </button>
-    <img id="zoomed-image" src="" alt="Pratinjau" class="max-w-full max-h-[90vh] rounded-xl shadow-2xl object-contain" onclick="event.stopPropagation()" />
-  </div>
+    <!-- ==================== APPLICATION LOGIC (FIREBASE v10 MODULAR) ==================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+        import { getFirestore, doc, getDoc, setDoc, updateDoc, addDoc, collection, query, orderBy, limit, onSnapshot, serverTimestamp, arrayUnion, where } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-  <!-- ========================================================= -->
-  <!-- APPLICATION SCRIPT (FIREBASE MODULAR v11)                 -->
-  <!-- ========================================================= -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-    import {
-      getAuth,
-      GoogleAuthProvider,
-      signInWithPopup,
-      signInWithRedirect,
-      getRedirectResult,
-      onAuthStateChanged,
-      signOut
-    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
-    import {
-      getFirestore,
-      doc,
-      getDoc,
-      setDoc,
-      updateDoc,
-      addDoc,
-      collection,
-      query,
-      orderBy,
-      limit,
-      where,
-      onSnapshot,
-      serverTimestamp,
-      arrayUnion
-    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
-
-    // =========================================================
-    // 1. KONFIGURASI FIREBASE (TERTANAM LANGSUNG)
-    // =========================================================
-    const firebaseConfig = {
-      apiKey: "AIzaSyCBETBFXuJACbzYCUW03RKXNe7dc6Wtuj8",
-      authDomain: "smanjo-superapp.firebaseapp.com",
-      projectId: "smanjo-superapp",
-      storageBucket: "smanjo-superapp.firebasestorage.app",
-      messagingSenderId: "375935484700",
-      appId: "1:375935484700:web:7bae4059fd33fa3981b0d9",
-      measurementId: "G-9C7NW8F4Y8"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
-    const provider = new GoogleAuthProvider();
-    provider.setCustomParameters({ prompt: "select_account" });
-
-    // =========================================================
-    // 2. DATA STATIS & KONSTANTA
-    // =========================================================
-    const PORTAL_SERVICES = [
-      {
-        title: "Ujian CBT",
-        desc: "Portal ujian daring resmi",
-        url: "https://ujiansmanjo.web.id",
-        icon: "file-check-2",
-        color: "from-blue-600 to-navy-700"
-      },
-      {
-        title: "LMS Lite",
-        desc: "Materi & tugas pembelajaran",
-        url: "https://very88.github.io/lmslite",
-        icon: "book-open",
-        color: "from-emerald-600 to-teal-700"
-      },
-      {
-        title: "Absen Daring",
-        desc: "Presensi harian sekolah",
-        url: "https://sman1wongsorejo.github.io/Absen.Daring",
-        icon: "map-pin",
-        color: "from-amber-500 to-orange-600"
-      },
-      {
-        title: "Si Berselang",
-        desc: "Bersih sebelum pulang",
-        url: "https://sman1wongsorejo.github.io/siberselang",
-        icon: "sparkles",
-        color: "from-cyan-500 to-blue-600"
-      },
-      {
-        title: "Lapor Perundungan",
-        desc: "SuaraAman pelaporan siswa",
-        url: "https://sman1wongsorejo.github.io/laporperundungan",
-        icon: "shield-alert",
-        color: "from-rose-600 to-smanjored"
-      },
-      {
-        title: "Admin CBT",
-        desc: "Panel pengelola ujian",
-        url: "https://sman1wongsorejo.github.io/admincbt",
-        icon: "settings-2",
-        color: "from-slate-600 to-slate-800"
-      }
-    ];
-
-    const ALL_CLASSES = [
-      "X-1","X-2","X-3","X-4",
-      "XI-1","XI-2","XI-3","XI-4",
-      "XII-1","XII-2","XII-3","XII-4"
-    ];
-
-    const PROFILE_CACHE_KEY = "smanjo_profile_cache_v1";
-
-    // =========================================================
-    // 3. STATE APLIKASI
-    // =========================================================
-    let currentUser = null;
-    let userProfile = null;
-    let currentTab = "dashboard";
-    let chatSubTab = "groups"; // "groups" | "private"
-    let activeChat = null; // { type: 'group'|'private', id, title, subtitle, peer }
-    let pendingAttachment = null; // { type: 'image'|'doc', imageBase64?, documentTitle?, documentUrl? }
-    let moderationTarget = null; // { msgId, text }
-
-    let directoryUsers = [];
-    let privateChatMetas = {};
-    let unreadCounts = {}; // { key: count }
-
-    let unsubActiveMessages = null;
-    let unsubActiveRoomMeta = null;
-    let unsubDirectory = null;
-    let unsubPrivateMetas = null;
-    let unsubUnreadListeners = [];
-
-    // =========================================================
-    // 4. UTILITAS UI, PWA MANIFEST & TEMA
-    // =========================================================
-    function initManifest() {
-      const manifestObj = {
-        name: "SMANJO Super App",
-        short_name: "SMANJO App",
-        description: "Portal Digital SMAN 1 Wongsorejo",
-        start_url: "./",
-        display: "standalone",
-        background_color: "#0D2B52",
-        theme_color: "#0D2B52",
-        icons: [
-          {
-            src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='110' fill='%230D2B52'/%3E%3Crect x='36' y='36' width='440' height='440' rx='84' fill='none' stroke='%23D4AF37' stroke-width='16'/%3E%3Ctext x='256' y='300' font-family='Arial,sans-serif' font-weight='900' font-size='150' text-anchor='middle' fill='%23FFFFFF'%3ES1W%3C/text%3E%3Crect x='146' y='356' width='220' height='22' rx='11' fill='%23C62828'/%3E%3C/svg%3E",
-            sizes: "512x512",
-            type: "image/svg+xml",
-            purpose: "any maskable"
-          }
-        ]
-      };
-      const blob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
-      document.getElementById("dynamic-manifest").href = URL.createObjectURL(blob);
-    }
-
-    function applyTheme(theme) {
-      const html = document.documentElement;
-      if (theme === "dark") {
-        html.classList.add("dark");
-        html.classList.remove("light");
-      } else {
-        html.classList.remove("dark");
-        html.classList.add("light");
-      }
-      localStorage.setItem("smanjo_theme", theme);
-    }
-
-    function toggleTheme() {
-      const isDark = document.documentElement.classList.contains("dark");
-      applyTheme(isDark ? "light" : "dark");
-    }
-
-    function showToast(message, type = "info") {
-      const container = document.getElementById("toast-container");
-      const colors = {
-        info: "bg-navy-700 text-white",
-        success: "bg-emerald-600 text-white",
-        error: "bg-smanjored text-white",
-        warn: "bg-amber-500 text-slate-950"
-      };
-      const el = document.createElement("div");
-      el.className = `${colors[type] || colors.info} px-4 py-3 rounded-2xl shadow-xl text-xs font-bold animate-fade-up pointer-events-auto`;
-      el.textContent = message;
-      container.appendChild(el);
-      setTimeout(() => {
-        el.style.opacity = "0";
-        el.style.transition = "opacity 0.3s";
-        setTimeout(() => el.remove(), 300);
-      }, 3200);
-    }
-
-    function generateUUID() {
-      if (crypto && crypto.randomUUID) return crypto.randomUUID();
-      return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, (c) => {
-        const r = (Math.random() * 16) | 0;
-        const v = c === "x" ? r : (r & 0x3) | 0x8;
-        return v.toString(16);
-      });
-    }
-
-    function classToRoomId(className) {
-      return "kelas_" + className.toLowerCase().replace("-", "_");
-    }
-
-    function defaultAvatar(name) {
-      const initial = encodeURIComponent((name || "S").slice(0, 2).toUpperCase());
-      return `https://ui-avatars.com/api/?name=${initial}&background=0D2B52&color=ffffff&bold=true`;
-    }
-
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function formatTime(ts) {
-      if (!ts) return "";
-      const date = ts.toDate ? ts.toDate() : new Date(ts);
-      if (isNaN(date.getTime())) return "";
-      return date.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
-    }
-
-    function showView(viewId) {
-      ["view-loading", "view-login", "view-onboarding", "view-app"].forEach((id) => {
-        document.getElementById(id).classList.toggle("hidden", id !== viewId);
-      });
-      lucide.createIcons();
-    }
-
-    window.closeModal = (id) => {
-      document.getElementById(id).classList.add("hidden");
-    };
-
-    window.switchTab = (tab) => {
-      currentTab = tab;
-      document.querySelectorAll(".tab-panel").forEach((p) => p.classList.add("hidden"));
-      document.getElementById(`tab-${tab}`).classList.remove("hidden");
-
-      // FAB visibility: only on dashboard
-      document.getElementById("fab-chat").classList.toggle("hidden", tab !== "dashboard");
-
-      // Desktop nav styles
-      document.querySelectorAll(".nav-btn").forEach((btn) => {
-        const active = btn.dataset.tab === tab;
-        btn.classList.toggle("bg-white/15", active);
-        btn.classList.toggle("text-smanjogold", active);
-        btn.classList.toggle("text-blue-100", !active);
-        btn.classList.toggle("hover:bg-white/10", !active);
-      });
-
-      // Mobile nav styles
-      document.querySelectorAll(".mobile-nav-btn").forEach((btn) => {
-        const active = btn.dataset.tab === tab;
-        btn.classList.toggle("text-navy-700", active);
-        btn.classList.toggle("dark:text-smanjogold", active);
-        btn.classList.toggle("text-slate-400", !active);
-      });
-
-      if (tab === "card") renderDigitalCard();
-      lucide.createIcons();
-    };
-
-    // =========================================================
-    // 5. AUTENTIKASI & PROFIL
-    // =========================================================
-    async function handleGoogleLogin() {
-      const btn = document.getElementById("btn-google-login");
-      btn.disabled = true;
-      btn.classList.add("opacity-70");
-      try {
-        await signInWithPopup(auth, provider);
-      } catch (err) {
-        if (err.code === "auth/popup-blocked" || err.code === "auth/operation-not-supported-in-this-environment") {
-          showToast("Mengalihkan ke halaman login Google...", "info");
-          await signInWithRedirect(auth, provider);
-        } else if (err.code === "auth/unauthorized-domain") {
-          showToast("Domain ini belum terdaftar di Firebase Authorized Domains.", "error");
-        } else if (err.code !== "auth/popup-closed-by-user") {
-          showToast("Gagal masuk: " + err.message, "error");
-        }
-      } finally {
-        btn.disabled = false;
-        btn.classList.remove("opacity-70");
-      }
-    }
-
-    async function loadOrOnboardProfile(user) {
-      currentUser = user;
-      try {
-        const chatUserRef = doc(db, "chat_users", user.uid);
-        const snap = await getDoc(chatUserRef);
-        if (snap.exists()) {
-          userProfile = snap.data();
-          // Ensure photoUrl & directory sync
-          if (!userProfile.photoUrl && user.photoURL) {
-            userProfile.photoUrl = user.photoURL;
-          }
-          localStorage.setItem(PROFILE_CACHE_KEY, JSON.stringify(userProfile));
-          syncPublicDirectory(userProfile).catch(() => {});
-          enterMainApp();
-        } else {
-          // Onboarding
-          document.getElementById("onb-name").value = user.displayName || "";
-          showView("view-onboarding");
-        }
-      } catch (err) {
-        // Fallback offline cache if available
-        const cached = localStorage.getItem(PROFILE_CACHE_KEY);
-        if (cached) {
-          userProfile = JSON.parse(cached);
-          showToast("Memuat profil dari cache offline.", "warn");
-          enterMainApp();
-        } else {
-          showToast("Gagal memuat profil: " + err.message, "error");
-          showView("view-login");
-        }
-      }
-    }
-
-    async function syncPublicDirectory(profile) {
-      if (!profile || !profile.directoryUserId) return;
-      const dirRef = doc(db, "users", profile.directoryUserId);
-      await setDoc(dirRef, {
-        userId: profile.directoryUserId,
-        authUid: currentUser ? currentUser.uid : profile.authUid || "",
-        name: profile.fullName || "",
-        role: profile.role || "SISWA",
-        className: profile.className || "",
-        nisnNip: profile.nisnNip || "",
-        photoUrl: profile.photoUrl || "",
-        lastSeen: serverTimestamp()
-      }, { merge: true });
-    }
-
-    async function handleOnboardingSubmit(e) {
-      e.preventDefault();
-      const btn = document.getElementById("btn-onb-submit");
-      const fullName = document.getElementById("onb-name").value.trim();
-      const nisnNip = document.getElementById("onb-nisn").value.trim();
-      const role = document.querySelector('input[name="onb-role"]:checked').value;
-      let className = document.getElementById("onb-class").value;
-      let teacherCode = "";
-
-      if (!fullName) {
-        showToast("Nama lengkap wajib diisi.", "warn");
-        return;
-      }
-
-      btn.disabled = true;
-      btn.textContent = "Memverifikasi...";
-
-      try {
-        if (role === "GURU") {
-          className = "Semua Kelas";
-          const enteredCode = document.getElementById("onb-teacher-code").value.trim();
-          let validCode = "SMANJO2026";
-          try {
-            const cfgSnap = await getDoc(doc(db, "settings", "config"));
-            if (cfgSnap.exists() && cfgSnap.data().teacherCode) {
-              validCode = String(cfgSnap.data().teacherCode).trim();
-            }
-          } catch (_) {
-            // fallback SMANJO2026
-          }
-          if (enteredCode !== validCode) {
-            showToast("Kode verifikasi guru tidak sesuai.", "error");
-            btn.disabled = false;
-            btn.innerHTML = '<span>Simpan &amp; Masuk</span><i data-lucide="arrow-right" class="w-4 h-4"></i>';
-            lucide.createIcons();
-            return;
-          }
-          teacherCode = enteredCode;
-        }
-
-        const directoryUserId = generateUUID();
-        const profileData = {
-          directoryUserId,
-          authUid: currentUser.uid,
-          fullName,
-          role,
-          className,
-          teacherCode,
-          nisnNip,
-          photoUrl: currentUser.photoURL || "",
-          updatedAt: serverTimestamp()
+        // =========================================================================
+        // 1. KONFIGURASI FIREBASE PRODUKSI (smanjo-superapp)
+        // =========================================================================
+        const firebaseConfig = {
+            apiKey: "AIzaSyCBETBFXuJACbzYCUW03RKXNe7dc6Wtuj8",
+            authDomain: "smanjo-superapp.firebaseapp.com",
+            projectId: "smanjo-superapp",
+            storageBucket: "smanjo-superapp.firebasestorage.app",
+            messagingSenderId: "375935484700",
+            appId: "1:375935484700:web:7bae4059fd33fa3981b0d9",
+            measurementId: "G-9C7NW8F4Y8"
         };
 
-        await setDoc(doc(db, "chat_users", currentUser.uid), profileData, { merge: true });
-        await syncPublicDirectory(profileData);
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
 
-        userProfile = { ...profileData, updatedAt: Date.now() };
-        localStorage.setItem(PROFILE_CACHE_KEY, JSON.stringify(userProfile));
-        showToast("Profil berhasil disimpan!", "success");
-        enterMainApp();
-      } catch (err) {
-        showToast("Gagal menyimpan profil: " + err.message, "error");
-      } finally {
-        btn.disabled = false;
-        btn.innerHTML = '<span>Simpan &amp; Masuk</span><i data-lucide="arrow-right" class="w-4 h-4"></i>';
-        lucide.createIcons();
-      }
-    }
+        const CLASS_LIST = [
+            "X-1", "X-2", "X-3", "X-4",
+            "XI-1", "XI-2", "XI-3", "XI-4",
+            "XII-1", "XII-2", "XII-3", "XII-4"
+        ];
 
-    async function handleLogout() {
-      cleanupListeners();
-      try {
-        await signOut(auth);
-      } catch (_) {}
-      currentUser = null;
-      userProfile = null;
-      activeChat = null;
-      showView("view-login");
-      showToast("Berhasil keluar akun.", "info");
-    }
+        // State Aplikasi
+        let currentUser = null;
+        let activeRoom = null;
+        let unsubscribeMessages = null;
+        let unsubscribeRoomMeta = null;
+        let unsubscribePrivateList = null;
+        let unsubscribeDirectory = null;
+        let directoryUsers = [];
+        let privateChatsCache = [];
+        let setupSelectedRole = 'SISWA';
+        let pendingAuthUser = null;
 
-    function cleanupListeners() {
-      if (unsubActiveMessages) unsubActiveMessages();
-      if (unsubActiveRoomMeta) unsubActiveRoomMeta();
-      if (unsubDirectory) unsubDirectory();
-      if (unsubPrivateMetas) unsubPrivateMetas();
-      unsubUnreadListeners.forEach((fn) => fn && fn());
-      unsubUnreadListeners = [];
-    }
-
-    // =========================================================
-    // 6. MASUK APLIKASI UTAMA & RENDER DASHBOARD
-    // =========================================================
-    function enterMainApp() {
-      showView("view-app");
-      updateProfileUI();
-      renderPortalGrid();
-      renderGroupList();
-      startRealtimeListeners();
-      switchTab("dashboard");
-    }
-
-    function updateProfileUI() {
-      if (!userProfile) return;
-      const avatar = userProfile.photoUrl || defaultAvatar(userProfile.fullName);
-      const isGuru = userProfile.role === "GURU";
-
-      document.getElementById("sidebar-avatar").src = avatar;
-      document.getElementById("sidebar-name").textContent = userProfile.fullName;
-      document.getElementById("sidebar-role").textContent = `${userProfile.role} · ${userProfile.className}`;
-
-      document.getElementById("mobile-header-sub").textContent = `${userProfile.role} · ${userProfile.className}`;
-
-      document.getElementById("dash-avatar").src = avatar;
-      document.getElementById("dash-user-name").textContent = userProfile.fullName;
-      document.getElementById("dash-class-badge").textContent = userProfile.className;
-
-      const roleBadge = document.getElementById("dash-role-badge");
-      roleBadge.textContent = userProfile.role;
-      roleBadge.className = isGuru
-        ? "px-2.5 py-0.5 rounded-full text-[10px] font-extrabold tracking-wider uppercase bg-smanjogold text-navy-900"
-        : "px-2.5 py-0.5 rounded-full text-[10px] font-extrabold tracking-wider uppercase bg-white/20 text-white";
-    }
-
-    function renderPortalGrid() {
-      const grid = document.getElementById("portal-grid");
-      grid.innerHTML = PORTAL_SERVICES.map((svc) => `
-        <a href="${svc.url}" target="_blank" rel="noopener noreferrer"
-           class="group relative overflow-hidden rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition flex flex-col justify-between min-h-[126px]">
-          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br ${svc.color} text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition">
-            <i data-lucide="${svc.icon}" class="w-5 h-5"></i>
-          </div>
-          <div class="mt-3">
-            <div class="font-extrabold text-sm text-slate-800 dark:text-white flex items-center justify-between gap-1">
-              <span class="truncate">${svc.title}</span>
-              <i data-lucide="external-link" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
-            </div>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-1">${svc.desc}</p>
-          </div>
-        </a>
-      `).join("");
-      lucide.createIcons();
-    }
-
-    // =========================================================
-    // 7. KARTU PELAJAR DIGITAL (OFFLINE + QR CODE)
-    // =========================================================
-    function renderDigitalCard() {
-      if (!userProfile) return;
-      const isGuru = userProfile.role === "GURU";
-      document.getElementById("card-photo").src = userProfile.photoUrl || defaultAvatar(userProfile.fullName);
-      document.getElementById("card-name").textContent = userProfile.fullName || "-";
-      document.getElementById("card-nisn").textContent = userProfile.nisnNip || "Belum diisi";
-      document.getElementById("card-class").textContent = userProfile.className || "-";
-
-      const pill = document.getElementById("card-role-pill");
-      pill.textContent = userProfile.role || "SISWA";
-      pill.className = isGuru
-        ? "px-3 py-1 rounded-full text-[10px] font-extrabold tracking-wider uppercase bg-smanjogold text-navy-900"
-        : "px-3 py-1 rounded-full text-[10px] font-extrabold tracking-wider uppercase bg-white/15 text-white border border-white/20";
-
-      // Exact JSON format synced with Android
-      const qrPayload = JSON.stringify({
-        uid: currentUser ? currentUser.uid : (userProfile.authUid || userProfile.directoryUserId || ""),
-        nisn: userProfile.nisnNip || "",
-        nama: userProfile.fullName || "",
-        kelas: userProfile.className || ""
-      });
-
-      const qrEl = document.getElementById("qrcode-container");
-      qrEl.innerHTML = "";
-      new QRCode(qrEl, {
-        text: qrPayload,
-        width: 176,
-        height: 176,
-        colorDark: "#0D2B52",
-        colorLight: "#ffffff",
-        correctLevel: QRCode.CorrectLevel.M
-      });
-    }
-
-    // =========================================================
-    // 8. CHAT REAL-TIME: LISTENER & UNREAD BADGE
-    // =========================================================
-    function getAccessibleGroupRooms() {
-      const rooms = [{ id: "ruang_umum", title: "Ruang Umum SMANJO", subtitle: "Diskusi seluruh warga sekolah" }];
-      if (!userProfile) return rooms;
-      if (userProfile.role === "GURU") {
-        ALL_CLASSES.forEach((cls) => {
-          rooms.push({ id: classToRoomId(cls), title: `Kelas ${cls}`, subtitle: `Grup diskusi kelas ${cls}` });
-        });
-      } else if (userProfile.className && ALL_CLASSES.includes(userProfile.className)) {
-        rooms.push({
-          id: classToRoomId(userProfile.className),
-          title: `Kelas ${userProfile.className}`,
-          subtitle: `Grup diskusi kelas ${userProfile.className}`
-        });
-      }
-      return rooms;
-    }
-
-    function updateGlobalUnreadBadge() {
-      const total = Object.values(unreadCounts).reduce((a, b) => a + b, 0);
-      const label = total > 99 ? "99+" : String(total);
-      document.querySelectorAll(".unread-badge-global").forEach((el) => {
-        el.textContent = label;
-        el.classList.toggle("hidden", total <= 0);
-      });
-    }
-
-    function startRealtimeListeners() {
-      cleanupListeners();
-      if (!currentUser || !userProfile) return;
-
-      // 1. Directory users for Private Chat
-      unsubDirectory = onSnapshot(collection(db, "users"), (snap) => {
-        directoryUsers = [];
-        snap.forEach((d) => {
-          const data = d.data();
-          if (data.userId && data.userId !== userProfile.directoryUserId) {
-            directoryUsers.push(data);
-          }
-        });
-        directoryUsers.sort((a, b) => (a.name || "").localeCompare(b.name || ""));
-        renderPrivateList();
-      });
-
-      // 2. Private chat metadata where I participate
-      const myDirId = userProfile.directoryUserId;
-      if (myDirId) {
-        const qPriv = query(collection(db, "private_chats"), where("participants", "array-contains", myDirId));
-        unsubPrivateMetas = onSnapshot(qPriv, (snap) => {
-          privateChatMetas = {};
-          let privUnread = 0;
-          snap.forEach((d) => {
-            const data = d.data();
-            privateChatMetas[d.id] = data;
-            // Lightweight unread estimation if lastSenderId != me and not currently open
-            if (data.lastSenderId && data.lastSenderId !== myDirId) {
-              if (!activeChat || activeChat.id !== d.id) {
-                privUnread += 1;
-              }
+        // =========================================================================
+        // 2. THEME & UTILITIES
+        // =========================================================================
+        function initTheme() {
+            const saved = localStorage.getItem('smanjo_theme');
+            if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
             }
-          });
-          unreadCounts["__private__"] = privUnread;
-          updateGlobalUnreadBadge();
-          renderPrivateList();
-        });
-      }
-
-      // 3. Unread watchers for accessible group rooms (limited to recent 25 messages per room)
-      const rooms = getAccessibleGroupRooms();
-      // Watch ruang_umum + own class (for Guru, watch ruang_umum to avoid heavy reads)
-      const watchRooms = userProfile.role === "GURU" ? rooms.slice(0, 1) : rooms;
-      watchRooms.forEach((room) => {
-        const qMsg = query(collection(db, "chat_rooms", room.id, "messages"), orderBy("timestamp", "desc"), limit(25));
-        const unsub = onSnapshot(qMsg, (snap) => {
-          let count = 0;
-          snap.forEach((d) => {
-            const m = d.data();
-            const readBy = Array.isArray(m.readBy) ? m.readBy : [];
-            if (m.senderUid && m.senderUid !== currentUser.uid && !readBy.includes(currentUser.uid) && !m.isDeleted) {
-              count++;
-            }
-          });
-          unreadCounts[room.id] = (activeChat && activeChat.id === room.id) ? 0 : count;
-          updateGlobalUnreadBadge();
-          renderGroupList();
-        });
-        unsubUnreadListeners.push(unsub);
-      });
-    }
-
-    function renderGroupList() {
-      const container = document.getElementById("chat-rooms-list");
-      const rooms = getAccessibleGroupRooms();
-      container.innerHTML = rooms.map((r) => {
-        const isActive = activeChat && activeChat.type === "group" && activeChat.id === r.id;
-        const unread = unreadCounts[r.id] || 0;
-        return `
-          <button onclick="openGroupChat('${r.id}', '${escapeHtml(r.title)}', '${escapeHtml(r.subtitle)}')"
-                  class="w-full flex items-center gap-3 p-3.5 text-left transition ${isActive ? 'bg-navy-50 dark:bg-navy-900/50' : 'hover:bg-slate-50 dark:hover:bg-slate-800/60'}">
-            <div class="w-11 h-11 rounded-2xl ${r.id === 'ruang_umum' ? 'bg-navy-700 text-smanjogold' : 'bg-blue-100 dark:bg-slate-800 text-navy-700 dark:text-blue-300'} flex items-center justify-center font-extrabold text-sm shrink-0">
-              ${r.id === 'ruang_umum' ? '<i data-lucide="megaphone" class="w-5 h-5"></i>' : escapeHtml(r.title.replace('Kelas ', ''))}
-            </div>
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center justify-between gap-2">
-                <span class="font-bold text-sm truncate">${escapeHtml(r.title)}</span>
-                ${unread > 0 ? `<span class="bg-smanjored text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full">${unread}</span>` : ''}
-              </div>
-              <div class="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">${escapeHtml(r.subtitle)}</div>
-            </div>
-          </button>
-        `;
-      }).join("");
-      lucide.createIcons();
-    }
-
-    function renderPrivateList() {
-      const container = document.getElementById("chat-private-list");
-      const keyword = (document.getElementById("input-search-users").value || "").toLowerCase().trim();
-      const myDirId = userProfile ? userProfile.directoryUserId : "";
-
-      const filtered = directoryUsers.filter((u) => {
-        if (!keyword) return true;
-        return (u.name || "").toLowerCase().includes(keyword) || (u.className || "").toLowerCase().includes(keyword);
-      });
-
-      if (filtered.length === 0) {
-        container.innerHTML = `<div class="p-6 text-center text-xs text-slate-400">Belum ada pengguna lain yang ditemukan.</div>`;
-        return;
-      }
-
-      // Sort users with existing recent chats on top
-      filtered.sort((a, b) => {
-        const idA = [myDirId, a.userId].sort().join("_");
-        const idB = [myDirId, b.userId].sort().join("_");
-        const tA = privateChatMetas[idA]?.lastTimestamp?.toMillis?.() || 0;
-        const tB = privateChatMetas[idB]?.lastTimestamp?.toMillis?.() || 0;
-        if (tB !== tA) return tB - tA;
-        return (a.name || "").localeCompare(b.name || "");
-      });
-
-      container.innerHTML = filtered.map((u) => {
-        const chatId = [myDirId, u.userId].sort().join("_");
-        const meta = privateChatMetas[chatId];
-        const isActive = activeChat && activeChat.type === "private" && activeChat.id === chatId;
-        const isGuru = u.role === "GURU";
-        const lastMsg = meta?.lastMessage || `${u.role} · ${u.className || ''}`;
-        const avatar = u.photoUrl || defaultAvatar(u.name);
-        return `
-          <button onclick="openPrivateChat('${u.userId}')"
-                  class="w-full flex items-center gap-3 p-3.5 text-left transition ${isActive ? 'bg-navy-50 dark:bg-navy-900/50' : 'hover:bg-slate-50 dark:hover:bg-slate-800/60'}">
-            <img src="${avatar}" class="w-11 h-11 rounded-full object-cover border border-slate-200 dark:border-slate-700 shrink-0" />
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center justify-between gap-1.5">
-                <span class="font-bold text-sm truncate">${escapeHtml(u.name || 'Pengguna')}</span>
-                <span class="text-[9px] font-extrabold px-1.5 py-0.5 rounded-md ${isGuru ? 'bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-smanjogold' : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'}">${escapeHtml(u.role === 'GURU' ? 'GURU' : (u.className || 'SISWA'))}</span>
-              </div>
-              <div class="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">${escapeHtml(lastMsg)}</div>
-            </div>
-          </button>
-        `;
-      }).join("");
-    }
-
-    // =========================================================
-    // 9. MEMBUKA RUANG CHAT & RENDER PESAN
-    // =========================================================
-    function showChatRoomMobile() {
-      document.getElementById("chat-list-panel").classList.add("hidden", "md:flex");
-      document.getElementById("chat-room-panel").classList.remove("hidden");
-      document.getElementById("chat-room-panel").classList.add("flex");
-      document.getElementById("chat-empty-state").classList.add("hidden");
-      document.getElementById("chat-active-wrapper").classList.remove("hidden");
-    }
-
-    function backToChatListMobile() {
-      document.getElementById("chat-list-panel").classList.remove("hidden");
-      document.getElementById("chat-room-panel").classList.add("hidden", "md:flex");
-      document.getElementById("chat-room-panel").classList.remove("flex");
-    }
-
-    window.openGroupChat = (roomId, title, subtitle) => {
-      if (unsubActiveMessages) unsubActiveMessages();
-      if (unsubActiveRoomMeta) unsubActiveRoomMeta();
-      clearAttachment();
-
-      activeChat = { type: "group", id: roomId, title, subtitle };
-      unreadCounts[roomId] = 0;
-      updateGlobalUnreadBadge();
-      renderGroupList();
-
-      document.getElementById("active-chat-title").textContent = title;
-      document.getElementById("active-chat-subtitle").textContent = subtitle;
-      document.getElementById("active-chat-icon").innerHTML = roomId === "ruang_umum" ? '<i data-lucide="megaphone" class="w-5 h-5 text-smanjogold"></i>' : escapeHtml(title.replace("Kelas ", ""));
-      showChatRoomMobile();
-
-      // Listen room metadata (pinned announcement)
-      unsubActiveRoomMeta = onSnapshot(doc(db, "chat_rooms", roomId), (snap) => {
-        const banner = document.getElementById("pinned-banner");
-        const btnUnpin = document.getElementById("btn-unpin");
-        if (snap.exists() && snap.data().pinnedText) {
-          const data = snap.data();
-          document.getElementById("pinned-text").textContent = data.pinnedText;
-          document.getElementById("pinned-by").textContent = data.pinnedBy || "Guru";
-          banner.classList.remove("hidden");
-          btnUnpin.classList.toggle("hidden", userProfile.role !== "GURU");
-        } else {
-          banner.classList.add("hidden");
         }
-      });
 
-      // Listen messages
-      const q = query(collection(db, "chat_rooms", roomId, "messages"), orderBy("timestamp", "asc"), limit(120));
-      unsubActiveMessages = onSnapshot(q, (snap) => {
-        const msgs = [];
-        snap.forEach((d) => {
-          const data = d.data();
-          msgs.push({ id: d.id, ...data });
-          // Auto mark readBy
-          const readBy = Array.isArray(data.readBy) ? data.readBy : [];
-          if (data.senderUid && data.senderUid !== currentUser.uid && !readBy.includes(currentUser.uid)) {
-            updateDoc(doc(db, "chat_rooms", roomId, "messages", d.id), {
-              readBy: arrayUnion(currentUser.uid)
-            }).catch(() => {});
-          }
-        });
-        renderMessages(msgs, "group");
-      });
-      lucide.createIcons();
-    };
-
-    window.openPrivateChat = (peerUserId) => {
-      const peer = directoryUsers.find((u) => u.userId === peerUserId);
-      if (!peer || !userProfile) return;
-
-      if (unsubActiveMessages) unsubActiveMessages();
-      if (unsubActiveRoomMeta) unsubActiveRoomMeta();
-      clearAttachment();
-
-      const myDirId = userProfile.directoryUserId;
-      const chatId = [myDirId, peer.userId].sort().join("_");
-      activeChat = { type: "private", id: chatId, title: peer.name, subtitle: `${peer.role} · ${peer.className || ''}`, peer };
-
-      document.getElementById("pinned-banner").classList.add("hidden");
-      document.getElementById("active-chat-title").textContent = peer.name || "Pengguna";
-      document.getElementById("active-chat-subtitle").textContent = `${peer.role} · ${peer.className || ''}`;
-      document.getElementById("active-chat-icon").innerHTML = `<img src="${peer.photoUrl || defaultAvatar(peer.name)}" class="w-10 h-10 rounded-full object-cover" />`;
-      showChatRoomMobile();
-      renderPrivateList();
-
-      const q = query(collection(db, "private_chats", chatId, "messages"), orderBy("timestamp", "asc"), limit(120));
-      unsubActiveMessages = onSnapshot(q, (snap) => {
-        const msgs = [];
-        snap.forEach((d) => {
-          const data = d.data();
-          msgs.push({ id: d.id, ...data });
-          // Auto mark readBy using myDirectoryUserId
-          const readBy = Array.isArray(data.readBy) ? data.readBy : [];
-          if (data.senderId && data.senderId !== myDirId && !readBy.includes(myDirId)) {
-            updateDoc(doc(db, "private_chats", chatId, "messages", d.id), {
-              readBy: arrayUnion(myDirId)
-            }).catch(() => {});
-          }
-        });
-        renderMessages(msgs, "private");
-      });
-    };
-
-    function renderMessages(msgs, type) {
-      const feed = document.getElementById("chat-messages-feed");
-      if (msgs.length === 0) {
-        feed.innerHTML = `<div class="text-center py-12 text-xs text-slate-400">Belum ada pesan. Mulai percakapan sekarang!</div>`;
-        return;
-      }
-
-      const myId = type === "group" ? currentUser.uid : userProfile.directoryUserId;
-      const isGuru = userProfile.role === "GURU";
-
-      feed.innerHTML = msgs.map((m) => {
-        const senderId = type === "group" ? m.senderUid : m.senderId;
-        const isMe = senderId === myId;
-        const readBy = Array.isArray(m.readBy) ? m.readBy : [];
-        const isRead = readBy.length > 1;
-        const isDeleted = Boolean(m.isDeleted);
-
-        const checkIcon = isMe ? (
-          isRead
-            ? `<i data-lucide="check-check" class="w-3.5 h-3.5 text-readblue inline-block"></i>`
-            : `<i data-lucide="check" class="w-3.5 h-3.5 text-slate-400 inline-block"></i>`
-        ) : "";
-
-        const senderHeader = (type === "group" && !isMe) ? `
-          <div class="flex items-center gap-1.5 mb-1">
-            <span class="text-[11px] font-extrabold ${m.senderRole === 'GURU' ? 'text-amber-700 dark:text-smanjogold' : 'text-navy-700 dark:text-blue-300'}">${escapeHtml(m.senderName || 'Pengguna')}</span>
-            ${m.senderRole === 'GURU' ? '<span class="px-1.5 py-0.2 rounded bg-smanjogold/20 text-amber-800 dark:text-smanjogold text-[9px] font-extrabold">GURU</span>' : `<span class="text-[10px] text-slate-400">${escapeHtml(m.senderClass || '')}</span>`}
-          </div>
-        ` : "";
-
-        const imageHtml = (!isDeleted && m.imageBase64) ? `
-          <img src="${m.imageBase64.startsWith('data:') ? m.imageBase64 : 'data:image/jpeg;base64,' + m.imageBase64}"
-               onclick="openImageZoom(this.src)"
-               class="max-w-[240px] max-h-60 rounded-xl mb-1.5 cursor-pointer object-cover border border-black/10" alt="Foto lampiran" />
-        ` : "";
-
-        const docHtml = (!isDeleted && m.documentUrl) ? `
-          <a href="${escapeHtml(m.documentUrl)}" target="_blank" rel="noopener noreferrer"
-             class="flex items-center gap-2.5 p-2.5 rounded-xl mb-1.5 ${isMe ? 'bg-white/15 hover:bg-white/20 text-white' : 'bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700'} transition">
-            <div class="w-8 h-8 rounded-lg bg-smanjored text-white flex items-center justify-center shrink-0">
-              <i data-lucide="file-text" class="w-4 h-4"></i>
-            </div>
-            <div class="min-w-0 flex-1">
-              <div class="text-xs font-bold truncate">${escapeHtml(m.documentTitle || 'Dokumen PDF')}</div>
-              <div class="text-[10px] opacity-75 truncate">Ketuk untuk membuka</div>
-            </div>
-          </a>
-        ` : "";
-
-        const modButton = (type === "group" && isGuru && !isDeleted) ? `
-          <button onclick="openModeration('${m.id}', '${escapeHtml((m.text || 'Lampiran').slice(0, 120)).replace(/'/g, "\\'")}')"
-                  class="opacity-70 hover:opacity-100 p-1 rounded-md transition" title="Moderasi Guru">
-            <i data-lucide="more-vertical" class="w-3.5 h-3.5"></i>
-          </button>
-        ` : "";
-
-        return `
-          <div class="flex ${isMe ? 'justify-end' : 'justify-start'}">
-            <div class="max-w-[82%] md:max-w-[68%] rounded-2xl px-3.5 py-2.5 shadow-sm ${
-              isMe
-                ? 'bg-navy-700 text-white rounded-br-sm'
-                : 'bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 border border-slate-200/80 dark:border-slate-800 rounded-bl-sm'
-            }">
-              <div class="flex items-start justify-between gap-2">
-                <div class="flex-1 min-w-0">${senderHeader}</div>
-                ${modButton}
-              </div>
-              ${imageHtml}
-              ${docHtml}
-              ${m.text ? `<div class="text-sm whitespace-pre-wrap break-words leading-relaxed ${isDeleted ? 'italic opacity-65 text-xs' : ''}">${escapeHtml(m.text)}</div>` : ''}
-              <div class="flex items-center justify-end gap-1 mt-1 text-[10px] ${isMe ? 'text-blue-200/80' : 'text-slate-400'}">
-                <span>${formatTime(m.timestamp)}</span>
-                ${checkIcon}
-              </div>
-            </div>
-          </div>
-        `;
-      }).join("");
-
-      lucide.createIcons();
-      feed.scrollTop = feed.scrollHeight;
-    }
-
-    // =========================================================
-    // 10. KIRIM PESAN, KOMPRESI FOTO & DOKUMEN
-    // =========================================================
-    function clearAttachment() {
-      pendingAttachment = null;
-      document.getElementById("attachment-preview").classList.add("hidden");
-      document.getElementById("preview-thumb").classList.add("hidden");
-      document.getElementById("preview-doc-icon").classList.add("hidden");
-      document.getElementById("input-photo-file").value = "";
-    }
-
-    function compressImageToBase64(file) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          const img = new Image();
-          img.onload = () => {
-            const maxW = 720;
-            let w = img.width;
-            let h = img.height;
-            if (w > maxW) {
-              h = Math.round((h * maxW) / w);
-              w = maxW;
-            }
-            const canvas = document.createElement("canvas");
-            canvas.width = w;
-            canvas.height = h;
-            const ctx = canvas.getContext("2d");
-            ctx.drawImage(img, 0, 0, w, h);
-            let quality = 0.6;
-            let dataUrl = canvas.toDataURL("image/jpeg", quality);
-            // Strip prefix for Android compatibility if needed? Keep raw Base64 or data URL:
-            // Android stores pure base64 or data URI; let's store pure base64 (without data:image/jpeg;base64,)
-            // and render supports both!
-            let pureBase64 = dataUrl.split(",")[1] || "";
-            if (pureBase64.length > 260000) {
-              dataUrl = canvas.toDataURL("image/jpeg", 0.45);
-              pureBase64 = dataUrl.split(",")[1] || "";
-            }
-            resolve({ pureBase64, dataUrl, sizeKB: Math.round((pureBase64.length * 3) / 4 / 1024) });
-          };
-          img.onerror = reject;
-          img.src = ev.target.result;
+        window.toggleTheme = () => {
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem('smanjo_theme', isDark ? 'dark' : 'light');
         };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-      });
-    }
 
-    async function sendMessage() {
-      if (!activeChat || !currentUser || !userProfile) return;
-      const input = document.getElementById("input-chat-text");
-      const text = input.value.trim();
+        window.showToast = (message, type = 'info') => {
+            const container = document.getElementById('toast-container');
+            const colors = {
+                info: 'bg-smanjo-navy text-white',
+                success: 'bg-emerald-600 text-white',
+                error: 'bg-smanjo-red text-white',
+            };
+            const el = document.createElement('div');
+            el.className = `toast-anim px-4 py-3 rounded-2xl shadow-xl text-xs font-semibold text-center pointer-events-auto ${colors[type] || colors.info}`;
+            el.textContent = message;
+            container.appendChild(el);
+            setTimeout(() => el.remove(), 3200);
+        };
 
-      if (!text && !pendingAttachment) return;
-      if (text.length > 2000) {
-        showToast("Pesan maksimal 2000 karakter.", "warn");
-        return;
-      }
-
-      const btn = document.getElementById("btn-send-msg");
-      btn.disabled = true;
-
-      try {
-        const extraFields = {};
-        if (pendingAttachment?.type === "image") {
-          extraFields.imageBase64 = pendingAttachment.imageBase64;
-        } else if (pendingAttachment?.type === "doc") {
-          extraFields.documentTitle = pendingAttachment.documentTitle;
-          extraFields.documentUrl = pendingAttachment.documentUrl;
+        function generateUUID() {
+            if (crypto.randomUUID) return crypto.randomUUID();
+            return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
+                const r = Math.random() * 16 | 0;
+                return (c === 'x' ? r : (r & 0x3 | 0x8)).toString(16);
+            });
         }
 
-        if (activeChat.type === "group") {
-          const payload = {
-            senderUid: currentUser.uid,
-            senderName: userProfile.fullName,
-            senderRole: userProfile.role,
-            senderClass: userProfile.className,
-            text,
-            timestamp: serverTimestamp(),
-            readBy: [currentUser.uid],
-            ...extraFields
-          };
-          await addDoc(collection(db, "chat_rooms", activeChat.id, "messages"), payload);
-        } else {
-          const myDirId = userProfile.directoryUserId;
-          const peer = activeChat.peer;
-          const participants = [myDirId, peer.userId].sort();
-          const lastMsgLabel = text || (pendingAttachment?.type === "image" ? "📷 Foto" : `📄 ${pendingAttachment?.documentTitle || "Dokumen"}`);
-
-          await setDoc(doc(db, "private_chats", activeChat.id), {
-            participants,
-            participantNames: { [myDirId]: userProfile.fullName, [peer.userId]: peer.name || "" },
-            participantRoles: { [myDirId]: userProfile.role, [peer.userId]: peer.role || "SISWA" },
-            participantClasses: { [myDirId]: userProfile.className, [peer.userId]: peer.className || "" },
-            lastSenderId: myDirId,
-            lastMessage: lastMsgLabel.slice(0, 120),
-            lastTimestamp: serverTimestamp()
-          }, { merge: true });
-
-          const msgPayload = {
-            senderId: myDirId,
-            senderName: userProfile.fullName,
-            text,
-            timestamp: serverTimestamp(),
-            readBy: [myDirId],
-            ...extraFields
-          };
-          await addDoc(collection(db, "private_chats", activeChat.id, "messages"), msgPayload);
+        function classToRoomId(className) {
+            return 'kelas_' + className.toLowerCase().replace('-', '_');
         }
 
-        input.value = "";
-        input.style.height = "auto";
-        document.getElementById("char-counter").classList.add("hidden");
-        clearAttachment();
-      } catch (err) {
-        showToast("Gagal mengirim pesan: " + err.message, "error");
-      } finally {
-        btn.disabled = false;
-      }
-    }
+        function escapeHtml(str = '') {
+            return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+        }
 
-    // =========================================================
-    // 11. MODERASI GURU (HAPUS & PIN) + ZOOM IMAGE
-    // =========================================================
-    window.openImageZoom = (src) => {
-      document.getElementById("zoomed-image").src = src;
-      document.getElementById("modal-image-zoom").classList.remove("hidden");
-    };
+        function formatTime(ts) {
+            if (!ts) return '';
+            const d = ts.toDate ? ts.toDate() : new Date(ts);
+            return d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+        }
 
-    window.openModeration = (msgId, previewText) => {
-      moderationTarget = { msgId, text: previewText };
-      document.getElementById("mod-preview-text").textContent = `"${previewText}"`;
-      document.getElementById("modal-moderation").classList.remove("hidden");
-    };
+        window.closeModal = (id) => document.getElementById(id).classList.add('hidden');
 
-    document.getElementById("btn-mod-delete").addEventListener("click", async () => {
-      if (!activeChat || activeChat.type !== "group" || !moderationTarget) return;
-      try {
-        await updateDoc(doc(db, "chat_rooms", activeChat.id, "messages", moderationTarget.msgId), {
-          isDeleted: true,
-          text: "Pesan ini telah dihapus oleh Guru",
-          imageBase64: "",
-          documentTitle: "",
-          documentUrl: ""
+        // =========================================================================
+        // 3. AUTENTIKASI GOOGLE & PROFIL (SINKRON ANDROID)
+        // =========================================================================
+        getRedirectResult(auth).catch(err => console.warn("Redirect auth:", err));
+
+        onAuthStateChanged(auth, async (user) => {
+            document.getElementById('loading-screen').classList.add('hidden');
+            if (user) {
+                await loadOrSetupFirebaseUser(user);
+            } else {
+                document.getElementById('app-shell').classList.add('hidden');
+                document.getElementById('login-screen').classList.remove('hidden');
+                // Tampilkan tombol Kartu Offline jika profil pernah tersimpan
+                if (localStorage.getItem('smanjo_offline_profile')) {
+                    document.getElementById('btn-offline-card').classList.remove('hidden');
+                }
+            }
         });
-        showToast("Pesan berhasil dihapus.", "success");
-      } catch (err) {
-        showToast("Gagal menghapus: " + err.message, "error");
-      } finally {
-        closeModal("modal-moderation");
-      }
-    });
 
-    document.getElementById("btn-mod-pin").addEventListener("click", async () => {
-      if (!activeChat || activeChat.type !== "group" || !moderationTarget) return;
-      try {
-        await setDoc(doc(db, "chat_rooms", activeChat.id), {
-          pinnedText: moderationTarget.text,
-          pinnedBy: userProfile.fullName,
-          pinnedAt: serverTimestamp()
-        }, { merge: true });
-        showToast("Pengumuman berhasil disematkan.", "success");
-      } catch (err) {
-        showToast("Gagal menyematkan: " + err.message, "error");
-      } finally {
-        closeModal("modal-moderation");
-      }
-    });
+        window.openOfflineCardOnly = () => {
+            try {
+                const cached = JSON.parse(localStorage.getItem('smanjo_offline_profile'));
+                if (!cached) return;
+                currentUser = cached;
+                document.getElementById('login-screen').classList.add('hidden');
+                document.getElementById('app-shell').classList.remove('hidden');
+                renderUserUI();
+                switchView('card');
+                showToast("Menampilkan Kartu Digital (Mode Offline)", "info");
+            } catch (e) {
+                showToast("Data offline tidak ditemukan.", "error");
+            }
+        };
 
-    document.getElementById("btn-unpin").addEventListener("click", async () => {
-      if (!activeChat || activeChat.type !== "group") return;
-      try {
-        await setDoc(doc(db, "chat_rooms", activeChat.id), {
-          pinnedText: "",
-          pinnedBy: "",
-          pinnedAt: serverTimestamp()
-        }, { merge: true });
-        showToast("Pin pengumuman dilepas.", "info");
-      } catch (err) {
-        showToast("Gagal melepas pin: " + err.message, "error");
-      }
-    });
+        window.handleGoogleSignIn = async () => {
+            const provider = new GoogleAuthProvider();
+            try {
+                await signInWithPopup(auth, provider);
+            } catch (err) {
+                if (err.code === 'auth/popup-blocked' || err.code === 'auth/cancelled-popup-request' || /Safari/i.test(navigator.userAgent)) {
+                    await signInWithRedirect(auth, provider);
+                } else {
+                    showToast("Gagal masuk: " + err.message, "error");
+                }
+            }
+        };
 
-    // =========================================================
-    // 12. EVENT LISTENERS DOM
-    // =========================================================
-    document.getElementById("btn-google-login").addEventListener("click", handleGoogleLogin);
-    document.getElementById("btn-onb-logout").addEventListener("click", handleLogout);
-    document.getElementById("btn-logout-desktop").addEventListener("click", handleLogout);
-    document.getElementById("btn-logout-mobile").addEventListener("click", handleLogout);
-    document.getElementById("btn-theme-desktop").addEventListener("click", toggleTheme);
-    document.getElementById("btn-theme-mobile").addEventListener("click", toggleTheme);
-    document.getElementById("form-onboarding").addEventListener("submit", handleOnboardingSubmit);
-
-    // Offline card shortcut on login screen
-    document.getElementById("btn-offline-card").addEventListener("click", () => {
-      const cached = localStorage.getItem(PROFILE_CACHE_KEY);
-      if (cached) {
-        userProfile = JSON.parse(cached);
-        showView("view-app");
-        updateProfileUI();
-        renderPortalGrid();
-        switchTab("card");
-      }
-    });
-
-    // Onboarding role radio toggle
-    document.querySelectorAll('input[name="onb-role"]').forEach((r) => {
-      r.addEventListener("change", (e) => {
-        const isGuru = e.target.value === "GURU";
-        document.getElementById("onb-class-wrapper").classList.toggle("hidden", isGuru);
-        document.getElementById("onb-teacher-code-wrapper").classList.toggle("hidden", !isGuru);
-      });
-    });
-
-    // Navigation buttons
-    document.querySelectorAll(".nav-btn, .mobile-nav-btn").forEach((btn) => {
-      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
-    });
-
-    // Chat sub-tabs
-    document.getElementById("subtab-groups").addEventListener("click", () => {
-      chatSubTab = "groups";
-      document.getElementById("subtab-groups").className = "py-2 rounded-lg text-xs font-bold transition bg-white dark:bg-slate-700 text-navy-700 dark:text-white shadow-sm";
-      document.getElementById("subtab-private").className = "py-2 rounded-lg text-xs font-bold transition text-slate-500 dark:text-slate-400";
-      document.getElementById("chat-rooms-list").classList.remove("hidden");
-      document.getElementById("chat-private-list").classList.add("hidden");
-      document.getElementById("private-search-box").classList.add("hidden");
-    });
-
-    document.getElementById("subtab-private").addEventListener("click", () => {
-      chatSubTab = "private";
-      document.getElementById("subtab-private").className = "py-2 rounded-lg text-xs font-bold transition bg-white dark:bg-slate-700 text-navy-700 dark:text-white shadow-sm";
-      document.getElementById("subtab-groups").className = "py-2 rounded-lg text-xs font-bold transition text-slate-500 dark:text-slate-400";
-      document.getElementById("chat-rooms-list").classList.add("hidden");
-      document.getElementById("chat-private-list").classList.remove("hidden");
-      document.getElementById("private-search-box").classList.remove("hidden");
-    });
-
-    document.getElementById("input-search-users").addEventListener("input", renderPrivateList);
-    document.getElementById("btn-chat-back").addEventListener("click", backToChatListMobile);
-
-    // Composer textarea auto-grow & char counter (>1500)
-    const chatInput = document.getElementById("input-chat-text");
-    chatInput.addEventListener("input", () => {
-      chatInput.style.height = "auto";
-      chatInput.style.height = Math.min(chatInput.scrollHeight, 128) + "px";
-      const len = chatInput.value.length;
-      const counter = document.getElementById("char-counter");
-      if (len > 1500) {
-        counter.textContent = `${len} / 2000`;
-        counter.classList.remove("hidden");
-      } else {
-        counter.classList.add("hidden");
-      }
-    });
-    chatInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" && !e.shiftKey && window.innerWidth >= 768) {
-        e.preventDefault();
-        sendMessage();
-      }
-    });
-    document.getElementById("btn-send-msg").addEventListener("click", sendMessage);
-
-    // Attachment menu
-    document.getElementById("btn-attach-menu").addEventListener("click", (e) => {
-      e.stopPropagation();
-      document.getElementById("attach-popover").classList.toggle("hidden");
-    });
-    document.addEventListener("click", () => {
-      document.getElementById("attach-popover").classList.add("hidden");
-    });
-
-    document.getElementById("btn-pick-photo").addEventListener("click", () => {
-      document.getElementById("input-photo-file").click();
-    });
-    document.getElementById("input-photo-file").addEventListener("change", async (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      try {
-        const res = await compressImageToBase64(file);
-        pendingAttachment = { type: "image", imageBase64: res.pureBase64 };
-        document.getElementById("preview-thumb").src = res.dataUrl;
-        document.getElementById("preview-thumb").classList.remove("hidden");
-        document.getElementById("preview-doc-icon").classList.add("hidden");
-        document.getElementById("preview-title").textContent = file.name;
-        document.getElementById("preview-meta").textContent = `Foto terkompresi (~${res.sizeKB} KB)`;
-        document.getElementById("attachment-preview").classList.remove("hidden");
-      } catch (err) {
-        showToast("Gagal memproses foto.", "error");
-      }
-    });
-
-    document.getElementById("btn-pick-doc").addEventListener("click", () => {
-      document.getElementById("doc-title-input").value = "";
-      document.getElementById("doc-url-input").value = "";
-      document.getElementById("modal-doc-link").classList.remove("hidden");
-    });
-
-    document.getElementById("form-doc-link").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const title = document.getElementById("doc-title-input").value.trim();
-      const url = document.getElementById("doc-url-input").value.trim();
-      if (!url.startsWith("https://")) {
-        showToast("Tautan dokumen harus diawali https://", "warn");
-        return;
-      }
-      pendingAttachment = { type: "doc", documentTitle: title, documentUrl: url };
-      document.getElementById("preview-thumb").classList.add("hidden");
-      document.getElementById("preview-doc-icon").classList.remove("hidden");
-      document.getElementById("preview-title").textContent = title;
-      document.getElementById("preview-meta").textContent = url;
-      document.getElementById("attachment-preview").classList.remove("hidden");
-      closeModal("modal-doc-link");
-    });
-
-    document.getElementById("btn-clear-attachment").addEventListener("click", clearAttachment);
-
-    // Edit Kartu Digital
-    document.getElementById("btn-edit-card").addEventListener("click", () => {
-      if (!userProfile) return;
-      document.getElementById("edit-card-name").value = userProfile.fullName || "";
-      document.getElementById("edit-card-nisn").value = userProfile.nisnNip || "";
-      document.getElementById("modal-edit-card").classList.remove("hidden");
-    });
-
-    document.getElementById("form-edit-card").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const newName = document.getElementById("edit-card-name").value.trim();
-      const newNisn = document.getElementById("edit-card-nisn").value.trim();
-      if (!newName) return;
-
-      userProfile.fullName = newName;
-      userProfile.nisnNip = newNisn;
-      localStorage.setItem(PROFILE_CACHE_KEY, JSON.stringify(userProfile));
-      updateProfileUI();
-      renderDigitalCard();
-      closeModal("modal-edit-card");
-
-      if (currentUser) {
-        try {
-          await setDoc(doc(db, "chat_users", currentUser.uid), {
-            fullName: newName,
-            nisnNip: newNisn,
-            updatedAt: serverTimestamp()
-          }, { merge: true });
-          await syncPublicDirectory(userProfile);
-          showToast("Data kartu berhasil diperbarui!", "success");
-        } catch (err) {
-          showToast("Tersimpan lokal (akan sinkron saat online).", "warn");
+        async function loadOrSetupFirebaseUser(fbUser) {
+            try {
+                const snap = await getDoc(doc(db, 'chat_users', fbUser.uid));
+                if (snap.exists()) {
+                    const data = snap.data();
+                    currentUser = {
+                        authUid: fbUser.uid,
+                        directoryUserId: data.directoryUserId || generateUUID(),
+                        fullName: data.fullName || fbUser.displayName || "Pengguna SMANJO",
+                        role: data.role || "SISWA",
+                        className: data.className || "X-1",
+                        teacherCode: data.teacherCode || "",
+                        nisnNip: data.nisnNip || "",
+                        photoUrl: data.photoUrl || fbUser.photoURL || "",
+                        email: fbUser.email || ""
+                    };
+                    await syncUserToDirectory(currentUser);
+                    enterAppShell();
+                } else {
+                    pendingAuthUser = fbUser;
+                    openRoleSetupModal();
+                }
+            } catch (err) {
+                console.error(err);
+                showToast("Gagal memuat profil: " + err.message, "error");
+            }
         }
-      }
-    });
 
-    // Online / Offline indicator
-    function updateOnlineStatus() {
-      const offline = !navigator.onLine;
-      document.getElementById("offline-banner").classList.toggle("hidden", !offline);
-    }
-    window.addEventListener("online", updateOnlineStatus);
-    window.addEventListener("offline", updateOnlineStatus);
+        function openRoleSetupModal() {
+            const sel = document.getElementById('setup-class-select');
+            sel.innerHTML = CLASS_LIST.map(c => `<option value="${c}">${c}</option>`).join('');
+            selectSetupRole('SISWA');
+            document.getElementById('modal-role-setup').classList.remove('hidden');
+        }
 
-    // =========================================================
-    // 13. BOOTSTRAP
-    // =========================================================
-    initManifest();
-    applyTheme(localStorage.getItem("smanjo_theme") || "light");
-    updateOnlineStatus();
+        window.selectSetupRole = (role) => {
+            setupSelectedRole = role;
+            const btnS = document.getElementById('role-btn-siswa');
+            const btnG = document.getElementById('role-btn-guru');
+            const activeCls = "p-3.5 rounded-2xl border-2 border-smanjo-navy bg-smanjo-navy/5 text-smanjo-navy dark:text-white font-bold text-sm flex flex-col items-center gap-1.5";
+            const idleCls = "p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-700 text-slate-500 font-bold text-sm flex flex-col items-center gap-1.5";
+            btnS.className = role === 'SISWA' ? activeCls : idleCls;
+            btnG.className = role === 'GURU' ? activeCls : idleCls;
+            document.getElementById('setup-siswa-fields').classList.toggle('hidden', role !== 'SISWA');
+            document.getElementById('setup-guru-fields').classList.toggle('hidden', role !== 'GURU');
+        };
 
-    if (localStorage.getItem(PROFILE_CACHE_KEY)) {
-      document.getElementById("btn-offline-card").classList.remove("hidden");
-    }
+        window.submitRoleSetup = async () => {
+            if (!pendingAuthUser) return;
+            let className = "Semua Kelas";
+            let teacherCode = "";
 
-    getRedirectResult(auth).catch(() => {});
+            if (setupSelectedRole === 'SISWA') {
+                className = document.getElementById('setup-class-select').value;
+            } else {
+                const inputCode = document.getElementById('setup-teacher-code').value.trim();
+                let validCode = "SMANJO2026";
+                try {
+                    const cfgSnap = await getDoc(doc(db, 'settings', 'config'));
+                    if (cfgSnap.exists() && cfgSnap.data().teacherCode) {
+                        validCode = cfgSnap.data().teacherCode;
+                    }
+                } catch (e) { console.warn("Menggunakan kode fallback."); }
 
-    onAuthStateChanged(auth, (user) => {
-      if (user) {
-        loadOrOnboardProfile(user);
-      } else {
-        showView("view-login");
-      }
-    });
-  </script>
+                if (inputCode !== validCode) {
+                    showToast("Kode verifikasi guru tidak valid!", "error");
+                    return;
+                }
+                teacherCode = inputCode;
+            }
+
+            const directoryUserId = generateUUID();
+            const nisnNip = document.getElementById('setup-nisn').value.trim();
+            currentUser = {
+                authUid: pendingAuthUser.uid,
+                directoryUserId,
+                fullName: pendingAuthUser.displayName || "Pengguna SMANJO",
+                role: setupSelectedRole,
+                className,
+                teacherCode,
+                nisnNip,
+                photoUrl: pendingAuthUser.photoURL || "",
+                email: pendingAuthUser.email || ""
+            };
+
+            try {
+                await setDoc(doc(db, 'chat_users', currentUser.authUid), {
+                    directoryUserId: currentUser.directoryUserId,
+                    fullName: currentUser.fullName,
+                    role: currentUser.role,
+                    className: currentUser.className,
+                    teacherCode: currentUser.teacherCode,
+                    nisnNip: currentUser.nisnNip,
+                    photoUrl: currentUser.photoUrl
+                }, { merge: true });
+
+                await syncUserToDirectory(currentUser);
+                closeModal('modal-role-setup');
+                showToast("Profil berhasil disimpan!", "success");
+                enterAppShell();
+            } catch (err) {
+                showToast("Gagal menyimpan profil: " + err.message, "error");
+            }
+        };
+
+        async function syncUserToDirectory(userObj) {
+            await setDoc(doc(db, 'users', userObj.directoryUserId), {
+                userId: userObj.directoryUserId,
+                authUid: userObj.authUid,
+                name: userObj.fullName,
+                role: userObj.role,
+                className: userObj.className,
+                nisnNip: userObj.nisnNip || "",
+                photoUrl: userObj.photoUrl || "",
+                lastSeen: serverTimestamp()
+            }, { merge: true });
+        }
+
+        window.handleLogout = async () => {
+            if (unsubscribeMessages) unsubscribeMessages();
+            if (unsubscribeRoomMeta) unsubscribeRoomMeta();
+            if (unsubscribePrivateList) unsubscribePrivateList();
+            if (unsubscribeDirectory) unsubscribeDirectory();
+            currentUser = null;
+            activeRoom = null;
+            await signOut(auth);
+            showToast("Anda telah keluar.", "info");
+        };
+
+        // =========================================================================
+        // 4. UI RENDERING, ID CARD & PROFILE
+        // =========================================================================
+        function enterAppShell() {
+            localStorage.setItem('smanjo_offline_profile', JSON.stringify(currentUser));
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('app-shell').classList.remove('hidden');
+
+            renderUserUI();
+            renderGroupList();
+            initRealtimeListeners();
+            switchView('dashboard');
+        }
+
+        function renderUserUI() {
+            if (!currentUser) return;
+            const avatarFallback = `https://placehold.co/120x120/0D2B52/FFFFFF?text=${encodeURIComponent(currentUser.fullName.charAt(0))}`;
+            const photo = currentUser.photoUrl || avatarFallback;
+            const isGuru = currentUser.role === 'GURU';
+
+            // Dashboard
+            document.getElementById('dash-avatar').src = photo;
+            document.getElementById('dash-name').textContent = currentUser.fullName;
+            const dashRole = document.getElementById('dash-role-badge');
+            dashRole.textContent = currentUser.role;
+            dashRole.className = isGuru
+                ? "px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase tracking-wide bg-smanjo-gold text-smanjo-navyDark"
+                : "px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wide bg-smanjo-red text-white";
+            document.getElementById('dash-class-badge').textContent = currentUser.className;
+
+            // ID Card
+            document.getElementById('card-avatar').src = photo;
+            document.getElementById('card-name').textContent = currentUser.fullName;
+            document.getElementById('card-class').textContent = isGuru ? "Pendidik • Semua Kelas" : `Kelas ${currentUser.className}`;
+            document.getElementById('card-nisn').textContent = currentUser.nisnNip || "Belum diisi";
+            document.getElementById('card-uid-short').textContent = currentUser.directoryUserId.slice(0, 12);
+            const cardRole = document.getElementById('card-role-pill');
+            cardRole.textContent = currentUser.role;
+            cardRole.className = isGuru
+                ? "px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase bg-smanjo-gold text-smanjo-navyDark"
+                : "px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase bg-smanjo-red text-white";
+
+            // QR Code exact Android JSON format
+            const qrContainer = document.getElementById('qrcode-container');
+            qrContainer.innerHTML = '';
+            const qrPayload = JSON.stringify({
+                uid: currentUser.directoryUserId,
+                nisn: currentUser.nisnNip || "",
+                nama: currentUser.fullName,
+                kelas: currentUser.className
+            });
+            new QRCode(qrContainer, {
+                text: qrPayload,
+                width: 168,
+                height: 168,
+                colorDark: "#0D2B52",
+                colorLight: "#ffffff",
+                correctLevel: QRCode.CorrectLevel.M
+            });
+
+            // Profile View
+            document.getElementById('profile-avatar').src = photo;
+            document.getElementById('profile-email').textContent = currentUser.email || "Akun SMANJO";
+            document.getElementById('profile-role-badge').textContent = currentUser.role;
+            document.getElementById('profile-class-label').textContent = currentUser.className;
+            document.getElementById('input-profile-name').value = currentUser.fullName;
+            document.getElementById('input-profile-nisn').value = currentUser.nisnNip || "";
+        }
+
+        window.handleSaveProfile = async (e) => {
+            e.preventDefault();
+            const newName = document.getElementById('input-profile-name').value.trim();
+            const newNisn = document.getElementById('input-profile-nisn').value.trim();
+            if (!newName) return;
+
+            currentUser.fullName = newName;
+            currentUser.nisnNip = newNisn;
+            localStorage.setItem('smanjo_offline_profile', JSON.stringify(currentUser));
+
+            try {
+                await updateDoc(doc(db, 'chat_users', currentUser.authUid), {
+                    fullName: newName,
+                    nisnNip: newNisn
+                });
+                await syncUserToDirectory(currentUser);
+                renderUserUI();
+                showToast("Profil & Kartu Digital diperbarui!", "success");
+            } catch (err) {
+                renderUserUI();
+                showToast("Tersimpan lokal, gagal sinkron server: " + err.message, "error");
+            }
+        };
+
+        window.switchView = (viewName) => {
+            document.querySelectorAll('.app-view').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`view-${viewName}`).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                const active = btn.dataset.nav === viewName;
+                btn.className = active
+                    ? "nav-btn w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-bold bg-white/15 text-white shadow-sm transition"
+                    : "nav-btn w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/10 transition";
+            });
+
+            document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+                const active = btn.dataset.nav === viewName;
+                btn.className = active
+                    ? "mobile-nav-btn relative flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold text-smanjo-navy dark:text-smanjo-gold transition"
+                    : "mobile-nav-btn relative flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-medium text-slate-400 transition";
+            });
+        };
+
+        // =========================================================================
+        // 5. CHAT REAL-TIME (GRUP & PESAN PRIBADI + MODERASI + LAMPIRAN)
+        // =========================================================================
+        function initRealtimeListeners() {
+            if (!currentUser) return;
+
+            unsubscribeDirectory = onSnapshot(collection(db, 'users'), (snap) => {
+                directoryUsers = snap.docs.map(d => d.data());
+                renderDirectoryList();
+                renderPrivateChatList();
+            });
+
+            const qPriv = query(collection(db, 'private_chats'), where('participants', 'array-contains', currentUser.directoryUserId));
+            unsubscribePrivateList = onSnapshot(qPriv, (snap) => {
+                privateChatsCache = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+                    .sort((a, b) => (b.lastTimestamp?.toMillis?.() || 0) - (a.lastTimestamp?.toMillis?.() || 0));
+                renderPrivateChatList();
+
+                const unreadPriv = privateChatsCache.filter(c => c.lastSenderId && c.lastSenderId !== currentUser.directoryUserId).length;
+                updateUnreadBadges(unreadPriv);
+            });
+        }
+        window.renderPrivateChatList = () => {
+            const listEl = document.getElementById('chat-private-list');
+            if (!listEl || !currentUser) return;
+
+            const searchQ = (document.getElementById('private-search-input')?.value || '').toLowerCase().trim();
+
+            // 1. Peta cepat chat pribadi berdasarkan peerDirectoryUserId
+            const chatByPeerId = new Map();
+            privateChatsCache.forEach(c => {
+                const participants = Array.isArray(c.participants) ? c.participants : [];
+                const peerId = participants.find(id => id !== currentUser.directoryUserId);
+                if (!peerId) return;
+
+                const ts = c.lastTimestamp?.toMillis ? c.lastTimestamp.toMillis() : (Number(c.lastTimestamp) || 0);
+                const existing = chatByPeerId.get(peerId);
+                if (!existing || ts > existing.ts) {
+                    chatByPeerId.set(peerId, {
+                        chatId: c.id,
+                        peerId,
+                        name: (c.participantNames && c.participantNames[peerId]) || 'Pengguna',
+                        role: (c.participantRoles && c.participantRoles[peerId]) || '',
+                        className: (c.participantClasses && c.participantClasses[peerId]) || '',
+                        lastMessage: c.lastMessage || '',
+                        lastTimestamp: ts,
+                        lastSenderId: c.lastSenderId || ''
+                    });
+                }
+            });
+
+            // 2. Gabungkan users + private_chats lalu lakukan DEDUPLIKASI KETAT
+            const uniqueMap = new Map();
+
+            const upsertEntry = (entry) => {
+                // Jangan tampilkan akun diri sendiri
+                if (
+                    (entry.authUid && entry.authUid === currentUser.authUid) ||
+                    (entry.userId && entry.userId === currentUser.directoryUserId)
+                ) {
+                    return;
+                }
+
+                const normalizedName = (entry.name || '').toLowerCase().trim();
+                const primaryKey = entry.authUid || entry.userId || normalizedName;
+                if (!primaryKey) return;
+
+                // Cek apakah sudah ada entri dengan authUid, userId, atau nama yang sama persis
+                let matchedKey = primaryKey;
+                if (!uniqueMap.has(primaryKey) && normalizedName) {
+                    for (const [k, v] of uniqueMap.entries()) {
+                        if ((v.name || '').toLowerCase().trim() === normalizedName && (v.role || '') === (entry.role || '')) {
+                            matchedKey = k;
+                            break;
+                        }
+                    }
+                }
+
+                const existing = uniqueMap.get(matchedKey);
+                if (!existing) {
+                    uniqueMap.set(matchedKey, entry);
+                    return;
+                }
+
+                // Pertahankan data dengan lastTimestamp pesan paling baru (atau lastSeen terbaru)
+                const existingScore = existing.lastTimestamp || 0;
+                const incomingScore = entry.lastTimestamp || 0;
+                const existingSeen = existing.lastSeen || 0;
+                const incomingSeen = entry.lastSeen || 0;
+
+                const pickIncoming = incomingScore > existingScore || (incomingScore === existingScore && incomingSeen > existingSeen);
+                const winner = pickIncoming ? entry : existing;
+                const fallback = pickIncoming ? existing : entry;
+
+                uniqueMap.set(matchedKey, {
+                    userId: winner.userId || fallback.userId,
+                    authUid: winner.authUid || fallback.authUid,
+                    chatId: winner.chatId || fallback.chatId || '',
+                    name: winner.name || fallback.name,
+                    role: winner.role || fallback.role,
+                    className: winner.className || fallback.className,
+                    photoUrl: winner.photoUrl || fallback.photoUrl || '',
+                    lastMessage: winner.lastMessage || fallback.lastMessage || '',
+                    lastTimestamp: Math.max(existingScore, incomingScore),
+                    lastSeen: Math.max(existingSeen, incomingSeen)
+                });
+            };
+
+            // Masukkan semua pengguna dari direktori `users`
+            directoryUsers.forEach(u => {
+                const chatInfo = chatByPeerId.get(u.userId);
+                const seenMs = u.lastSeen?.toMillis ? u.lastSeen.toMillis() : 0;
+                upsertEntry({
+                    userId: u.userId,
+                    authUid: u.authUid || '',
+                    chatId: chatInfo?.chatId || '',
+                    name: u.name || chatInfo?.name || 'Pengguna',
+                    role: u.role || chatInfo?.role || '',
+                    className: u.className || chatInfo?.className || '',
+                    photoUrl: u.photoUrl || '',
+                    lastMessage: chatInfo?.lastMessage || '',
+                    lastTimestamp: chatInfo?.lastTimestamp || 0,
+                    lastSeen: seenMs
+                });
+            });
+
+            // Masukkan kontak dari `private_chats` yang mungkin belum ada di `users`
+            chatByPeerId.forEach(c => {
+                upsertEntry({
+                    userId: c.peerId,
+                    authUid: '',
+                    chatId: c.chatId,
+                    name: c.name,
+                    role: c.role,
+                    className: c.className,
+                    photoUrl: '',
+                    lastMessage: c.lastMessage,
+                    lastTimestamp: c.lastTimestamp,
+                    lastSeen: 0
+                });
+            });
+
+            // 3. Filter pencarian & urutkan: lastTimestamp terbaru di atas, sisanya urut abjad
+            const cleanList = Array.from(uniqueMap.values())
+                .filter(item => {
+                    if (!searchQ) return true;
+                    return (
+                        (item.name || '').toLowerCase().includes(searchQ) ||
+                        (item.className || '').toLowerCase().includes(searchQ) ||
+                        (item.role || '').toLowerCase().includes(searchQ)
+                    );
+                })
+                .sort((a, b) => {
+                    if (b.lastTimestamp !== a.lastTimestamp) return b.lastTimestamp - a.lastTimestamp;
+                    return (a.name || '').localeCompare(b.name || '', 'id');
+                });
+
+            if (!cleanList.length) {
+                listEl.innerHTML = `<div class="p-6 text-center text-xs text-slate-400">Tidak ada kontak ditemukan.</div>`;
+                return;
+            }
+
+            listEl.innerHTML = cleanList.map(item => {
+                const isGuru = item.role === 'GURU';
+                const badgeText = isGuru ? 'GURU' : (item.className || 'SISWA');
+                const badgeCls = isGuru
+                    ? 'bg-smanjo-gold/20 text-amber-700 dark:text-smanjo-gold border border-smanjo-gold/40'
+                    : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+                const avatarHtml = item.photoUrl
+                    ? `<img src="${escapeHtml(item.photoUrl)}" alt="${escapeHtml(item.name)}" class="w-11 h-11 rounded-full object-cover shrink-0 border border-slate-200 dark:border-slate-700" onerror="this.style.display='none'" />`
+                    : `<div class="w-11 h-11 rounded-full bg-smanjo-navy text-white font-bold flex items-center justify-center shrink-0 text-sm">${escapeHtml((item.name || 'U').slice(0, 2).toUpperCase())}</div>`;
+
+                const safeName = escapeHtml(item.name).replace(/'/g, "\\'");
+                const safeRole = escapeHtml(item.role).replace(/'/g, "\\'");
+                const safeClass = escapeHtml(item.className).replace(/'/g, "\\'");
+
+                return `
+                    <button onclick="openOrStartPrivateChat('${escapeHtml(item.userId)}', '${safeName}', '${safeRole}', '${safeClass}')" class="w-full p-3.5 flex items-center gap-3 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition text-left">
+                        ${avatarHtml}
+                        <div class="min-w-0 flex-1">
+                            <div class="flex items-center justify-between gap-2">
+                                <h4 class="font-bold text-sm text-slate-800 dark:text-white truncate">${escapeHtml(item.name)}</h4>
+                                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold shrink-0 ${badgeCls}">${escapeHtml(badgeText)}</span>
+                            </div>
+                            <div class="flex items-center justify-between gap-2 mt-0.5">
+                                <p class="text-xs text-slate-500 dark:text-slate-400 truncate">${escapeHtml(item.lastMessage || 'Ketuk untuk mulai chat pribadi')}</p>
+                                ${item.lastTimestamp ? `<span class="text-[10px] text-slate-400 shrink-0">${formatTime(item.lastTimestamp)}</span>` : ''}
+                            </div>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+        };
+
+        window.openOrStartPrivateChat = async (peerUserId, peerName, peerRole, peerClass) => {
+            if (!peerUserId || !currentUser) return;
+            const participants = [currentUser.directoryUserId, peerUserId].sort();
+            const chatId = participants.join('_');
+
+            const meta = {
+                participants,
+                participantNames: { [currentUser.directoryUserId]: currentUser.fullName, [peerUserId]: peerName },
+                participantRoles: { [currentUser.directoryUserId]: currentUser.role, [peerUserId]: peerRole },
+                participantClasses: { [currentUser.directoryUserId]: currentUser.className, [peerUserId]: peerClass }
+            };
+
+            try {
+                await setDoc(doc(db, 'private_chats', chatId), meta, { merge: true });
+                openChatRoom('private', chatId, peerName, `${peerRole} • ${peerClass}`);
+            } catch (err) {
+                showToast("Gagal membuka chat pribadi: " + err.message, "error");
+            }
+        };
+
+        window.closeMobileChatRoom = () => {
+            document.getElementById('chat-list-panel').classList.remove('hidden');
+            document.getElementById('chat-room-panel').classList.add('hidden');
+            document.getElementById('chat-room-panel').classList.remove('flex');
+        };
+
+        function renderPinnedBanner(meta) {
+            const banner = document.getElementById('pinned-banner');
+            if (meta && meta.pinnedText) {
+                document.getElementById('pinned-text').textContent = meta.pinnedText;
+                document.getElementById('pinned-by').textContent = meta.pinnedBy || 'Guru';
+                document.getElementById('btn-unpin').classList.toggle('hidden', currentUser.role !== 'GURU');
+                banner.classList.remove('hidden');
+            } else {
+                banner.classList.add('hidden');
+            }
+        }
+
+        async function markMessagesAsRead(type, roomId, msgs) {
+            const myId = type === 'group' ? currentUser.authUid : currentUser.directoryUserId;
+            for (const m of msgs) {
+                const sender = type === 'group' ? m.senderUid : m.senderId;
+                const readBy = Array.isArray(m.readBy) ? m.readBy : [];
+                if (sender !== myId && !readBy.includes(myId)) {
+                    const ref = type === 'group'
+                        ? doc(db, 'chat_rooms', roomId, 'messages', m.id)
+                        : doc(db, 'private_chats', roomId, 'messages', m.id);
+                    updateDoc(ref, { readBy: arrayUnion(myId) }).catch(() => {});
+                }
+            }
+        }
+
+        function renderMessages(msgs) {
+            const container = document.getElementById('chat-messages-container');
+            if (!msgs.length) {
+                container.innerHTML = `<div class="text-center text-xs text-slate-400 py-10">Belum ada pesan. Mulailah obrolan!</div>`;
+                return;
+            }
+
+            const isGroup = activeRoom.type === 'group';
+            const myId = isGroup ? currentUser.authUid : currentUser.directoryUserId;
+            const isGuru = currentUser.role === 'GURU';
+
+            container.innerHTML = msgs.map(m => {
+                const senderId = isGroup ? m.senderUid : m.senderId;
+                const isMine = senderId === myId;
+                const readBy = Array.isArray(m.readBy) ? m.readBy : [];
+                const isRead = readBy.length > 1;
+                const deleted = Boolean(m.isDeleted);
+
+                const checkIcon = isMine
+                    ? (isRead
+                        ? `<i class="fa-solid fa-check-double text-smanjo-read ml-1" title="Dibaca"></i>`
+                        : `<i class="fa-solid fa-check text-slate-300 ml-1" title="Terkirim"></i>`)
+                    : '';
+
+                const roleBadge = (isGroup && !isMine)
+                    ? `<span class="ml-1.5 px-1.5 py-0.5 rounded text-[9px] font-bold ${m.senderRole === 'GURU' ? 'bg-smanjo-gold/25 text-amber-700 dark:text-smanjo-gold' : 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300'}">${escapeHtml(m.senderRole || '')}</span>`
+                    : '';
+
+                const imgHtml = (!deleted && m.imageBase64)
+                    ? `<img src="data:image/jpeg;base64,${m.imageBase64}" onclick="openLightbox('data:image/jpeg;base64,${m.imageBase64}')" class="mt-1.5 max-w-[220px] rounded-xl cursor-pointer hover:opacity-90 border border-white/20" />`
+                    : '';
+
+                const docHtml = (!deleted && m.documentUrl)
+                    ? `<a href="${escapeHtml(m.documentUrl)}" target="_blank" rel="noopener noreferrer" class="mt-1.5 p-2.5 rounded-xl bg-black/10 dark:bg-white/10 flex items-center gap-2.5 hover:opacity-90 transition">
+                        <i class="fa-solid fa-file-pdf text-lg text-red-400 shrink-0"></i>
+                        <div class="min-w-0">
+                            <p class="text-xs font-bold truncate">${escapeHtml(m.documentTitle || 'Dokumen')}</p>
+                            <p class="text-[10px] opacity-75 truncate">Buka tautan dokumen</p>
+                        </div>
+                       </a>`
+                    : '';
+
+                const modHtml = (isGroup && isGuru && !deleted)
+                    ? `<div class="mt-1.5 pt-1.5 border-t ${isMine ? 'border-white/15' : 'border-slate-200 dark:border-slate-700'} flex items-center gap-3 text-[10px] opacity-80">
+                        <button onclick="handlePinMessage('${m.id}', '${escapeHtml((m.text || 'Lampiran').slice(0, 140)).replace(/'/g, "\\'")}')" class="hover:underline flex items-center gap-1"><i class="fa-solid fa-thumbtack"></i> Pin</button>
+                        <button onclick="handleDeleteMessage('${m.id}')" class="hover:underline text-red-400 flex items-center gap-1"><i class="fa-solid fa-trash"></i> Hapus</button>
+                       </div>`
+                    : '';
+
+                return `
+                    <div class="flex ${isMine ? 'justify-end' : 'justify-start'}">
+                        <div class="max-w-[82%] sm:max-w-[70%] rounded-2xl px-3.5 py-2.5 shadow-sm ${isMine ? 'bg-smanjo-navy text-white rounded-br-sm' : 'bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 border border-slate-200/70 dark:border-slate-700 rounded-bl-sm'}">
+                            ${!isMine && isGroup ? `<p class="text-[11px] font-bold mb-0.5 text-smanjo-navy dark:text-blue-300">${escapeHtml(m.senderName || 'Pengguna')}${roleBadge}</p>` : ''}
+                            <p class="text-xs sm:text-sm whitespace-pre-wrap break-words ${deleted ? 'italic opacity-60' : ''}">${escapeHtml(m.text || '')}</p>
+                            ${imgHtml}
+                            ${docHtml}
+                            <div class="flex items-center justify-end gap-1 mt-1 text-[10px] ${isMine ? 'text-slate-300' : 'text-slate-400'}">
+                                <span>${formatTime(m.timestamp)}</span>
+                                ${checkIcon}
+                            </div>
+                            ${modHtml}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            container.scrollTop = container.scrollHeight;
+        }
+
+        window.handleSendMessage = async (extraFields = {}) => {
+            if (!activeRoom) return;
+            const input = document.getElementById('chat-input');
+            const text = input.value.trim();
+            if (!text && !extraFields.imageBase64 && !extraFields.documentUrl) return;
+            if (text.length > 2000) {
+                showToast("Maksimal 2000 karakter.", "error");
+                return;
+            }
+
+            input.value = '';
+            updateCharCounter();
+
+            const isGroup = activeRoom.type === 'group';
+            try {
+                if (isGroup) {
+                    await addDoc(collection(db, 'chat_rooms', activeRoom.id, 'messages'), {
+                        senderUid: currentUser.authUid,
+                        senderName: currentUser.fullName,
+                        senderRole: currentUser.role,
+                        senderClass: currentUser.className,
+                        text,
+                        timestamp: serverTimestamp(),
+                        readBy: [currentUser.authUid],
+                        ...extraFields
+                    });
+                } else {
+                    await addDoc(collection(db, 'private_chats', activeRoom.id, 'messages'), {
+                        senderId: currentUser.directoryUserId,
+                        senderName: currentUser.fullName,
+                        text,
+                        timestamp: serverTimestamp(),
+                        readBy: [currentUser.directoryUserId],
+                        ...extraFields
+                    });
+                    await updateDoc(doc(db, 'private_chats', activeRoom.id), {
+                        lastSenderId: currentUser.directoryUserId,
+                        lastMessage: text || (extraFields.imageBase64 ? 'Foto' : 'Dokumen'),
+                        lastTimestamp: serverTimestamp()
+                    });
+                }
+            } catch (err) {
+                showToast("Gagal mengirim pesan: " + err.message, "error");
+            }
+        };
+
+        // Moderasi Guru
+        window.handleDeleteMessage = async (msgId) => {
+            if (!activeRoom || currentUser.role !== 'GURU') return;
+            try {
+                await updateDoc(doc(db, 'chat_rooms', activeRoom.id, 'messages', msgId), {
+                    isDeleted: true,
+                    text: "Pesan ini telah dihapus oleh Guru",
+                    imageBase64: "",
+                    documentTitle: "",
+                    documentUrl: ""
+                });
+                showToast("Pesan dihapus.", "info");
+            } catch (err) {
+                showToast("Gagal menghapus: " + err.message, "error");
+            }
+        };
+
+        window.handlePinMessage = async (msgId, textPreview) => {
+            if (!activeRoom || currentUser.role !== 'GURU') return;
+            try {
+                await setDoc(doc(db, 'chat_rooms', activeRoom.id), {
+                    pinnedText: textPreview,
+                    pinnedBy: currentUser.fullName,
+                    pinnedAt: serverTimestamp()
+                }, { merge: true });
+                showToast("Pengumuman disematkan!", "success");
+            } catch (err) {
+                showToast("Gagal menyematkan: " + err.message, "error");
+            }
+        };
+
+        window.handleUnpinMessage = async () => {
+            if (!activeRoom || currentUser.role !== 'GURU') return;
+            try {
+                await setDoc(doc(db, 'chat_rooms', activeRoom.id), {
+                    pinnedText: "",
+                    pinnedBy: ""
+                }, { merge: true });
+                showToast("Pin dilepas.", "info");
+            } catch (err) {
+                showToast("Gagal melepas pin: " + err.message, "error");
+            }
+        };
+
+        // Lampiran Foto & Dokumen
+        window.openAttachmentModal = () => {
+            document.getElementById('doc-attachment-form').classList.add('hidden');
+            document.getElementById('modal-attachment').classList.remove('hidden');
+        };
+
+        window.showDocInputForm = () => {
+            document.getElementById('doc-attachment-form').classList.remove('hidden');
+        };
+
+        window.handlePhotoSelected = (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                const img = new Image();
+                img.onload = () => {
+                    const canvas = document.createElement('canvas');
+                    const maxW = 720;
+                    const scale = Math.min(1, maxW / img.width);
+                    canvas.width = img.width * scale;
+                    canvas.height = img.height * scale;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                    const dataUrl = canvas.toDataURL('image/jpeg', 0.6);
+                    const base64 = dataUrl.split(',')[1];
+                    if (base64.length > 260000) {
+                        showToast("Ukuran foto terlalu besar setelah kompresi.", "error");
+                        return;
+                    }
+                    closeModal('modal-attachment');
+                    handleSendMessage({ imageBase64: base64 });
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+            e.target.value = '';
+        };
+
+        window.handleSendDocument = () => {
+            const title = document.getElementById('doc-title-input').value.trim();
+            const url = document.getElementById('doc-url-input').value.trim();
+            if (!title || !url.startsWith('https://')) {
+                showToast("Masukkan judul dan tautan https:// yang valid.", "error");
+                return;
+            }
+            document.getElementById('doc-title-input').value = '';
+            document.getElementById('doc-url-input').value = '';
+            closeModal('modal-attachment');
+            handleSendMessage({ documentTitle: title, documentUrl: url });
+        };
+
+        window.openLightbox = (src) => {
+            document.getElementById('lightbox-img').src = src;
+            document.getElementById('modal-lightbox').classList.remove('hidden');
+        };
+
+        // Direktori Pengguna & Pesan Pribadi
+        window.openUserDirectoryModal = () => {
+            document.getElementById('directory-search').value = '';
+            renderDirectoryList();
+            document.getElementById('modal-directory').classList.remove('hidden');
+        };
+
+        window.renderDirectoryList = () => {
+            const q = (document.getElementById('directory-search').value || '').toLowerCase();
+            const listEl = document.getElementById('directory-list');
+            const filtered = directoryUsers.filter(u =>
+                u.userId !== currentUser?.directoryUserId &&
+                ((u.name || '').toLowerCase().includes(q) || (u.className || '').toLowerCase().includes(q) || (u.role || '').toLowerCase().includes(q))
+            );
+
+            if (!filtered.length) {
+                listEl.innerHTML = `<p class="p-4 text-center text-xs text-slate-400">Tidak ada pengguna ditemukan.</p>`;
+                return;
+            }
+
+            listEl.innerHTML = filtered.map(u => `
+                <button onclick="startPrivateChat('${u.userId}')" class="w-full py-3 px-2 flex items-center justify-between gap-3 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-xl transition text-left">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-10 h-10 rounded-xl bg-smanjo-navy text-white font-bold flex items-center justify-center shrink-0">
+                            ${escapeHtml((u.name || 'U').charAt(0).toUpperCase())}
+                        </div>
+                        <div class="min-w-0">
+                            <p class="font-bold text-xs sm:text-sm truncate">${escapeHtml(u.name)}</p>
+                            <p class="text-[11px] text-slate-500">${escapeHtml(u.role)} • ${escapeHtml(u.className)}</p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-paper-plane text-xs text-smanjo-navy dark:text-smanjo-gold"></i>
+                </button>
+            `).join('');
+        };
+
+        window.startPrivateChat = async (peerUserId) => {
+            const peer = directoryUsers.find(u => u.userId === peerUserId);
+            if (!peer) return;
+            closeModal('modal-directory');
+
+            const participants = [currentUser.directoryUserId, peer.userId].sort();
+            const chatId = participants.join('_');
+
+            const meta = {
+                participants,
+                participantNames: { [currentUser.directoryUserId]: currentUser.fullName, [peer.userId]: peer.name },
+                participantRoles: { [currentUser.directoryUserId]: currentUser.role, [peer.userId]: peer.role },
+                participantClasses: { [currentUser.directoryUserId]: currentUser.className, [peer.userId]: peer.className }
+            };
+
+            try {
+                await setDoc(doc(db, 'private_chats', chatId), meta, { merge: true });
+                openChatRoom('private', chatId, peer.name, `${peer.role} • ${peer.className}`);
+            } catch (err) {
+                showToast("Gagal memulai chat pribadi: " + err.message, "error");
+            }
+        };
+
+        function updateCharCounter() {
+            const len = document.getElementById('chat-input').value.length;
+            const wrap = document.getElementById('char-counter-wrap');
+            document.getElementById('char-counter').textContent = len;
+            wrap.classList.toggle('hidden', len <= 1500);
+        }
+
+        document.getElementById('chat-input').addEventListener('input', updateCharCounter);
+        document.getElementById('chat-input').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                handleSendMessage();
+            }
+        });
+
+        initTheme();
+    </script>
 </body>
 </html>
