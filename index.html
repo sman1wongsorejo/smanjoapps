@@ -823,7 +823,6 @@
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
         import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
         import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, getFirestore, doc, getDoc, getDocs, setDoc, updateDoc, addDoc, collection, query, orderBy, limit, onSnapshot, serverTimestamp, arrayUnion, where } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-        import { getStorage, ref as storageRef, uploadString, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
 
         // =========================================================================
         // 1. KONFIGURASI FIREBASE PRODUKSI (smanjo-superapp)
@@ -848,7 +847,6 @@
         } catch (e) {
             db = getFirestore(app);
         }
-        const storage = getStorage(app);
 
         const CLASS_LIST = [
             "X-1", "X-2", "X-3", "X-4",
@@ -1102,6 +1100,12 @@
                 const snap = await getDoc(doc(db, 'chat_users', fbUser.uid));
                 if (snap.exists()) {
                     const data = snap.data();
+                    const serverPhoto = safePhotoUrl(data.photoUrl);
+                    const localSavedPhoto = safePhotoUrl(localStorage.getItem('smanjo_local_photo_' + fbUser.uid));
+                    const resolvedPhoto = serverPhoto.startsWith('data:image/')
+                        ? serverPhoto
+                        : (localSavedPhoto || safePhotoUrl(data.photoUrl || fbUser.photoURL));
+
                     currentUser = {
                         authUid: fbUser.uid,
                         directoryUserId: ensureValidDirectoryId(data.directoryUserId),
@@ -1110,7 +1114,7 @@
                         className: data.role === 'GURU' ? 'Semua Kelas' : safeStr(data.className || 'X-1', 32),
                         teacherCode: safeStr(data.teacherCode, 32),
                         nisnNip: safeStr(data.nisnNip, 32),
-                        photoUrl: safeStr(data.photoUrl || fbUser.photoURL, 512),
+                        photoUrl: resolvedPhoto,
                         email: safeStr(fbUser.email, 120)
                     };
                     await syncUserToDirectoryThrottled(currentUser);
@@ -1373,7 +1377,7 @@
                     const ctx = canvas.getContext('2d');
                     ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
 
-                    pendingProfilePhotoDataUrl = canvas.toDataURL('image/jpeg', 0.75);
+                    pendingProfilePhotoDataUrl = canvas.toDataURL('image/jpeg', 0.72);
                     document.getElementById('profile-avatar').src = pendingProfilePhotoDataUrl;
                     document.getElementById('profile-photo-status').classList.remove('hidden');
                     showToast("Pratinjau foto siap. Klik Simpan untuk menerapkan.", "info");
@@ -1402,25 +1406,18 @@
             saveBtn.disabled = true;
             saveBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin mr-2"></i>Menyimpan...';
 
-            let newPhotoUrl = currentUser.photoUrl || '';
-            let photoUploadFailed = false;
+            const prevUser = { ...currentUser };
+            const chosenPhoto = pendingProfilePhotoDataUrl;
+            const newPhotoUrl = chosenPhoto || currentUser.photoUrl || '';
 
-            if (pendingProfilePhotoDataUrl) {
+            if (chosenPhoto) {
                 try {
-                    const photoRef = storageRef(storage, `profile_photos/${currentUser.authUid}.jpg`);
-                    await uploadString(photoRef, pendingProfilePhotoDataUrl, 'data_url', {
-                        contentType: 'image/jpeg',
-                        cacheControl: 'public,max-age=86400'
-                    });
-                    const dlUrl = await getDownloadURL(photoRef);
-                    newPhotoUrl = safeStr(dlUrl, 512);
-                } catch (uploadErr) {
-                    console.warn("Firebase Storage upload gagal:", uploadErr);
-                    photoUploadFailed = true;
+                    localStorage.setItem('smanjo_local_photo_' + currentUser.authUid, chosenPhoto);
+                } catch (storageErr) {
+                    console.warn("Gagal simpan foto lokal:", storageErr);
                 }
             }
 
-            const prevUser = { ...currentUser };
             currentUser.fullName = newName;
             currentUser.nisnNip = newNisn;
             currentUser.className = selectedClass;
@@ -1434,16 +1431,32 @@
                 document.getElementById('profile-photo-status').classList.add('hidden');
                 renderUserUI();
                 renderGroupList();
-                if (photoUploadFailed) {
-                    showToast("Profil & kelas tersimpan, tapi upload foto gagal (cek Firebase Storage).", "info");
-                } else {
-                    showToast("Profil, kelas & Kartu Digital diperbarui!", "success");
-                }
+                showToast("Profil, foto, kelas & Kartu Digital diperbarui!", "success");
             } catch (err) {
-                currentUser = prevUser;
-                localStorage.setItem('smanjo_offline_profile', JSON.stringify(currentUser));
-                renderUserUI();
-                showToast("Gagal sinkron ke server: " + err.message, "error");
+                if (chosenPhoto && String(currentUser.photoUrl).startsWith('data:image/')) {
+                    try {
+                        currentUser.photoUrl = prevUser.photoUrl || '';
+                        await setDoc(doc(db, 'chat_users', currentUser.authUid), buildChatUserPayload(currentUser));
+                        await syncUserToDirectory(currentUser);
+                        currentUser.photoUrl = chosenPhoto;
+                        localStorage.setItem('smanjo_offline_profile', JSON.stringify(currentUser));
+                        pendingProfilePhotoDataUrl = null;
+                        document.getElementById('profile-photo-status').classList.add('hidden');
+                        renderUserUI();
+                        renderGroupList();
+                        showToast("Profil tersimpan! Foto profil aktif di perangkat ini.", "success");
+                    } catch (retryErr) {
+                        currentUser = prevUser;
+                        localStorage.setItem('smanjo_offline_profile', JSON.stringify(currentUser));
+                        renderUserUI();
+                        showToast("Gagal sinkron ke server: " + retryErr.message, "error");
+                    }
+                } else {
+                    currentUser = prevUser;
+                    localStorage.setItem('smanjo_offline_profile', JSON.stringify(currentUser));
+                    renderUserUI();
+                    showToast("Gagal sinkron ke server: " + err.message, "error");
+                }
             } finally {
                 saveBtn.disabled = false;
                 saveBtn.innerHTML = origHtml;
