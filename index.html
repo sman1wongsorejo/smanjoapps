@@ -727,7 +727,13 @@
         <div class="w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl p-5 shadow-2xl border border-slate-200 dark:border-slate-700 flex flex-col max-h-[82vh]">
             <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800 shrink-0">
                 <h3 class="font-display font-bold text-base text-slate-800 dark:text-white">Mulai Pesan Pribadi Baru</h3>
-                <button id="btn-close-new-private" type="button" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+                <div class="flex items-center gap-1.5">
+                    <button id="btn-refresh-directory" type="button" class="px-2.5 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold text-smanjo-navy dark:text-slate-200 flex items-center gap-1.5 transition" title="Segarkan Daftar Pengguna">
+                        <i class="fa-solid fa-rotate text-[11px]"></i>
+                        <span>Segarkan</span>
+                    </button>
+                    <button id="btn-close-new-private" type="button" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+                </div>
             </div>
             <div class="py-3 shrink-0">
                 <div class="relative">
@@ -816,7 +822,7 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
         import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-        import { getFirestore, doc, getDoc, setDoc, updateDoc, addDoc, collection, query, orderBy, limit, onSnapshot, serverTimestamp, arrayUnion, where } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+        import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, getFirestore, doc, getDoc, getDocs, setDoc, updateDoc, addDoc, collection, query, orderBy, limit, onSnapshot, serverTimestamp, arrayUnion, where } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
         import { getStorage, ref as storageRef, uploadString, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
 
         // =========================================================================
@@ -834,7 +840,14 @@
 
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
-        const db = getFirestore(app);
+        let db;
+        try {
+            db = initializeFirestore(app, {
+                localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() })
+            });
+        } catch (e) {
+            db = getFirestore(app);
+        }
         const storage = getStorage(app);
 
         const CLASS_LIST = [
@@ -843,15 +856,22 @@
             "XII-1", "XII-2", "XII-3", "XII-4"
         ];
 
+        const DIR_CACHE_KEY = 'smanjo_dir_cache_v1';
+        const DIR_CACHE_TTL_MS = 30 * 60 * 1000; // 30 menit
+        const DIR_SYNC_THROTTLE_MS = 6 * 60 * 60 * 1000; // 6 jam
+
         // State Aplikasi
         let currentUser = null;
         let activeRoom = null;
         let activeClassFilter = 'ALL';
+        let activeMessageLimit = 40;
+        let hasMoreMessages = false;
+        let isLoadingOlderMessages = false;
         let unsubscribeMessages = null;
         let unsubscribeRoomMeta = null;
         let unsubscribePrivateList = null;
-        let unsubscribeDirectory = null;
         let directoryUsers = [];
+        let isLoadingDirectory = false;
         let privateChatsCache = [];
         let setupSelectedRole = 'SISWA';
         let pendingAuthUser = null;
@@ -1045,13 +1065,34 @@
 
         async function handleGoogleSignIn() {
             const provider = new GoogleAuthProvider();
+            const isRealSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
             try {
                 await signInWithPopup(auth, provider);
             } catch (err) {
-                if (err.code === 'auth/popup-blocked' || err.code === 'auth/cancelled-popup-request' || /Safari/i.test(navigator.userAgent)) {
-                    await signInWithRedirect(auth, provider);
+                if (err.code === 'auth/unauthorized-domain') {
+                    const host = window.location.hostname || 'domain preview ini';
+                    showToast(
+                        `Login Google diblokir di "${host}". Buka melalui domain resmi (sman1wongsorejo.github.io) atau tambahkan domain ini di Firebase Console → Authentication → Authorized domains.`,
+                        "error"
+                    );
+                    return;
+                }
+                if (err.code === 'auth/popup-closed-by-user') {
+                    showToast("Login dibatalkan.", "info");
+                    return;
+                }
+                if (err.code === 'auth/popup-blocked' || err.code === 'auth/cancelled-popup-request' || isRealSafari) {
+                    try {
+                        await signInWithRedirect(auth, provider);
+                    } catch (redirectErr) {
+                        if (redirectErr.code === 'auth/unauthorized-domain') {
+                            showToast("Login Google hanya bisa dijalankan di domain resmi yang terdaftar di Firebase Authentication.", "error");
+                        } else {
+                            showToast("Gagal masuk: " + (redirectErr.message || redirectErr.code), "error");
+                        }
+                    }
                 } else {
-                    showToast("Gagal masuk: " + err.message, "error");
+                    showToast("Gagal masuk: " + (err.message || err.code), "error");
                 }
             }
         }
@@ -1072,7 +1113,7 @@
                         photoUrl: safeStr(data.photoUrl || fbUser.photoURL, 512),
                         email: safeStr(fbUser.email, 120)
                     };
-                    await syncUserToDirectory(currentUser);
+                    await syncUserToDirectoryThrottled(currentUser);
                     enterAppShell();
                 } else {
                     pendingAuthUser = fbUser;
@@ -1171,14 +1212,24 @@
         async function syncUserToDirectory(userObj) {
             const payload = buildDirectoryUserPayload(userObj);
             await setDoc(doc(db, 'users', payload.userId), payload);
+            try {
+                localStorage.setItem('smanjo_last_sync_' + userObj.authUid, String(Date.now()));
+            } catch (e) { /* abaikan */ }
+        }
+
+        async function syncUserToDirectoryThrottled(userObj) {
+            if (!userObj || !userObj.authUid) return;
+            const lastSync = Number(localStorage.getItem('smanjo_last_sync_' + userObj.authUid) || 0);
+            if (!lastSync || (Date.now() - lastSync) > DIR_SYNC_THROTTLE_MS) {
+                await syncUserToDirectory(userObj);
+            }
         }
 
         async function handleLogout() {
             closeModal('modal-settings');
-            if (unsubscribeMessages) unsubscribeMessages();
-            if (unsubscribeRoomMeta) unsubscribeRoomMeta();
-            if (unsubscribePrivateList) unsubscribePrivateList();
-            if (unsubscribeDirectory) unsubscribeDirectory();
+            if (unsubscribeMessages) { unsubscribeMessages(); unsubscribeMessages = null; }
+            if (unsubscribeRoomMeta) { unsubscribeRoomMeta(); unsubscribeRoomMeta = null; }
+            if (unsubscribePrivateList) { unsubscribePrivateList(); unsubscribePrivateList = null; }
             currentUser = null;
             activeRoom = null;
             await signOut(auth);
@@ -1187,6 +1238,8 @@
 
         // =========================================================================
         // 4. UI RENDERING, ID CARD & PROFILE
+        // =========================================================================
+        // 4. UI RENDERING, ID CARD, EDIT KELAS & UPLOAD FOTO PROFIL
         // =========================================================================
         function enterAppShell() {
             localStorage.setItem('smanjo_offline_profile', JSON.stringify(currentUser));
@@ -1276,46 +1329,54 @@
             document.getElementById('input-profile-name').value = currentUser.fullName;
             document.getElementById('input-profile-nisn').value = currentUser.nisnNip || "";
 
-            // Edit Kelas (Hanya tampil untuk SISWA)
+            // Dropdown Edit Kelas Khusus Siswa
             const classWrap = document.getElementById('profile-class-field-wrap');
-            const classSel = document.getElementById('input-profile-class');
-            if (classWrap && classSel) {
-                classSel.innerHTML = '';
-                CLASS_LIST.forEach(c => {
-                    const opt = document.createElement('option');
-                    opt.value = c;
-                    opt.textContent = c;
-                    classSel.appendChild(opt);
-                });
-                if (CLASS_LIST.includes(currentUser.className)) {
-                    classSel.value = currentUser.className;
+            const classSelect = document.getElementById('input-profile-class');
+            if (!isGuru) {
+                classWrap.classList.remove('hidden');
+                if (!classSelect.options.length) {
+                    CLASS_LIST.forEach(c => {
+                        const opt = document.createElement('option');
+                        opt.value = c;
+                        opt.textContent = c;
+                        classSelect.appendChild(opt);
+                    });
                 }
-                classWrap.classList.toggle('hidden', isGuru);
+                classSelect.value = CLASS_LIST.includes(currentUser.className) ? currentUser.className : CLASS_LIST[0];
+            } else {
+                classWrap.classList.add('hidden');
             }
         }
 
-        // Crop 1:1 (220x220) & kompres JPEG 0.75 saat memilih foto profil baru
         function handleProfilePhotoSelected(e) {
-            const file = e.target.files && e.target.files[0];
+            const file = e.target.files?.[0];
             if (!file) return;
+            if (!file.type.startsWith('image/')) {
+                showToast("Pilih file gambar (JPG/PNG/WebP).", "error");
+                e.target.value = '';
+                return;
+            }
+
             const reader = new FileReader();
             reader.onload = (ev) => {
                 const img = new Image();
                 img.onload = () => {
+                    // Crop persegi tengah 220x220 agar rapi & ringan
                     const size = 220;
+                    const minSide = Math.min(img.width, img.height);
+                    const sx = (img.width - minSide) / 2;
+                    const sy = (img.height - minSide) / 2;
+
                     const canvas = document.createElement('canvas');
                     canvas.width = size;
                     canvas.height = size;
                     const ctx = canvas.getContext('2d');
-
-                    const minDim = Math.min(img.width, img.height);
-                    const sx = (img.width - minDim) / 2;
-                    const sy = (img.height - minDim) / 2;
-                    ctx.drawImage(img, sx, sy, minDim, minDim, 0, 0, size, size);
+                    ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
 
                     pendingProfilePhotoDataUrl = canvas.toDataURL('image/jpeg', 0.75);
                     document.getElementById('profile-avatar').src = pendingProfilePhotoDataUrl;
                     document.getElementById('profile-photo-status').classList.remove('hidden');
+                    showToast("Pratinjau foto siap. Klik Simpan untuk menerapkan.", "info");
                 };
                 img.src = ev.target.result;
             };
@@ -1329,68 +1390,63 @@
 
             const newName = safeStr(document.getElementById('input-profile-name').value, 80);
             const newNisn = safeStr(document.getElementById('input-profile-nisn').value, 32);
+            const isGuru = currentUser.role === 'GURU';
+            const selectedClass = isGuru
+                ? 'Semua Kelas'
+                : safeStr(document.getElementById('input-profile-class').value || currentUser.className, 32);
+
             if (!newName) return;
 
-            const submitBtn = document.getElementById('btn-save-profile');
-            const originalBtnHtml = submitBtn.innerHTML;
-            submitBtn.disabled = true;
-            submitBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin mr-2"></i>Menyimpan & Mengunggah...';
+            const saveBtn = document.getElementById('btn-save-profile');
+            const origHtml = saveBtn.innerHTML;
+            saveBtn.disabled = true;
+            saveBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin mr-2"></i>Menyimpan...';
 
-            // Update kelas jika SISWA dan valid di CLASS_LIST
-            if (currentUser.role === 'SISWA') {
-                const selectedClass = document.getElementById('input-profile-class')?.value;
-                if (CLASS_LIST.includes(selectedClass)) {
-                    currentUser.className = selectedClass;
-                }
-            }
+            let newPhotoUrl = currentUser.photoUrl || '';
+            let photoUploadFailed = false;
 
-            currentUser.fullName = newName;
-            currentUser.nisnNip = newNisn;
-
-            const previousPhotoUrl = currentUser.photoUrl || "";
-            const chosenLocalPhoto = pendingProfilePhotoDataUrl;
-
-            // Upload foto profil baru jika dipilih (Firebase Storage -> fallback Base64)
-            if (chosenLocalPhoto) {
+            if (pendingProfilePhotoDataUrl) {
                 try {
                     const photoRef = storageRef(storage, `profile_photos/${currentUser.authUid}.jpg`);
-                    await uploadString(photoRef, chosenLocalPhoto, 'data_url', { contentType: 'image/jpeg' });
-                    currentUser.photoUrl = await getDownloadURL(photoRef);
-                } catch (storageErr) {
-                    console.warn("Firebase Storage fallback ke Base64:", storageErr);
-                    currentUser.photoUrl = chosenLocalPhoto;
+                    await uploadString(photoRef, pendingProfilePhotoDataUrl, 'data_url', {
+                        contentType: 'image/jpeg',
+                        cacheControl: 'public,max-age=86400'
+                    });
+                    const dlUrl = await getDownloadURL(photoRef);
+                    newPhotoUrl = safeStr(dlUrl, 512);
+                } catch (uploadErr) {
+                    console.warn("Firebase Storage upload gagal:", uploadErr);
+                    photoUploadFailed = true;
                 }
             }
 
+            const prevUser = { ...currentUser };
+            currentUser.fullName = newName;
+            currentUser.nisnNip = newNisn;
+            currentUser.className = selectedClass;
+            currentUser.photoUrl = newPhotoUrl;
+            localStorage.setItem('smanjo_offline_profile', JSON.stringify(currentUser));
+
             try {
-                // WAJIB BERURUTAN: simpan chat_users dulu lalu users
                 await setDoc(doc(db, 'chat_users', currentUser.authUid), buildChatUserPayload(currentUser));
                 await syncUserToDirectory(currentUser);
-                showToast("Profil, Kelas & Kartu Digital diperbarui!", "success");
-            } catch (err) {
-                // Retry otomatis jika Firestore menolak photoUrl Base64 (batas <= 512 karakter)
-                if (chosenLocalPhoto && String(currentUser.photoUrl).startsWith('data:image/')) {
-                    try {
-                        currentUser.photoUrl = previousPhotoUrl;
-                        await setDoc(doc(db, 'chat_users', currentUser.authUid), buildChatUserPayload(currentUser));
-                        await syncUserToDirectory(currentUser);
-                        // Tetap tampilkan foto baru secara lokal di perangkat ini
-                        currentUser.photoUrl = chosenLocalPhoto;
-                        showToast("Nama & kelas tersimpan. Naikkan batas photoUrl di Firestore Rules agar foto tersinkron ke server.", "info");
-                    } catch (retryErr) {
-                        showToast("Tersimpan lokal, gagal sinkron server: " + retryErr.message, "error");
-                    }
-                } else {
-                    showToast("Tersimpan lokal, gagal sinkron server: " + err.message, "error");
-                }
-            } finally {
                 pendingProfilePhotoDataUrl = null;
-                document.getElementById('profile-photo-status')?.classList.add('hidden');
-                localStorage.setItem('smanjo_offline_profile', JSON.stringify(currentUser));
+                document.getElementById('profile-photo-status').classList.add('hidden');
                 renderUserUI();
                 renderGroupList();
-                submitBtn.disabled = false;
-                submitBtn.innerHTML = originalBtnHtml;
+                if (photoUploadFailed) {
+                    showToast("Profil & kelas tersimpan, tapi upload foto gagal (cek Firebase Storage).", "info");
+                } else {
+                    showToast("Profil, kelas & Kartu Digital diperbarui!", "success");
+                }
+            } catch (err) {
+                currentUser = prevUser;
+                localStorage.setItem('smanjo_offline_profile', JSON.stringify(currentUser));
+                renderUserUI();
+                showToast("Gagal sinkron ke server: " + err.message, "error");
+            } finally {
+                saveBtn.disabled = false;
+                saveBtn.innerHTML = origHtml;
             }
         }
 
@@ -1398,28 +1454,94 @@
             document.querySelectorAll('.app-view').forEach(el => el.classList.add('hidden'));
             document.getElementById(`view-${viewName}`)?.classList.remove('hidden');
             if (viewName !== 'chat') {
-                // Jika keluar dari halaman chat, pastikan activeRoom di-reset agar pesan baru tetap memicu badge
                 if (unsubscribeMessages) { unsubscribeMessages(); unsubscribeMessages = null; }
                 if (unsubscribeRoomMeta) { unsubscribeRoomMeta(); unsubscribeRoomMeta = null; }
                 activeRoom = null;
             }
+            if (viewName === 'profile') {
+                pendingProfilePhotoDataUrl = null;
+                document.getElementById('profile-photo-status')?.classList.add('hidden');
+                renderUserUI();
+            }
         }
 
         // =========================================================================
-        // 5. CHAT REAL-TIME (GRUP KELAS, PESAN PRIBADI & ANTI-DUPLIKAT)
+        // 5. CHAT REAL-TIME (GRUP KELAS, PESAN PRIBADI & HEMAT QUOTA READS)
         // =========================================================================
+        function loadCachedDirectoryOnly() {
+            try {
+                const raw = localStorage.getItem(DIR_CACHE_KEY);
+                if (!raw) return false;
+                const parsed = JSON.parse(raw);
+                if (parsed && Array.isArray(parsed.users)) {
+                    directoryUsers = parsed.users;
+                    return (Date.now() - (Number(parsed.ts) || 0)) < DIR_CACHE_TTL_MS;
+                }
+            } catch (e) { /* abaikan */ }
+            return false;
+        }
+
+        async function loadDirectoryUsers(forceRefresh = false) {
+            if (!currentUser || isLoadingDirectory) return;
+
+            const cacheStillFresh = loadCachedDirectoryOnly();
+            if (cacheStillFresh && !forceRefresh && directoryUsers.length > 0) {
+                renderNewPrivateDirectoryList();
+                renderPrivateChatList();
+                return;
+            }
+
+            isLoadingDirectory = true;
+            const listEl = document.getElementById('new-private-user-list');
+            const refreshBtn = document.getElementById('btn-refresh-directory');
+            if (refreshBtn) refreshBtn.disabled = true;
+            if (listEl && !directoryUsers.length) {
+                listEl.innerHTML = '<div class="py-8 text-center text-xs text-slate-400"><i class="fa-solid fa-circle-notch fa-spin mr-1.5"></i>Memuat daftar pengguna...</div>';
+            }
+
+            try {
+                const snap = await getDocs(collection(db, 'users'));
+                directoryUsers = snap.docs.map(d => {
+                    const data = d.data();
+                    return {
+                        userId: data.userId || d.id,
+                        authUid: data.authUid || '',
+                        name: data.name || 'Pengguna',
+                        role: data.role || 'SISWA',
+                        className: data.className || '',
+                        photoUrl: data.photoUrl || '',
+                        lastSeenMs: data.lastSeen?.toMillis ? data.lastSeen.toMillis() : (Number(data.lastSeenMs) || 0)
+                    };
+                });
+
+                try {
+                    localStorage.setItem(DIR_CACHE_KEY, JSON.stringify({ ts: Date.now(), users: directoryUsers }));
+                } catch (e) { /* abaikan jika kuota localStorage penuh */ }
+
+                renderNewPrivateDirectoryList();
+                renderPrivateChatList();
+                if (forceRefresh) showToast("Daftar pengguna diperbarui.", "success");
+            } catch (err) {
+                console.error("loadDirectoryUsers error:", err);
+                showToast("Gagal memuat direktori: " + err.message, "error");
+            } finally {
+                isLoadingDirectory = false;
+                if (refreshBtn) refreshBtn.disabled = false;
+            }
+        }
+
         function initRealtimeListeners() {
             if (!currentUser) return;
 
-            if (unsubscribeDirectory) unsubscribeDirectory();
-            unsubscribeDirectory = onSnapshot(collection(db, 'users'), (snap) => {
-                directoryUsers = snap.docs.map(d => d.data());
-                renderPrivateChatList();
-                renderNewPrivateDirectoryList();
-            });
+            // Muat cache direktori lokal tanpa memicu Firestore Reads
+            loadCachedDirectoryOnly();
 
             if (unsubscribePrivateList) unsubscribePrivateList();
-            const qPriv = query(collection(db, 'private_chats'), where('participants', 'array-contains', currentUser.directoryUserId));
+            const qPriv = query(
+                collection(db, 'private_chats'),
+                where('participants', 'array-contains', currentUser.directoryUserId),
+                limit(40)
+            );
             unsubscribePrivateList = onSnapshot(qPriv, (snap) => {
                 privateChatsCache = snap.docs.map(d => ({ id: d.id, ...d.data() }))
                     .sort((a, b) => (b.lastTimestamp?.toMillis?.() || 0) - (a.lastTimestamp?.toMillis?.() || 0));
@@ -1556,7 +1678,7 @@
                 }
 
                 const existing = uniqueMap.get(matchedKey);
-                const seenMs = u.lastSeen?.toMillis ? u.lastSeen.toMillis() : 0;
+                const seenMs = u.lastSeen?.toMillis ? u.lastSeen.toMillis() : (Number(u.lastSeenMs) || 0);
                 if (!existing || seenMs > (existing._seenMs || 0)) {
                     uniqueMap.set(matchedKey, { ...u, _seenMs: seenMs });
                 }
@@ -1771,8 +1893,12 @@
         }
 
         function openChatRoom(type, id, title, subtitle, privateMeta = null, isPeerGuru = false, peerPhoto = '', latestTs = 0) {
-            if (unsubscribeMessages) unsubscribeMessages();
-            if (unsubscribeRoomMeta) unsubscribeRoomMeta();
+            if (unsubscribeMessages) { unsubscribeMessages(); unsubscribeMessages = null; }
+            if (unsubscribeRoomMeta) { unsubscribeRoomMeta(); unsubscribeRoomMeta = null; }
+
+            activeMessageLimit = 40;
+            hasMoreMessages = false;
+            isLoadingOlderMessages = false;
 
             activeRoom = { type, id, title, subtitle, privateMeta };
             document.getElementById('chat-empty-state').classList.add('hidden');
@@ -1813,25 +1939,34 @@
                 unsubscribeRoomMeta = onSnapshot(doc(db, 'chat_rooms', id), (snap) => {
                     renderPinnedBanner(snap.exists() ? snap.data() : null);
                 });
-                const qMsg = query(collection(db, 'chat_rooms', id, 'messages'), orderBy('timestamp', 'asc'), limit(150));
-                unsubscribeMessages = onSnapshot(qMsg, (snap) => {
-                    const msgs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-                    renderMessages(msgs);
-                    markMessagesAsRead('group', id, msgs);
-                });
             } else {
                 // Langsung hilangkan badge belum dibaca saat ruang chat pribadi dibuka
                 markChatReadLocal(id, latestTs);
+            }
 
-                const qMsg = query(collection(db, 'private_chats', id, 'messages'), orderBy('timestamp', 'asc'), limit(150));
-                unsubscribeMessages = onSnapshot(qMsg, (snap) => {
-                    const msgs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-                    renderMessages(msgs);
-                    markMessagesAsRead('private', id, msgs);
+            subscribeActiveRoomMessages();
+        }
+
+        function subscribeActiveRoomMessages() {
+            if (!activeRoom) return;
+            if (unsubscribeMessages) { unsubscribeMessages(); unsubscribeMessages = null; }
+
+            const { type, id } = activeRoom;
+            const colRef = type === 'group'
+                ? collection(db, 'chat_rooms', id, 'messages')
+                : collection(db, 'private_chats', id, 'messages');
+
+            const qMsg = query(colRef, orderBy('timestamp', 'desc'), limit(activeMessageLimit));
+            unsubscribeMessages = onSnapshot(qMsg, (snap) => {
+                hasMoreMessages = snap.docs.length >= activeMessageLimit;
+                const msgs = snap.docs.map(d => ({ id: d.id, ...d.data() })).reverse();
+                renderMessages(msgs);
+                markMessagesAsRead(type, id, msgs);
+                if (type === 'private') {
                     const newest = msgs.length ? (msgs[msgs.length - 1].timestamp?.toMillis?.() || Date.now()) : Date.now();
                     markChatReadLocal(id, newest);
-                });
-            }
+                }
+            });
         }
 
         function closeMobileChatRoom() {
@@ -1873,6 +2008,8 @@
 
         function renderMessages(msgs) {
             const container = document.getElementById('chat-messages-container');
+            const prevScrollHeight = container.scrollHeight;
+            const prevScrollTop = container.scrollTop;
             container.innerHTML = '';
 
             if (!msgs.length) {
@@ -1880,7 +2017,24 @@
                 empty.className = 'text-center text-xs text-slate-400 py-10';
                 empty.textContent = 'Belum ada pesan. Mulailah obrolan!';
                 container.appendChild(empty);
+                isLoadingOlderMessages = false;
                 return;
+            }
+
+            if (hasMoreMessages) {
+                const loadMoreWrap = document.createElement('div');
+                loadMoreWrap.className = 'flex justify-center pb-1';
+                const loadMoreBtn = document.createElement('button');
+                loadMoreBtn.type = 'button';
+                loadMoreBtn.className = 'px-3.5 py-1.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[11px] font-bold text-smanjo-navy dark:text-slate-200 shadow-sm hover:bg-slate-50 dark:hover:bg-slate-700 transition';
+                loadMoreBtn.innerHTML = '<i class="fa-solid fa-clock-rotate-left mr-1.5"></i>Muat pesan lebih lama';
+                loadMoreBtn.addEventListener('click', () => {
+                    isLoadingOlderMessages = true;
+                    activeMessageLimit += 40;
+                    subscribeActiveRoomMessages();
+                });
+                loadMoreWrap.appendChild(loadMoreBtn);
+                container.appendChild(loadMoreWrap);
             }
 
             const isGroup = activeRoom.type === 'group';
@@ -1904,7 +2058,6 @@
                         : 'bg-[#EDF2F7] dark:bg-slate-800 text-slate-800 dark:text-slate-100 rounded-tl-sm'
                 }`;
 
-                // Header pengirim (persis Android: tampilkan nama + pill GURU di bubble keluar/masuk)
                 const headerEl = document.createElement('div');
                 headerEl.className = 'flex items-center flex-wrap gap-1.5 mb-1';
                 const nameSpan = document.createElement('span');
@@ -1998,7 +2151,13 @@
                 container.appendChild(row);
             });
 
-            container.scrollTop = container.scrollHeight;
+            if (isLoadingOlderMessages) {
+                const newScrollHeight = container.scrollHeight;
+                container.scrollTop = Math.max(0, prevScrollTop + (newScrollHeight - prevScrollHeight));
+                isLoadingOlderMessages = false;
+            } else {
+                container.scrollTop = container.scrollHeight;
+            }
         }
 
         async function handleSendMessage(extraFields = {}) {
@@ -2213,11 +2372,14 @@
                 btn.addEventListener('click', () => setClassFilter(btn.dataset.filter));
             });
 
-            // Modal Mulai Pesan Pribadi Baru
+            // Modal Mulai Pesan Pribadi Baru (Lazy-load direktori dengan cache 30 menit)
             document.getElementById('btn-fab-new-private').addEventListener('click', () => {
                 document.getElementById('new-private-search-input').value = '';
-                renderNewPrivateDirectoryList();
                 document.getElementById('modal-new-private').classList.remove('hidden');
+                loadDirectoryUsers(false);
+            });
+            document.getElementById('btn-refresh-directory').addEventListener('click', () => {
+                loadDirectoryUsers(true);
             });
             document.getElementById('btn-close-new-private').addEventListener('click', () => closeModal('modal-new-private'));
             document.getElementById('new-private-search-input').addEventListener('input', renderNewPrivateDirectoryList);
