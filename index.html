@@ -643,12 +643,27 @@
 
             <div class="p-5 sm:p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
                 <div class="flex items-center gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
-                    <img id="profile-avatar" src="https://placehold.co/100x100/0D2B52/FFFFFF?text=S" alt="Avatar" class="w-16 h-16 rounded-2xl object-cover border-2 border-smanjo-gold shadow" />
-                    <div class="min-w-0">
+                    <!-- Avatar dengan Overlay Kamera untuk Upload Foto Profil -->
+                    <label for="input-profile-photo" class="relative group cursor-pointer shrink-0" title="Ganti Foto Profil">
+                        <img id="profile-avatar" src="https://placehold.co/100x100/0D2B52/FFFFFF?text=S" alt="Avatar" class="w-16 h-16 rounded-2xl object-cover border-2 border-smanjo-gold shadow transition group-hover:opacity-90" />
+                        <span class="absolute -bottom-1.5 -right-1.5 w-7 h-7 rounded-full bg-smanjo-navy text-white border-2 border-white dark:border-slate-900 flex items-center justify-center shadow-md group-hover:bg-smanjo-navyLight transition">
+                            <i class="fa-solid fa-camera text-[11px]"></i>
+                        </span>
+                    </label>
+                    <input id="input-profile-photo" type="file" accept="image/*" class="hidden" />
+
+                    <div class="min-w-0 flex-1">
                         <p id="profile-email" class="text-xs text-slate-500 dark:text-slate-400 truncate">-</p>
-                        <div class="flex items-center gap-2 mt-1.5">
+                        <div class="flex items-center flex-wrap gap-2 mt-1.5">
                             <span id="profile-role-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-smanjo-navy text-white">SISWA</span>
                             <span id="profile-class-label" class="text-xs font-semibold text-slate-600 dark:text-slate-300">-</span>
+                        </div>
+                        <div class="flex items-center flex-wrap gap-2 mt-2">
+                            <label for="input-profile-photo" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-[11px] font-bold text-smanjo-navy dark:text-slate-200 cursor-pointer transition">
+                                <i class="fa-solid fa-camera text-[10px]"></i>
+                                <span>Ganti Foto</span>
+                            </label>
+                            <span id="profile-photo-status" class="hidden text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">Foto baru dipilih • Klik Simpan</span>
                         </div>
                     </div>
                 </div>
@@ -658,11 +673,19 @@
                         <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">Nama Lengkap</label>
                         <input id="input-profile-name" type="text" maxlength="80" required class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-smanjo-navy" />
                     </div>
+
+                    <!-- Edit Kelas Khusus Siswa -->
+                    <div id="profile-class-field-wrap" class="hidden">
+                        <label for="input-profile-class" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">Kelas</label>
+                        <select id="input-profile-class" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-smanjo-navy"></select>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Mengubah kelas akan otomatis memindahkan akses Grup Kelas Anda.</p>
+                    </div>
+
                     <div>
                         <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">NISN (Siswa) / NIP (Guru)</label>
                         <input id="input-profile-nisn" type="text" maxlength="32" placeholder="Contoh: 0081234567" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-smanjo-navy" />
                     </div>
-                    <button type="submit" class="w-full py-3 rounded-2xl bg-smanjo-navy hover:bg-smanjo-navyLight text-white font-bold text-sm shadow-md transition active:scale-[0.98]">
+                    <button id="btn-save-profile" type="submit" class="w-full py-3 rounded-2xl bg-smanjo-navy hover:bg-smanjo-navyLight text-white font-bold text-sm shadow-md transition active:scale-[0.98] disabled:opacity-60">
                         <i class="fa-solid fa-floppy-disk mr-2"></i>Simpan & Sinkronkan Profil
                     </button>
                 </form>
@@ -794,6 +817,7 @@
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
         import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
         import { getFirestore, doc, getDoc, setDoc, updateDoc, addDoc, collection, query, orderBy, limit, onSnapshot, serverTimestamp, arrayUnion, where } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+        import { getStorage, ref as storageRef, uploadString, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
 
         // =========================================================================
         // 1. KONFIGURASI FIREBASE PRODUKSI (smanjo-superapp)
@@ -811,6 +835,7 @@
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
         const db = getFirestore(app);
+        const storage = getStorage(app);
 
         const CLASS_LIST = [
             "X-1", "X-2", "X-3", "X-4",
@@ -830,6 +855,7 @@
         let privateChatsCache = [];
         let setupSelectedRole = 'SISWA';
         let pendingAuthUser = null;
+        let pendingProfilePhotoDataUrl = null;
 
         // =========================================================================
         // 2. SANITASI ZERO-TRUST, LOCAL READ TRACKER & UTILITIES
@@ -837,6 +863,14 @@
         function safeStr(val, maxLen) {
             const s = (val == null ? '' : String(val)).trim();
             return maxLen ? s.slice(0, maxLen) : s;
+        }
+
+        function safePhotoUrl(url) {
+            const s = (url == null ? '' : String(url)).trim();
+            if (s.startsWith('data:image/')) {
+                return s.slice(0, 100000);
+            }
+            return safeStr(s, 512);
         }
 
         function generateUUID() {
@@ -867,7 +901,7 @@
                 className: userObj.role === 'GURU' ? 'Semua Kelas' : safeStr(userObj.className || 'X-1', 32),
                 teacherCode: userObj.role === 'GURU' ? safeStr(userObj.teacherCode, 32) : '',
                 nisnNip: safeStr(userObj.nisnNip, 32),
-                photoUrl: safeStr(userObj.photoUrl, 512),
+                photoUrl: safePhotoUrl(userObj.photoUrl),
                 updatedAt: serverTimestamp()
             };
         }
@@ -881,7 +915,7 @@
                 role: userObj.role === 'GURU' ? 'GURU' : 'SISWA',
                 className: userObj.role === 'GURU' ? 'Semua Kelas' : safeStr(userObj.className || 'X-1', 32),
                 nisnNip: safeStr(userObj.nisnNip, 32),
-                photoUrl: safeStr(userObj.photoUrl, 512),
+                photoUrl: safePhotoUrl(userObj.photoUrl),
                 lastSeen: serverTimestamp()
             };
         }
@@ -1235,32 +1269,128 @@
             });
 
             // Profile View
-            document.getElementById('profile-avatar').src = photo;
+            document.getElementById('profile-avatar').src = pendingProfilePhotoDataUrl || photo;
             document.getElementById('profile-email').textContent = currentUser.email || "Akun SMANJO";
             document.getElementById('profile-role-badge').textContent = currentUser.role;
             document.getElementById('profile-class-label').textContent = currentUser.className;
             document.getElementById('input-profile-name').value = currentUser.fullName;
             document.getElementById('input-profile-nisn').value = currentUser.nisnNip || "";
+
+            // Edit Kelas (Hanya tampil untuk SISWA)
+            const classWrap = document.getElementById('profile-class-field-wrap');
+            const classSel = document.getElementById('input-profile-class');
+            if (classWrap && classSel) {
+                classSel.innerHTML = '';
+                CLASS_LIST.forEach(c => {
+                    const opt = document.createElement('option');
+                    opt.value = c;
+                    opt.textContent = c;
+                    classSel.appendChild(opt);
+                });
+                if (CLASS_LIST.includes(currentUser.className)) {
+                    classSel.value = currentUser.className;
+                }
+                classWrap.classList.toggle('hidden', isGuru);
+            }
+        }
+
+        // Crop 1:1 (220x220) & kompres JPEG 0.75 saat memilih foto profil baru
+        function handleProfilePhotoSelected(e) {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                const img = new Image();
+                img.onload = () => {
+                    const size = 220;
+                    const canvas = document.createElement('canvas');
+                    canvas.width = size;
+                    canvas.height = size;
+                    const ctx = canvas.getContext('2d');
+
+                    const minDim = Math.min(img.width, img.height);
+                    const sx = (img.width - minDim) / 2;
+                    const sy = (img.height - minDim) / 2;
+                    ctx.drawImage(img, sx, sy, minDim, minDim, 0, 0, size, size);
+
+                    pendingProfilePhotoDataUrl = canvas.toDataURL('image/jpeg', 0.75);
+                    document.getElementById('profile-avatar').src = pendingProfilePhotoDataUrl;
+                    document.getElementById('profile-photo-status').classList.remove('hidden');
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+            e.target.value = '';
         }
 
         async function handleSaveProfile(e) {
             e.preventDefault();
+            if (!currentUser) return;
+
             const newName = safeStr(document.getElementById('input-profile-name').value, 80);
             const newNisn = safeStr(document.getElementById('input-profile-nisn').value, 32);
             if (!newName) return;
 
+            const submitBtn = document.getElementById('btn-save-profile');
+            const originalBtnHtml = submitBtn.innerHTML;
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin mr-2"></i>Menyimpan & Mengunggah...';
+
+            // Update kelas jika SISWA dan valid di CLASS_LIST
+            if (currentUser.role === 'SISWA') {
+                const selectedClass = document.getElementById('input-profile-class')?.value;
+                if (CLASS_LIST.includes(selectedClass)) {
+                    currentUser.className = selectedClass;
+                }
+            }
+
             currentUser.fullName = newName;
             currentUser.nisnNip = newNisn;
-            localStorage.setItem('smanjo_offline_profile', JSON.stringify(currentUser));
+
+            const previousPhotoUrl = currentUser.photoUrl || "";
+            const chosenLocalPhoto = pendingProfilePhotoDataUrl;
+
+            // Upload foto profil baru jika dipilih (Firebase Storage -> fallback Base64)
+            if (chosenLocalPhoto) {
+                try {
+                    const photoRef = storageRef(storage, `profile_photos/${currentUser.authUid}.jpg`);
+                    await uploadString(photoRef, chosenLocalPhoto, 'data_url', { contentType: 'image/jpeg' });
+                    currentUser.photoUrl = await getDownloadURL(photoRef);
+                } catch (storageErr) {
+                    console.warn("Firebase Storage fallback ke Base64:", storageErr);
+                    currentUser.photoUrl = chosenLocalPhoto;
+                }
+            }
 
             try {
+                // WAJIB BERURUTAN: simpan chat_users dulu lalu users
                 await setDoc(doc(db, 'chat_users', currentUser.authUid), buildChatUserPayload(currentUser));
                 await syncUserToDirectory(currentUser);
-                renderUserUI();
-                showToast("Profil & Kartu Digital diperbarui!", "success");
+                showToast("Profil, Kelas & Kartu Digital diperbarui!", "success");
             } catch (err) {
+                // Retry otomatis jika Firestore menolak photoUrl Base64 (batas <= 512 karakter)
+                if (chosenLocalPhoto && String(currentUser.photoUrl).startsWith('data:image/')) {
+                    try {
+                        currentUser.photoUrl = previousPhotoUrl;
+                        await setDoc(doc(db, 'chat_users', currentUser.authUid), buildChatUserPayload(currentUser));
+                        await syncUserToDirectory(currentUser);
+                        // Tetap tampilkan foto baru secara lokal di perangkat ini
+                        currentUser.photoUrl = chosenLocalPhoto;
+                        showToast("Nama & kelas tersimpan. Naikkan batas photoUrl di Firestore Rules agar foto tersinkron ke server.", "info");
+                    } catch (retryErr) {
+                        showToast("Tersimpan lokal, gagal sinkron server: " + retryErr.message, "error");
+                    }
+                } else {
+                    showToast("Tersimpan lokal, gagal sinkron server: " + err.message, "error");
+                }
+            } finally {
+                pendingProfilePhotoDataUrl = null;
+                document.getElementById('profile-photo-status')?.classList.add('hidden');
+                localStorage.setItem('smanjo_offline_profile', JSON.stringify(currentUser));
                 renderUserUI();
-                showToast("Tersimpan lokal, gagal sinkron server: " + err.message, "error");
+                renderGroupList();
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnHtml;
             }
         }
 
@@ -2062,6 +2192,7 @@
             document.getElementById('btn-card-edit-profile').addEventListener('click', () => switchView('profile'));
             document.getElementById('btn-profile-back').addEventListener('click', () => switchView('dashboard'));
             document.getElementById('btn-logout-profile').addEventListener('click', handleLogout);
+            document.getElementById('input-profile-photo').addEventListener('change', handleProfilePhotoSelected);
             document.getElementById('form-edit-profile').addEventListener('submit', handleSaveProfile);
 
             // Diskusi Kelas Top Bar & Tabs
