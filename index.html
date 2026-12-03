@@ -891,6 +891,12 @@
             return safeStr(s, 512);
         }
 
+        function safeRemotePhotoUrl(url) {
+            const s = (url == null ? '' : String(url)).trim();
+            if (s.startsWith('data:image/')) return '';
+            return safeStr(s, 512);
+        }
+
         function generateUUID() {
             let id = '';
             if (crypto.randomUUID) {
@@ -910,7 +916,10 @@
         }
 
         // Exact 9 field sesuai isValidChatUser di Firestore Rules
-        function buildChatUserPayload(userObj) {
+        function buildChatUserPayload(userObj, photoOverride) {
+            const resolvedPhoto = photoOverride !== undefined
+                ? safePhotoUrl(photoOverride)
+                : safeRemotePhotoUrl(userObj.remotePhotoUrl || userObj.photoUrl);
             return {
                 userId: safeStr(userObj.authUid, 128),
                 directoryUserId: ensureValidDirectoryId(userObj.directoryUserId),
@@ -919,13 +928,16 @@
                 className: userObj.role === 'GURU' ? 'Semua Kelas' : safeStr(userObj.className || 'X-1', 32),
                 teacherCode: userObj.role === 'GURU' ? safeStr(userObj.teacherCode, 32) : '',
                 nisnNip: safeStr(userObj.nisnNip, 32),
-                photoUrl: safePhotoUrl(userObj.photoUrl),
+                photoUrl: resolvedPhoto,
                 updatedAt: serverTimestamp()
             };
         }
 
         // Exact field sesuai isValidDirectoryUser di Firestore Rules
-        function buildDirectoryUserPayload(userObj) {
+        function buildDirectoryUserPayload(userObj, photoOverride) {
+            const resolvedPhoto = photoOverride !== undefined
+                ? safePhotoUrl(photoOverride)
+                : safeRemotePhotoUrl(userObj.remotePhotoUrl || userObj.photoUrl);
             return {
                 userId: ensureValidDirectoryId(userObj.directoryUserId),
                 authUid: safeStr(userObj.authUid, 128),
@@ -933,7 +945,7 @@
                 role: userObj.role === 'GURU' ? 'GURU' : 'SISWA',
                 className: userObj.role === 'GURU' ? 'Semua Kelas' : safeStr(userObj.className || 'X-1', 32),
                 nisnNip: safeStr(userObj.nisnNip, 32),
-                photoUrl: safePhotoUrl(userObj.photoUrl),
+                photoUrl: resolvedPhoto,
                 lastSeen: serverTimestamp()
             };
         }
@@ -1101,10 +1113,11 @@
                 if (snap.exists()) {
                     const data = snap.data();
                     const serverPhoto = safePhotoUrl(data.photoUrl);
+                    const remotePhotoUrl = safeRemotePhotoUrl(data.photoUrl || fbUser.photoURL);
                     const localSavedPhoto = safePhotoUrl(localStorage.getItem('smanjo_local_photo_' + fbUser.uid));
                     const resolvedPhoto = serverPhoto.startsWith('data:image/')
                         ? serverPhoto
-                        : (localSavedPhoto || safePhotoUrl(data.photoUrl || fbUser.photoURL));
+                        : (localSavedPhoto || remotePhotoUrl);
 
                     currentUser = {
                         authUid: fbUser.uid,
@@ -1115,9 +1128,14 @@
                         teacherCode: safeStr(data.teacherCode, 32),
                         nisnNip: safeStr(data.nisnNip, 32),
                         photoUrl: resolvedPhoto,
+                        remotePhotoUrl: remotePhotoUrl,
                         email: safeStr(fbUser.email, 120)
                     };
-                    await syncUserToDirectoryThrottled(currentUser);
+                    try {
+                        await syncUserToDirectoryThrottled(currentUser);
+                    } catch (syncErr) {
+                        console.warn("Sinkronisasi direktori dilewati:", syncErr);
+                    }
                     enterAppShell();
                 } else {
                     pendingAuthUser = fbUser;
@@ -1125,6 +1143,16 @@
                 }
             } catch (err) {
                 console.error(err);
+                try {
+                    const cached = JSON.parse(localStorage.getItem('smanjo_offline_profile') || 'null');
+                    if (cached && cached.authUid === fbUser.uid) {
+                        currentUser = cached;
+                        enterAppShell();
+                        showToast("Mode offline/cache: profil dimuat dari penyimpanan lokal.", "info");
+                        return;
+                    }
+                } catch (cacheErr) { /* abaikan */ }
+                document.getElementById('login-screen').classList.remove('hidden');
                 showToast("Gagal memuat profil: " + err.message, "error");
             }
         }
@@ -1181,6 +1209,7 @@
 
             const directoryUserId = generateUUID();
             const nisnNip = safeStr(document.getElementById('setup-nisn').value, 32);
+            const remotePhotoUrl = safeRemotePhotoUrl(pendingAuthUser.photoURL);
             currentUser = {
                 authUid: pendingAuthUser.uid,
                 directoryUserId,
@@ -1189,7 +1218,8 @@
                 className,
                 teacherCode,
                 nisnNip,
-                photoUrl: safeStr(pendingAuthUser.photoURL, 512),
+                photoUrl: remotePhotoUrl,
+                remotePhotoUrl: remotePhotoUrl,
                 email: safeStr(pendingAuthUser.email, 120)
             };
 
@@ -1213,8 +1243,8 @@
             }
         }
 
-        async function syncUserToDirectory(userObj) {
-            const payload = buildDirectoryUserPayload(userObj);
+        async function syncUserToDirectory(userObj, photoOverride) {
+            const payload = buildDirectoryUserPayload(userObj, photoOverride);
             await setDoc(doc(db, 'users', payload.userId), payload);
             try {
                 localStorage.setItem('smanjo_last_sync_' + userObj.authUid, String(Date.now()));
@@ -1425,19 +1455,23 @@
             localStorage.setItem('smanjo_offline_profile', JSON.stringify(currentUser));
 
             try {
-                await setDoc(doc(db, 'chat_users', currentUser.authUid), buildChatUserPayload(currentUser));
-                await syncUserToDirectory(currentUser);
+                if (chosenPhoto) {
+                    await setDoc(doc(db, 'chat_users', currentUser.authUid), buildChatUserPayload(currentUser, chosenPhoto));
+                    await syncUserToDirectory(currentUser, chosenPhoto);
+                } else {
+                    await setDoc(doc(db, 'chat_users', currentUser.authUid), buildChatUserPayload(currentUser));
+                    await syncUserToDirectory(currentUser);
+                }
                 pendingProfilePhotoDataUrl = null;
                 document.getElementById('profile-photo-status').classList.add('hidden');
                 renderUserUI();
                 renderGroupList();
                 showToast("Profil, foto, kelas & Kartu Digital diperbarui!", "success");
             } catch (err) {
-                if (chosenPhoto && String(currentUser.photoUrl).startsWith('data:image/')) {
+                if (chosenPhoto) {
                     try {
-                        currentUser.photoUrl = prevUser.photoUrl || '';
-                        await setDoc(doc(db, 'chat_users', currentUser.authUid), buildChatUserPayload(currentUser));
-                        await syncUserToDirectory(currentUser);
+                        await setDoc(doc(db, 'chat_users', currentUser.authUid), buildChatUserPayload(currentUser, currentUser.remotePhotoUrl || ''));
+                        await syncUserToDirectory(currentUser, currentUser.remotePhotoUrl || '');
                         currentUser.photoUrl = chosenPhoto;
                         localStorage.setItem('smanjo_offline_profile', JSON.stringify(currentUser));
                         pendingProfilePhotoDataUrl = null;
