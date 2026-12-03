@@ -6,6 +6,7 @@
     <title>SMANJO Super App — Portal Digital SMAN 1 Wongsorejo</title>
 
     <!-- PWA & iOS Full-Screen Meta Tags -->
+    <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="SMANJO" />
@@ -831,7 +832,7 @@
                     <div class="flex items-center gap-2">
                         <div class="relative flex-1">
                             <i class="fa-brands fa-youtube absolute left-3.5 top-1/2 -translate-y-1/2 text-smanjo-red text-sm pointer-events-none"></i>
-                            <input id="yt-search-input" type="text" maxlength="120" placeholder="Cari video pelajaran, materi, atau musik..." class="w-full pl-9 pr-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-smanjo-navy dark:focus:ring-smanjo-gold" />
+                            <input id="yt-search-input" type="text" maxlength="120" placeholder="Kata kunci atau link/ID video YouTube..." class="w-full pl-9 pr-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-smanjo-navy dark:focus:ring-smanjo-gold" />
                         </div>
                         <button id="btn-yt-search" type="button" class="px-4 py-2.5 rounded-xl bg-smanjo-navy hover:bg-smanjo-navyLight text-white text-xs font-bold shrink-0 shadow transition active:scale-95">
                             <i class="fa-solid fa-magnifying-glass mr-1"></i>Cari
@@ -852,20 +853,25 @@
                 <!-- Frame Pencarian / Pemutar YouTube -->
                 <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
                     <div class="px-4 py-2.5 bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200/70 dark:border-slate-800 flex items-center justify-between gap-2">
-                        <span id="yt-active-label" class="text-[11px] font-bold text-slate-600 dark:text-slate-300 truncate">Hasil: Materi SMA</span>
-                        <a id="yt-external-link" href="https://m.youtube.com/results?search_query=Materi+SMA" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-smanjo-navy dark:text-smanjo-gold hover:underline shrink-0">
-                            Buka di Tab Baru <i class="fa-solid fa-arrow-up-right-from-square ml-0.5 text-[10px]"></i>
+                        <span id="yt-active-label" class="text-[11px] font-bold text-slate-600 dark:text-slate-300 truncate">Pencarian: Materi SMA</span>
+                        <a id="yt-external-link" href="https://m.youtube.com/results?search_query=Materi+SMA" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-smanjo-red text-white text-[11px] font-bold hover:opacity-90 shrink-0 transition">
+                            Lihat Hasil di YouTube <i class="fa-solid fa-arrow-up-right-from-square ml-0.5 text-[10px]"></i>
                         </a>
                     </div>
                     <div class="w-full aspect-video bg-slate-950">
                         <iframe
                             id="yt-search-frame"
-                            src="https://www.youtube.com/embed?listType=search&list=Materi%20SMA"
-                            title="Pencarian Video YouTube SMANJO"
+                            src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+                            title="Pemutar Video YouTube SMANJO"
                             class="w-full h-full border-0"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
                             allowfullscreen
                         ></iframe>
+                    </div>
+                    <div class="px-4 py-2.5 bg-slate-50/80 dark:bg-slate-900 border-t border-slate-200/60 dark:border-slate-800 flex items-center justify-between gap-2">
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400">
+                            Klik <b>Lihat Hasil di YouTube</b> untuk mencari video, lalu tempel link/ID video ke kolom cari untuk memutar di sini.
+                        </p>
                     </div>
                 </div>
             </div>
@@ -1471,8 +1477,6 @@
         }
 
         // =========================================================================
-        // 4. UI RENDERING, ID CARD & PROFILE
-        // =========================================================================
         // 4. UI RENDERING, ID CARD, EDIT KELAS & UPLOAD FOTO PROFIL
         // =========================================================================
         function enterAppShell() {
@@ -1493,7 +1497,6 @@
             const photo = currentUser.photoUrl || avatarFallback;
             const isGuru = currentUser.role === 'GURU';
 
-            // Chat User Profile Card (di tab Grup Kelas)
             const chatCard = document.getElementById('chat-user-card');
             chatCard.className = isGuru
                 ? 'p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-smanjo-gold/70 shadow-sm flex items-center gap-3'
@@ -1563,7 +1566,6 @@
             document.getElementById('input-profile-name').value = currentUser.fullName;
             document.getElementById('input-profile-nisn').value = currentUser.nisnNip || "";
 
-            // Dropdown Edit Kelas Khusus Siswa
             const classWrap = document.getElementById('profile-class-field-wrap');
             const classSelect = document.getElementById('input-profile-class');
             if (!isGuru) {
@@ -1595,7 +1597,6 @@
             reader.onload = (ev) => {
                 const img = new Image();
                 img.onload = () => {
-                    // Crop persegi tengah 220x220 agar rapi & ringan
                     const size = 220;
                     const minSide = Math.min(img.width, img.height);
                     const sx = (img.width - minSide) / 2;
@@ -2046,9 +2047,23 @@
             });
         }
 
+        function extractYouTubeVideoId(input) {
+            const s = safeStr(input, 300);
+            if (!s) return '';
+            if (/^[a-zA-Z0-9_-]{11}$/.test(s)) return s;
+            const patterns = [
+                /(?:youtube\.com\/watch\?.*v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/shorts\/)([a-zA-Z0-9_-]{11})/i
+            ];
+            for (const rx of patterns) {
+                const m = s.match(rx);
+                if (m && m[1]) return m[1];
+            }
+            return '';
+        }
+
         function searchYouTube(rawQuery) {
             pauseHtml5Media();
-            const q = safeStr(rawQuery, 120) || 'Materi SMA';
+            const q = safeStr(rawQuery, 300) || 'Materi SMA';
             const inputEl = document.getElementById('yt-search-input');
             if (inputEl && inputEl.value.trim() !== q) {
                 inputEl.value = q;
@@ -2061,19 +2076,24 @@
                     : 'yt-chip-btn px-3 py-1 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 shrink-0 transition';
             });
 
-            const encoded = encodeURIComponent(q);
+            const videoId = extractYouTubeVideoId(q);
+            const searchTerm = videoId ? 'video pembelajaran SMA' : q;
+            const encoded = encodeURIComponent(searchTerm);
             const frame = document.getElementById('yt-search-frame');
             const extLink = document.getElementById('yt-external-link');
             const labelEl = document.getElementById('yt-active-label');
 
-            if (frame) {
-                frame.src = `https://www.youtube.com/embed?listType=search&list=${encoded}`;
+            if (videoId && frame) {
+                frame.src = `https://www.youtube.com/embed/${encodeURIComponent(videoId)}?autoplay=1`;
             }
             if (extLink) {
-                extLink.href = `https://m.youtube.com/results?search_query=${encoded}`;
+                extLink.href = `https://m.youtube.com/results?search_query=${encodeURIComponent(q)}`;
             }
             if (labelEl) {
-                labelEl.textContent = `Hasil: ${q}`;
+                labelEl.textContent = videoId ? `Memutar Video: ${videoId}` : `Pencarian: ${q}`;
+            }
+            if (!videoId && extLink && rawQuery && rawQuery.trim() !== 'Materi SMA') {
+                extLink.click();
             }
         }
 
@@ -2145,7 +2165,6 @@
         function initRealtimeListeners() {
             if (!currentUser) return;
 
-            // Muat cache direktori lokal tanpa memicu Firestore Reads
             loadCachedDirectoryOnly();
 
             if (unsubscribePrivateList) unsubscribePrivateList();
@@ -2158,7 +2177,6 @@
                 privateChatsCache = snap.docs.map(d => ({ id: d.id, ...d.data() }))
                     .sort((a, b) => (b.lastTimestamp?.toMillis?.() || 0) - (a.lastTimestamp?.toMillis?.() || 0));
 
-                // Jika ruang chat pribadi sedang aktif terbuka, langsung tandai terbaca
                 if (activeRoom && activeRoom.type === 'private') {
                     const activeDoc = privateChatsCache.find(c => c.id === activeRoom.id);
                     if (activeDoc) {
@@ -2268,7 +2286,6 @@
             });
         }
 
-        // Deduplikasi direktori pengguna (digunakan oleh Pesan Pribadi & Modal Chat Baru)
         function getDeduplicatedDirectory() {
             const uniqueMap = new Map();
             directoryUsers.forEach(u => {
@@ -2308,7 +2325,6 @@
                 if (u && u.userId) dirById.set(u.userId, u);
             });
 
-            // Deduplikasi ketat percakapan pribadi yang sudah ada
             const uniqueChats = new Map();
             privateChatsCache.forEach(c => {
                 const participants = Array.isArray(c.participants) ? c.participants : [];
@@ -2357,7 +2373,6 @@
                 btn.type = 'button';
                 btn.className = 'w-full p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow hover:border-smanjo-navy/30 transition active:scale-[0.99] flex items-center gap-3 text-left';
 
-                // Avatar bulat (oranye amber untuk Guru, navy untuk Siswa)
                 const avatar = document.createElement('div');
                 avatar.className = `w-11 h-11 rounded-full ${isGuru ? 'bg-smanjo-amber' : 'bg-smanjo-navy'} text-white font-bold flex items-center justify-center shrink-0 text-sm overflow-hidden`;
                 if (item.photoUrl) {
@@ -2482,7 +2497,6 @@
             });
         }
 
-        // JANGAN menulis ke private_chats/{chatId} di sini (Rules mewajibkan lastMessage >= 1 karakter)
         function openOrStartPrivateChat(peerUserId, peerName, peerRole, peerClass, peerPhoto = '', latestTs = 0) {
             if (!peerUserId || !currentUser) return;
             const myId = ensureValidDirectoryId(currentUser.directoryUserId);
@@ -2520,7 +2534,6 @@
             document.getElementById('pinned-banner').classList.add('hidden');
             document.getElementById('chat-input').placeholder = type === 'private' ? 'Tulis pesan pribadi...' : 'Tulis pesan...';
 
-            // Header avatar
             const iconEl = document.getElementById('active-room-icon');
             iconEl.innerHTML = '';
             if (type === 'group') {
@@ -2552,7 +2565,6 @@
                     renderPinnedBanner(snap.exists() ? snap.data() : null);
                 });
             } else {
-                // Langsung hilangkan badge belum dibaca saat ruang chat pribadi dibuka
                 markChatReadLocal(id, latestTs);
             }
 
@@ -2824,7 +2836,6 @@
             }
         }
 
-        // Moderasi Guru
         async function handleDeleteMessage(msgId) {
             if (!activeRoom || currentUser.role !== 'GURU') return;
             try {
@@ -2869,7 +2880,6 @@
             }
         }
 
-        // Lampiran Foto & Dokumen
         function openAttachmentModal() {
             document.getElementById('doc-attachment-form').classList.add('hidden');
             document.getElementById('modal-attachment').classList.remove('hidden');
@@ -2933,12 +2943,10 @@
         // 6. BINDING SELURUH EVENT LISTENER (100% BEBAS INLINE ONCLICK)
         // =========================================================================
         function bindEvents() {
-            // Login & Theme
             document.getElementById('btn-theme-login').addEventListener('click', toggleTheme);
             document.getElementById('btn-google-login').addEventListener('click', handleGoogleSignIn);
             document.getElementById('btn-offline-card').addEventListener('click', openOfflineCardOnly);
 
-            // Beranda Navigation & Settings Modal
             document.getElementById('btn-open-chat-home').addEventListener('click', () => {
                 switchView('chat');
                 switchChatTab('group');
@@ -2959,7 +2967,6 @@
             });
             document.getElementById('btn-settings-logout').addEventListener('click', handleLogout);
 
-            // Card & Profile Back Buttons
             document.getElementById('btn-card-back').addEventListener('click', () => switchView('dashboard'));
             document.getElementById('btn-card-edit-profile').addEventListener('click', () => switchView('profile'));
             document.getElementById('btn-profile-back').addEventListener('click', () => switchView('dashboard'));
@@ -2967,7 +2974,6 @@
             document.getElementById('input-profile-photo').addEventListener('change', handleProfilePhotoSelected);
             document.getElementById('form-edit-profile').addEventListener('submit', handleSaveProfile);
 
-            // Diskusi Kelas Top Bar & Tabs
             document.getElementById('btn-chat-home').addEventListener('click', () => switchView('dashboard'));
             document.getElementById('btn-chat-bell').addEventListener('click', () => switchChatTab('private'));
             document.getElementById('btn-chat-edit-profile').addEventListener('click', () => switchView('profile'));
@@ -2977,7 +2983,6 @@
             document.getElementById('tab-group').addEventListener('click', () => switchChatTab('group'));
             document.getElementById('tab-private').addEventListener('click', () => switchChatTab('private'));
 
-            // Ruang Umum & Filter Kelas Guru
             document.getElementById('btn-ruang-umum').addEventListener('click', () => {
                 openChatRoom('group', 'ruang_umum', 'Ruang Umum SMANJO', 'Forum diskusi terbuka SMAN 1 Wongsorejo');
             });
@@ -2985,7 +2990,6 @@
                 btn.addEventListener('click', () => setClassFilter(btn.dataset.filter));
             });
 
-            // Modal Mulai Pesan Pribadi Baru (Lazy-load direktori dengan cache 30 menit)
             document.getElementById('btn-fab-new-private').addEventListener('click', () => {
                 document.getElementById('new-private-search-input').value = '';
                 document.getElementById('modal-new-private').classList.remove('hidden');
@@ -2997,12 +3001,10 @@
             document.getElementById('btn-close-new-private').addEventListener('click', () => closeModal('modal-new-private'));
             document.getElementById('new-private-search-input').addEventListener('input', renderNewPrivateDirectoryList);
 
-            // Role Setup Modal
             document.getElementById('role-btn-siswa').addEventListener('click', () => selectSetupRole('SISWA'));
             document.getElementById('role-btn-guru').addEventListener('click', () => selectSetupRole('GURU'));
             document.getElementById('btn-submit-role').addEventListener('click', submitRoleSetup);
 
-            // Chat Room Controls
             document.getElementById('btn-chat-back').addEventListener('click', closeMobileChatRoom);
             document.getElementById('btn-unpin').addEventListener('click', handleUnpinMessage);
             document.getElementById('btn-send-message').addEventListener('click', () => handleSendMessage());
@@ -3016,7 +3018,6 @@
                 }
             });
 
-            // Attachment Modal & Lightbox
             document.getElementById('btn-open-attachment').addEventListener('click', openAttachmentModal);
             document.getElementById('btn-close-attachment').addEventListener('click', () => closeModal('modal-attachment'));
             document.getElementById('btn-show-doc-form').addEventListener('click', () => {
@@ -3026,7 +3027,6 @@
             document.getElementById('btn-send-doc').addEventListener('click', handleSendDocument);
             document.getElementById('modal-lightbox').addEventListener('click', () => closeModal('modal-lightbox'));
 
-            // SMANJO Media Controls
             document.getElementById('btn-media-back').addEventListener('click', () => switchView('dashboard'));
             document.getElementById('btn-media-refresh').addEventListener('click', () => fetchMediaCatalog(true));
             document.getElementById('media-tab-btn-streaming').addEventListener('click', () => switchMediaSubTab('streaming'));
