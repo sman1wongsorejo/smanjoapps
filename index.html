@@ -240,10 +240,10 @@
             <!-- Section Header -->
             <div class="flex items-center justify-between pt-1">
                 <h2 class="font-display font-bold text-sm sm:text-base text-slate-700 dark:text-slate-200">Layanan Digital Utama</h2>
-                <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-300">8 Layanan</span>
+                <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-300">9 Layanan</span>
             </div>
 
-            <!-- 2 Full-Width Primary Service Cards -->
+            <!-- 3 Full-Width Primary Service Cards -->
             <div class="space-y-3">
                 <!-- 1. Diskusi Kelas -->
                 <button id="btn-open-chat-home" type="button" class="w-full text-left p-4 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-teal-400/50 transition active:scale-[0.99] flex items-center gap-3.5">
@@ -276,6 +276,23 @@
                         <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2">Kartu Pelajar & Guru SMAN 1 Wongsorejo • Offline + QR</p>
                     </div>
                     <div class="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 text-smanjo-navy dark:text-slate-300 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-arrow-right text-sm"></i>
+                    </div>
+                </button>
+
+                <!-- 3. SMANJO Media -->
+                <button id="btn-open-media-home" type="button" class="w-full text-left p-4 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-amber-400/60 transition active:scale-[0.99] flex items-center gap-3.5">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-smanjo-amber via-amber-500 to-smanjo-red text-white flex items-center justify-center text-xl shadow-sm shrink-0">
+                        <i class="fa-solid fa-circle-play"></i>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <div class="flex items-center flex-wrap gap-2">
+                            <h3 class="font-display font-extrabold text-sm sm:text-base text-slate-800 dark:text-white">SMANJO Media</h3>
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold tracking-wide bg-amber-50 dark:bg-amber-900/40 text-amber-800 dark:text-smanjo-gold border border-amber-200/80 dark:border-amber-700/60">STREAMING • LOKAL • YOUTUBE</span>
+                        </div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2">Pemutar audio &amp; video sekolah, file HP, serta pencarian YouTube</p>
+                    </div>
+                    <div class="w-9 h-9 rounded-full bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-smanjo-gold flex items-center justify-center shrink-0">
                         <i class="fa-solid fa-arrow-right text-sm"></i>
                     </div>
                 </button>
@@ -698,6 +715,161 @@
                 </button>
             </div>
         </section>
+
+        <!-- ==================== VIEW 5: SMANJO MEDIA (STREAMING • LOKAL • YOUTUBE) ==================== -->
+        <section id="view-media" class="app-view hidden w-full max-w-2xl mx-auto px-4 pt-safe pb-12 space-y-4">
+            <!-- Top Bar SMANJO Media -->
+            <header class="bg-white dark:bg-slate-900 rounded-3xl p-3.5 border border-slate-200/80 dark:border-slate-800 shadow-sm flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <button id="btn-media-back" type="button" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center justify-center text-slate-700 dark:text-slate-200 shrink-0 transition active:scale-95" aria-label="Kembali ke Beranda">
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                    <div class="min-w-0">
+                        <h2 class="font-display font-extrabold text-base sm:text-lg text-slate-800 dark:text-white leading-tight truncate">SMANJO Media</h2>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Streaming Sekolah • File HP • YouTube</p>
+                    </div>
+                </div>
+                <button id="btn-media-refresh" type="button" class="px-3 h-9 rounded-xl bg-amber-50 dark:bg-amber-900/30 hover:bg-amber-100 dark:hover:bg-amber-900/50 text-amber-800 dark:text-smanjo-gold border border-amber-200/80 dark:border-amber-700/60 text-xs font-bold flex items-center gap-1.5 shrink-0 transition active:scale-95" title="Segarkan Katalog Streaming">
+                    <i class="fa-solid fa-rotate text-[11px]"></i>
+                    <span>Segarkan</span>
+                </button>
+            </header>
+
+            <!-- 3 Tab Bar -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-1 border border-slate-200/80 dark:border-slate-800 shadow-sm grid grid-cols-3 gap-1">
+                <button id="media-tab-btn-streaming" type="button" class="media-tab-btn py-2.5 px-2 rounded-xl text-xs font-extrabold bg-smanjo-navy text-white shadow-sm flex items-center justify-center gap-1.5 transition truncate">
+                    <i class="fa-solid fa-tower-broadcast text-[11px]"></i>
+                    <span>Streaming Sekolah</span>
+                </button>
+                <button id="media-tab-btn-local" type="button" class="media-tab-btn py-2.5 px-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center gap-1.5 transition truncate">
+                    <i class="fa-solid fa-folder-open text-[11px]"></i>
+                    <span>File HP Saya</span>
+                </button>
+                <button id="media-tab-btn-youtube" type="button" class="media-tab-btn py-2.5 px-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center gap-1.5 transition truncate">
+                    <i class="fa-brands fa-youtube text-xs text-smanjo-red"></i>
+                    <span>Cari YouTube</span>
+                </button>
+            </div>
+
+            <!-- HTML5 Media Stage (Untuk Tab Streaming Sekolah & File HP Saya) -->
+            <div id="media-html5-stage" class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
+                <div class="smart-card-pattern px-4 py-3 text-white flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                        <span id="media-now-badge" class="inline-block px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase bg-smanjo-gold text-smanjo-navyDark mb-1">SIAP DIPUTAR</span>
+                        <h3 id="media-now-title" class="font-display font-extrabold text-sm truncate">Pilih Audio atau Video</h3>
+                        <p id="media-now-subtitle" class="text-[11px] text-slate-200/90 truncate">Ketuk salah satu item di bawah untuk memulai pemutaran</p>
+                    </div>
+                    <button id="btn-media-fullscreen" type="button" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 text-white flex items-center justify-center shrink-0 transition active:scale-95" title="Layar Penuh Video" aria-label="Layar Penuh">
+                        <i class="fa-solid fa-expand text-xs"></i>
+                    </button>
+                </div>
+
+                <div class="p-4 space-y-3">
+                    <!-- Video Player Container -->
+                    <div id="media-video-wrap" class="hidden rounded-2xl overflow-hidden bg-black aspect-video border border-slate-200 dark:border-slate-800">
+                        <video id="media-video-player" controls playsinline preload="metadata" class="w-full h-full object-contain bg-black"></video>
+                    </div>
+
+                    <!-- Audio Player Container -->
+                    <div id="media-audio-wrap" class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-smanjo-navy text-smanjo-gold flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-music text-sm"></i>
+                        </div>
+                        <audio id="media-audio-player" controls preload="metadata" class="w-full h-9"></audio>
+                    </div>
+
+                    <!-- Playback Speed Selector -->
+                    <div class="flex items-center justify-between gap-2 pt-1">
+                        <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400">Kecepatan Putar:</span>
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" data-speed="1" class="media-speed-btn px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-smanjo-navy text-white transition">1x</button>
+                            <button type="button" data-speed="1.25" class="media-speed-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">1.25x</button>
+                            <button type="button" data-speed="1.5" class="media-speed-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">1.5x</button>
+                            <button type="button" data-speed="2" class="media-speed-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">2x</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 1 PANEL: STREAMING SEKOLAH -->
+            <div id="media-tab-streaming" class="space-y-3">
+                <div class="flex items-center justify-between px-1">
+                    <h4 class="font-display font-bold text-xs sm:text-sm text-slate-700 dark:text-slate-200">Katalog Streaming Sekolah</h4>
+                    <span id="media-catalog-status" class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Memuat katalog...</span>
+                </div>
+                <div id="media-streaming-list" class="space-y-2.5"></div>
+            </div>
+
+            <!-- TAB 2 PANEL: FILE HP SAYA -->
+            <div id="media-tab-local" class="hidden space-y-3">
+                <div class="p-4 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <div>
+                            <h4 class="font-display font-extrabold text-sm text-slate-800 dark:text-white">Putar Audio &amp; Video dari Perangkat</h4>
+                            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Diputar langsung secara lokal tanpa mengunggah file ke server.</p>
+                        </div>
+                        <label for="media-local-file-input" class="cursor-pointer px-3.5 py-2.5 rounded-2xl bg-smanjo-navy hover:bg-smanjo-navyLight text-white text-xs font-bold flex items-center gap-1.5 shrink-0 shadow transition active:scale-95">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>Pilih File</span>
+                        </label>
+                        <input id="media-local-file-input" type="file" accept="audio/*,video/*" multiple class="hidden" />
+                    </div>
+                </div>
+
+                <div id="media-local-list" class="space-y-2.5">
+                    <div class="p-8 rounded-3xl bg-white dark:bg-slate-900 border border-dashed border-slate-300 dark:border-slate-700 text-center text-slate-400 space-y-1.5">
+                        <i class="fa-solid fa-file-audio text-2xl opacity-60"></i>
+                        <p class="text-xs font-semibold">Belum ada file lokal dipilih pada sesi ini.</p>
+                        <p class="text-[11px]">Klik <b>Pilih File</b> untuk memutar MP3, M4A, atau MP4 dari HP Anda.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3 PANEL: CARI YOUTUBE -->
+            <div id="media-tab-youtube" class="hidden space-y-3">
+                <div class="p-4 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-3">
+                    <div class="flex items-center gap-2">
+                        <div class="relative flex-1">
+                            <i class="fa-brands fa-youtube absolute left-3.5 top-1/2 -translate-y-1/2 text-smanjo-red text-sm pointer-events-none"></i>
+                            <input id="yt-search-input" type="text" maxlength="120" placeholder="Cari video pelajaran, materi, atau musik..." class="w-full pl-9 pr-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-smanjo-navy dark:focus:ring-smanjo-gold" />
+                        </div>
+                        <button id="btn-yt-search" type="button" class="px-4 py-2.5 rounded-xl bg-smanjo-navy hover:bg-smanjo-navyLight text-white text-xs font-bold shrink-0 shadow transition active:scale-95">
+                            <i class="fa-solid fa-magnifying-glass mr-1"></i>Cari
+                        </button>
+                    </div>
+
+                    <!-- Chip Pintasan Kategori -->
+                    <div id="yt-category-chips" class="flex items-center gap-1.5 overflow-x-auto pb-1">
+                        <button type="button" data-yt-query="Materi SMA" class="yt-chip-btn px-3 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900 border border-amber-300 shrink-0 transition">Materi SMA</button>
+                        <button type="button" data-yt-query="Matematika" class="yt-chip-btn px-3 py-1 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 shrink-0 transition">Matematika</button>
+                        <button type="button" data-yt-query="Fisika" class="yt-chip-btn px-3 py-1 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 shrink-0 transition">Fisika</button>
+                        <button type="button" data-yt-query="Informatika" class="yt-chip-btn px-3 py-1 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 shrink-0 transition">Informatika</button>
+                        <button type="button" data-yt-query="PJOK" class="yt-chip-btn px-3 py-1 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 shrink-0 transition">PJOK</button>
+                        <button type="button" data-yt-query="Lo-Fi Belajar" class="yt-chip-btn px-3 py-1 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 shrink-0 transition">Lo-Fi Belajar</button>
+                    </div>
+                </div>
+
+                <!-- Frame Pencarian / Pemutar YouTube -->
+                <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
+                    <div class="px-4 py-2.5 bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200/70 dark:border-slate-800 flex items-center justify-between gap-2">
+                        <span id="yt-active-label" class="text-[11px] font-bold text-slate-600 dark:text-slate-300 truncate">Hasil: Materi SMA</span>
+                        <a id="yt-external-link" href="https://m.youtube.com/results?search_query=Materi+SMA" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-smanjo-navy dark:text-smanjo-gold hover:underline shrink-0">
+                            Buka di Tab Baru <i class="fa-solid fa-arrow-up-right-from-square ml-0.5 text-[10px]"></i>
+                        </a>
+                    </div>
+                    <div class="w-full aspect-video bg-slate-950">
+                        <iframe
+                            id="yt-search-frame"
+                            src="https://www.youtube.com/embed?listType=search&list=Materi%20SMA"
+                            title="Pencarian Video YouTube SMANJO"
+                            class="w-full h-full border-0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
+                            allowfullscreen
+                        ></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
     </div>
 
     <!-- ==================== MODAL: PENGATURAN (SETTINGS) ==================== -->
@@ -857,6 +1029,25 @@
         const DIR_CACHE_KEY = 'smanjo_dir_cache_v1';
         const DIR_CACHE_TTL_MS = 30 * 60 * 1000; // 30 menit
         const DIR_SYNC_THROTTLE_MS = 6 * 60 * 60 * 1000; // 6 jam
+        const MEDIA_CATALOG_CACHE_KEY = 'smanjo_media_catalog_v1';
+        const MEDIA_CATALOG_TTL_MS = 30 * 60 * 1000; // 30 menit
+
+        const FALLBACK_MEDIA_ITEMS = [
+            {
+                id: "sample-audio-1",
+                title: "Audio Fokus Belajar (Sample)",
+                subtitle: "Instrumental • Uji Pemutar Audio",
+                type: "AUDIO",
+                url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+            },
+            {
+                id: "sample-video-1",
+                title: "Video Materi Singkat (Sample)",
+                subtitle: "MP4 Ringan • Uji Pemutar Video",
+                type: "VIDEO",
+                url: "https://www.w3schools.com/html/mov_bbb.mp4"
+            }
+        ];
 
         // State Aplikasi
         let currentUser = null;
@@ -874,6 +1065,13 @@
         let setupSelectedRole = 'SISWA';
         let pendingAuthUser = null;
         let pendingProfilePhotoDataUrl = null;
+        let mediaCatalogItems = [];
+        let isLoadingMediaCatalog = false;
+        let activeMediaMode = 'AUDIO';
+        let activePlaybackSpeed = 1;
+        let localObjectUrls = [];
+        let localMediaItems = [];
+        let ytInitialized = false;
 
         // =========================================================================
         // 2. SANITASI ZERO-TRUST, LOCAL READ TRACKER & UTILITIES
@@ -1261,6 +1459,8 @@
 
         async function handleLogout() {
             closeModal('modal-settings');
+            pauseHtml5Media();
+            cleanupLocalObjectUrls();
             if (unsubscribeMessages) { unsubscribeMessages(); unsubscribeMessages = null; }
             if (unsubscribeRoomMeta) { unsubscribeRoomMeta(); unsubscribeRoomMeta = null; }
             if (unsubscribePrivateList) { unsubscribePrivateList(); unsubscribePrivateList = null; }
@@ -1498,6 +1698,9 @@
         }
 
         function switchView(viewName) {
+            if (viewName !== 'media') {
+                pauseHtml5Media();
+            }
             document.querySelectorAll('.app-view').forEach(el => el.classList.add('hidden'));
             document.getElementById(`view-${viewName}`)?.classList.remove('hidden');
             if (viewName !== 'chat') {
@@ -1509,6 +1712,368 @@
                 pendingProfilePhotoDataUrl = null;
                 document.getElementById('profile-photo-status')?.classList.add('hidden');
                 renderUserUI();
+            }
+            if (viewName === 'media') {
+                switchMediaSubTab('streaming');
+                fetchMediaCatalog(false);
+            }
+        }
+
+        // =========================================================================
+        // 4B. SMANJO MEDIA (STREAMING KATALOG 30M CACHE, FILE LOKAL & YOUTUBE)
+        // =========================================================================
+        function pauseHtml5Media() {
+            const audioEl = document.getElementById('media-audio-player');
+            const videoEl = document.getElementById('media-video-player');
+            try { audioEl?.pause(); } catch (e) { /* abaikan */ }
+            try { videoEl?.pause(); } catch (e) { /* abaikan */ }
+        }
+
+        function cleanupLocalObjectUrls() {
+            localObjectUrls.forEach(u => {
+                try { URL.revokeObjectURL(u); } catch (e) { /* abaikan */ }
+            });
+            localObjectUrls = [];
+            localMediaItems = [];
+            renderLocalMediaList();
+        }
+
+        function setPlaybackSpeed(speed) {
+            const num = Number(speed) || 1;
+            activePlaybackSpeed = num;
+            const audioEl = document.getElementById('media-audio-player');
+            const videoEl = document.getElementById('media-video-player');
+            if (audioEl) audioEl.playbackRate = num;
+            if (videoEl) videoEl.playbackRate = num;
+
+            document.querySelectorAll('.media-speed-btn').forEach(btn => {
+                const active = Number(btn.dataset.speed) === num;
+                btn.className = active
+                    ? 'media-speed-btn px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-smanjo-navy text-white transition'
+                    : 'media-speed-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition';
+            });
+        }
+
+        function loadMediaIntoStage({ title, subtitle, type, url }) {
+            if (!url) {
+                showToast("Tautan media tidak tersedia.", "error");
+                return;
+            }
+            const normalizedType = String(type || 'AUDIO').toUpperCase() === 'VIDEO' ? 'VIDEO' : 'AUDIO';
+            activeMediaMode = normalizedType;
+
+            document.getElementById('media-now-badge').textContent = normalizedType === 'VIDEO' ? 'SEDANG DIPUTAR • VIDEO' : 'SEDANG DIPUTAR • AUDIO';
+            document.getElementById('media-now-title').textContent = safeStr(title || 'Media SMANJO', 120);
+            document.getElementById('media-now-subtitle').textContent = safeStr(subtitle || normalizedType, 140);
+
+            const audioWrap = document.getElementById('media-audio-wrap');
+            const videoWrap = document.getElementById('media-video-wrap');
+            const audioEl = document.getElementById('media-audio-player');
+            const videoEl = document.getElementById('media-video-player');
+
+            if (normalizedType === 'VIDEO') {
+                try { audioEl?.pause(); } catch (e) { /* abaikan */ }
+                audioWrap.classList.add('hidden');
+                videoWrap.classList.remove('hidden');
+                videoEl.src = url;
+                videoEl.playbackRate = activePlaybackSpeed;
+                videoEl.load();
+                videoEl.play().catch(() => {
+                    showToast("Ketuk tombol Play pada pemutar video untuk memulai.", "info");
+                });
+            } else {
+                try { videoEl?.pause(); } catch (e) { /* abaikan */ }
+                videoWrap.classList.add('hidden');
+                audioWrap.classList.remove('hidden');
+                audioEl.src = url;
+                audioEl.playbackRate = activePlaybackSpeed;
+                audioEl.load();
+                audioEl.play().catch(() => {
+                    showToast("Ketuk tombol Play pada pemutar audio untuk memulai.", "info");
+                });
+            }
+        }
+
+        function handleMediaFullscreen() {
+            const videoEl = document.getElementById('media-video-player');
+            if (activeMediaMode !== 'VIDEO' || !videoEl || !videoEl.src) {
+                showToast("Mode layar penuh tersedia saat memutar video.", "info");
+                return;
+            }
+            const reqFs = videoEl.requestFullscreen || videoEl.webkitRequestFullscreen || videoEl.msRequestFullscreen;
+            if (reqFs) {
+                reqFs.call(videoEl).catch(() => {
+                    showToast("Layar penuh tidak didukung pada perangkat/browser ini.", "info");
+                });
+            }
+        }
+
+        function switchMediaSubTab(tab) {
+            const tabStreaming = document.getElementById('media-tab-streaming');
+            const tabLocal = document.getElementById('media-tab-local');
+            const tabYoutube = document.getElementById('media-tab-youtube');
+            const html5Stage = document.getElementById('media-html5-stage');
+
+            tabStreaming.classList.toggle('hidden', tab !== 'streaming');
+            tabLocal.classList.toggle('hidden', tab !== 'local');
+            tabYoutube.classList.toggle('hidden', tab !== 'youtube');
+            html5Stage.classList.toggle('hidden', tab === 'youtube');
+
+            if (tab === 'youtube') {
+                pauseHtml5Media();
+                if (!ytInitialized) {
+                    ytInitialized = true;
+                    searchYouTube('Materi SMA');
+                }
+            }
+
+            const mapBtn = {
+                streaming: 'media-tab-btn-streaming',
+                local: 'media-tab-btn-local',
+                youtube: 'media-tab-btn-youtube'
+            };
+            document.querySelectorAll('.media-tab-btn').forEach(btn => {
+                const isActive = btn.id === mapBtn[tab];
+                btn.className = isActive
+                    ? 'media-tab-btn py-2.5 px-2 rounded-xl text-xs font-extrabold bg-smanjo-navy text-white shadow-sm flex items-center justify-center gap-1.5 transition truncate'
+                    : 'media-tab-btn py-2.5 px-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center gap-1.5 transition truncate';
+            });
+        }
+
+        function readCachedMediaCatalog() {
+            try {
+                const raw = localStorage.getItem(MEDIA_CATALOG_CACHE_KEY);
+                if (!raw) return { items: null, isFresh: false };
+                const parsed = JSON.parse(raw);
+                if (parsed && Array.isArray(parsed.items)) {
+                    const fresh = (Date.now() - (Number(parsed.ts) || 0)) < MEDIA_CATALOG_TTL_MS;
+                    return { items: parsed.items, isFresh: fresh };
+                }
+            } catch (e) { /* abaikan */ }
+            return { items: null, isFresh: false };
+        }
+
+        function normalizeCatalogItems(rawItems) {
+            if (!Array.isArray(rawItems)) return [];
+            return rawItems
+                .map((item, idx) => {
+                    if (!item || typeof item !== 'object') return null;
+                    const url = safeStr(item.url, 1000);
+                    if (!url) return null;
+                    const type = String(item.type || 'AUDIO').toUpperCase() === 'VIDEO' ? 'VIDEO' : 'AUDIO';
+                    return {
+                        id: safeStr(item.id || `media-${idx}`, 80),
+                        title: safeStr(item.title || `Media ${idx + 1}`, 120),
+                        subtitle: safeStr(item.subtitle || (type === 'VIDEO' ? 'Video Streaming' : 'Audio Streaming'), 140),
+                        type,
+                        url
+                    };
+                })
+                .filter(Boolean);
+        }
+
+        async function fetchMediaCatalog(forceRefresh = false) {
+            if (isLoadingMediaCatalog) return;
+            const statusEl = document.getElementById('media-catalog-status');
+            const cached = readCachedMediaCatalog();
+
+            if (cached.items && cached.items.length > 0 && !forceRefresh) {
+                mediaCatalogItems = cached.items;
+                renderStreamingCatalogList();
+                if (statusEl) statusEl.textContent = cached.isFresh ? `${mediaCatalogItems.length} item (cache)` : `${mediaCatalogItems.length} item`;
+                if (cached.isFresh) return;
+            } else if (cached.items && cached.items.length > 0 && forceRefresh) {
+                mediaCatalogItems = cached.items;
+                renderStreamingCatalogList();
+            }
+
+            isLoadingMediaCatalog = true;
+            if (statusEl) statusEl.textContent = 'Menyegarkan...';
+
+            try {
+                const snap = await getDoc(doc(db, 'settings', 'media_catalog'));
+                const parsedItems = snap.exists() ? normalizeCatalogItems(snap.data().items) : [];
+
+                if (parsedItems.length > 0) {
+                    mediaCatalogItems = parsedItems;
+                    try {
+                        localStorage.setItem(MEDIA_CATALOG_CACHE_KEY, JSON.stringify({ ts: Date.now(), items: parsedItems }));
+                    } catch (e) { /* abaikan */ }
+                    if (statusEl) statusEl.textContent = `${mediaCatalogItems.length} item`;
+                } else {
+                    mediaCatalogItems = FALLBACK_MEDIA_ITEMS;
+                    if (statusEl) statusEl.textContent = 'Contoh bawaan';
+                }
+                renderStreamingCatalogList();
+                if (forceRefresh) showToast("Katalog SMANJO Media diperbarui.", "success");
+            } catch (err) {
+                console.warn("fetchMediaCatalog error:", err);
+                if (!mediaCatalogItems.length) {
+                    mediaCatalogItems = cached.items && cached.items.length ? cached.items : FALLBACK_MEDIA_ITEMS;
+                }
+                renderStreamingCatalogList();
+                if (statusEl) statusEl.textContent = 'Mode cadangan';
+                if (forceRefresh) showToast("Gagal memuat katalog online, menampilkan daftar cadangan.", "info");
+            } finally {
+                isLoadingMediaCatalog = false;
+            }
+        }
+
+        function renderStreamingCatalogList() {
+            const listEl = document.getElementById('media-streaming-list');
+            if (!listEl) return;
+            listEl.innerHTML = '';
+
+            if (!mediaCatalogItems.length) {
+                const empty = document.createElement('div');
+                empty.className = 'p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center text-xs text-slate-400';
+                empty.textContent = 'Belum ada daftar streaming tersedia.';
+                listEl.appendChild(empty);
+                return;
+            }
+
+            mediaCatalogItems.forEach(item => {
+                const isVideo = item.type === 'VIDEO';
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.className = 'w-full p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow hover:border-smanjo-navy/40 transition active:scale-[0.99] flex items-center gap-3 text-left';
+
+                const iconBox = document.createElement('div');
+                iconBox.className = `w-11 h-11 rounded-2xl ${isVideo ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-300' : 'bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-smanjo-gold'} flex items-center justify-center text-base shrink-0`;
+                iconBox.innerHTML = isVideo ? '<i class="fa-solid fa-video"></i>' : '<i class="fa-solid fa-headphones"></i>';
+
+                const meta = document.createElement('div');
+                meta.className = 'min-w-0 flex-1';
+
+                const top = document.createElement('div');
+                top.className = 'flex items-center gap-1.5';
+                const titleEl = document.createElement('h5');
+                titleEl.className = 'font-display font-bold text-sm text-slate-800 dark:text-white truncate';
+                titleEl.textContent = item.title;
+
+                const tagEl = document.createElement('span');
+                tagEl.className = `px-1.5 py-0.5 rounded-full text-[9px] font-extrabold shrink-0 ${isVideo ? 'bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-200' : 'bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-200'}`;
+                tagEl.textContent = item.type;
+                top.append(titleEl, tagEl);
+
+                const subEl = document.createElement('p');
+                subEl.className = 'text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5';
+                subEl.textContent = item.subtitle;
+
+                meta.append(top, subEl);
+
+                const playIcon = document.createElement('div');
+                playIcon.className = 'w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-smanjo-navy dark:text-slate-200 flex items-center justify-center shrink-0 text-xs';
+                playIcon.innerHTML = '<i class="fa-solid fa-play"></i>';
+
+                card.append(iconBox, meta, playIcon);
+                card.addEventListener('click', () => loadMediaIntoStage(item));
+                listEl.appendChild(card);
+            });
+        }
+
+        function handleLocalMediaSelected(e) {
+            const files = Array.from(e.target.files || []);
+            if (!files.length) return;
+
+            let firstNewItem = null;
+            files.forEach((file, idx) => {
+                if (!file.type.startsWith('audio/') && !file.type.startsWith('video/')) return;
+                const objUrl = URL.createObjectURL(file);
+                localObjectUrls.push(objUrl);
+                const isVideo = file.type.startsWith('video/');
+                const sizeMb = (file.size / (1024 * 1024)).toFixed(1);
+                const newItem = {
+                    id: `local-${Date.now()}-${idx}`,
+                    title: safeStr(file.name, 120),
+                    subtitle: `${isVideo ? 'Video Lokal' : 'Audio Lokal'} • ${sizeMb} MB`,
+                    type: isVideo ? 'VIDEO' : 'AUDIO',
+                    url: objUrl
+                };
+                localMediaItems.unshift(newItem);
+                if (!firstNewItem) firstNewItem = newItem;
+            });
+
+            renderLocalMediaList();
+            if (firstNewItem) {
+                loadMediaIntoStage(firstNewItem);
+            } else {
+                showToast("Pilih file audio atau video yang valid.", "error");
+            }
+            e.target.value = '';
+        }
+
+        function renderLocalMediaList() {
+            const listEl = document.getElementById('media-local-list');
+            if (!listEl) return;
+            listEl.innerHTML = '';
+
+            if (!localMediaItems.length) {
+                const empty = document.createElement('div');
+                empty.className = 'p-8 rounded-3xl bg-white dark:bg-slate-900 border border-dashed border-slate-300 dark:border-slate-700 text-center text-slate-400 space-y-1.5';
+                empty.innerHTML = '<i class="fa-solid fa-file-audio text-2xl opacity-60"></i><p class="text-xs font-semibold">Belum ada file lokal dipilih pada sesi ini.</p><p class="text-[11px]">Klik <b>Pilih File</b> untuk memutar MP3, M4A, atau MP4 dari HP Anda.</p>';
+                listEl.appendChild(empty);
+                return;
+            }
+
+            localMediaItems.forEach(item => {
+                const isVideo = item.type === 'VIDEO';
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.className = 'w-full p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow hover:border-smanjo-navy/40 transition active:scale-[0.99] flex items-center gap-3 text-left';
+
+                const iconBox = document.createElement('div');
+                iconBox.className = `w-11 h-11 rounded-2xl ${isVideo ? 'bg-violet-50 dark:bg-violet-900/30 text-violet-600 dark:text-violet-300' : 'bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-300'} flex items-center justify-center text-base shrink-0`;
+                iconBox.innerHTML = isVideo ? '<i class="fa-solid fa-film"></i>' : '<i class="fa-solid fa-file-audio"></i>';
+
+                const info = document.createElement('div');
+                info.className = 'min-w-0 flex-1';
+                const titleEl = document.createElement('h5');
+                titleEl.className = 'font-display font-bold text-sm text-slate-800 dark:text-white truncate';
+                titleEl.textContent = item.title;
+                const subEl = document.createElement('p');
+                subEl.className = 'text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5';
+                subEl.textContent = item.subtitle;
+                info.append(titleEl, subEl);
+
+                const playBtn = document.createElement('div');
+                playBtn.className = 'w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-smanjo-navy dark:text-slate-200 flex items-center justify-center shrink-0 text-xs';
+                playBtn.innerHTML = '<i class="fa-solid fa-play"></i>';
+
+                card.append(iconBox, info, playBtn);
+                card.addEventListener('click', () => loadMediaIntoStage(item));
+                listEl.appendChild(card);
+            });
+        }
+
+        function searchYouTube(rawQuery) {
+            pauseHtml5Media();
+            const q = safeStr(rawQuery, 120) || 'Materi SMA';
+            const inputEl = document.getElementById('yt-search-input');
+            if (inputEl && inputEl.value.trim() !== q) {
+                inputEl.value = q;
+            }
+
+            document.querySelectorAll('.yt-chip-btn').forEach(chip => {
+                const isMatch = chip.dataset.ytQuery === q;
+                chip.className = isMatch
+                    ? 'yt-chip-btn px-3 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900 border border-amber-300 shrink-0 transition'
+                    : 'yt-chip-btn px-3 py-1 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 shrink-0 transition';
+            });
+
+            const encoded = encodeURIComponent(q);
+            const frame = document.getElementById('yt-search-frame');
+            const extLink = document.getElementById('yt-external-link');
+            const labelEl = document.getElementById('yt-active-label');
+
+            if (frame) {
+                frame.src = `https://www.youtube.com/embed?listType=search&list=${encoded}`;
+            }
+            if (extLink) {
+                extLink.href = `https://m.youtube.com/results?search_query=${encoded}`;
+            }
+            if (labelEl) {
+                labelEl.textContent = `Hasil: ${q}`;
             }
         }
 
@@ -2379,6 +2944,7 @@
                 switchChatTab('group');
             });
             document.getElementById('btn-open-card-home').addEventListener('click', () => switchView('card'));
+            document.getElementById('btn-open-media-home').addEventListener('click', () => switchView('media'));
             document.getElementById('btn-open-settings').addEventListener('click', () => {
                 document.getElementById('modal-settings').classList.remove('hidden');
             });
@@ -2459,6 +3025,31 @@
             document.getElementById('photo-file-input').addEventListener('change', handlePhotoSelected);
             document.getElementById('btn-send-doc').addEventListener('click', handleSendDocument);
             document.getElementById('modal-lightbox').addEventListener('click', () => closeModal('modal-lightbox'));
+
+            // SMANJO Media Controls
+            document.getElementById('btn-media-back').addEventListener('click', () => switchView('dashboard'));
+            document.getElementById('btn-media-refresh').addEventListener('click', () => fetchMediaCatalog(true));
+            document.getElementById('media-tab-btn-streaming').addEventListener('click', () => switchMediaSubTab('streaming'));
+            document.getElementById('media-tab-btn-local').addEventListener('click', () => switchMediaSubTab('local'));
+            document.getElementById('media-tab-btn-youtube').addEventListener('click', () => switchMediaSubTab('youtube'));
+            document.getElementById('media-local-file-input').addEventListener('change', handleLocalMediaSelected);
+            document.getElementById('btn-media-fullscreen').addEventListener('click', handleMediaFullscreen);
+
+            document.querySelectorAll('.media-speed-btn').forEach(btn => {
+                btn.addEventListener('click', () => setPlaybackSpeed(btn.dataset.speed));
+            });
+
+            const ytInput = document.getElementById('yt-search-input');
+            document.getElementById('btn-yt-search').addEventListener('click', () => searchYouTube(ytInput.value));
+            ytInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    searchYouTube(ytInput.value);
+                }
+            });
+            document.querySelectorAll('.yt-chip-btn').forEach(chip => {
+                chip.addEventListener('click', () => searchYouTube(chip.dataset.ytQuery));
+            });
         }
 
         // Boot Aplikasi
